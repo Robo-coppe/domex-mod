@@ -1,6 +1,6 @@
 type: Reconstructor
 name: Ricostruttore Domex MK-IV
-description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-III -> MK-IV e Ragno Domex III -> IV, consumando 600 Domex. Richiede prima il Ricostruttore Domex MK-III.
+description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-III -> MK-IV e Ragno Domex III -> IV, consumando 600 Domex, 100 plastanio e acqua in lavorazione. Richiede prima il Ricostruttore Domex MK-III.
 
 size: 5
 health: 1600
@@ -24,5 +24,7 @@ consumes: {
   power: 4
   items: [
     domex-mod-domex/600
+    plastanium/100
   ]
+  liquid: water/0.15
 }

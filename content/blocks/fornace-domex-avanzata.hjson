@@ -1,0 +1,66 @@
+type: GenericCrafter
+name: Fornace Domex Avanzata
+description: Versione grande ed efficiente della Fornace Domex: con rame, piombo e poca acqua produce 9 Domex a ciclo.
+
+size: 3
+health: 700
+itemCapacity: 40
+liquidCapacity: 40
+category: crafting
+research: fornace-domex
+
+requirements: [
+  copper/300
+  lead/200
+  graphite/120
+  metaglass/50
+  domex-mod-domex/60
+]
+
+craftTime: 90
+outputItem: domex-mod-domex/9
+
+consumes: {
+  items: [
+    copper/3
+    lead/2
+  ]
+  liquid: water/0.04
+  power: 3
+}
+
+# Pulsazione gialla sul piccolo cerchio centrale, come la Fornace Domex base:
+# anelli JSON limitati al centro (size 3: radiusScl tarati a raggio ~2,4 unita')
+# + gradiente oscillante da scripts/main.js (stesso drawer della base).
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: fff3b0
+      radiusScl: 0.1
+      stroke: 2
+      timeScl: 60
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: ffcf4d
+      radiusScl: 0.15
+      stroke: 1.6
+      timeScl: 60
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: ff9a1f
+      radiusScl: 0.2
+      stroke: 1.2
+      timeScl: 60
+    }
+  ]
+}

@@ -7,15 +7,18 @@
 // sopra il gradiente pieno che oscilla chiaro -> scuro -> chiaro.
 // Solo lato client: sul server il rendering non esiste e non serve.
 
-let prevDrawer = null;
+// drawer JSON originali per blocco (fornace base e avanzata condividono
+// questo drawer custom, ma ognuna deve disegnare il proprio sprite/pulsi)
+let prevDrawers = {};
 
 const fornaceDrawer = extend(DrawBlock, {
   draw(build) {
     // 1) drawer originale dal JSON: sprite base + anelli pulsanti piccoli
-    if (prevDrawer != null) {
-      prevDrawer.draw(build);
+    const pd = prevDrawers[build.block.name];
+    if (pd != null) {
+      pd.draw(build);
     } else {
-      Draw.rect(Core.atlas.find("domex-mod-fornace-domex"), build.x, build.y);
+      Draw.rect(Core.atlas.find(build.block.name), build.x, build.y);
     }
 
     // 2) gradiente pieno sul piccolo cerchio centrale, solo se produce
@@ -51,8 +54,8 @@ function patchFornace() {
   const blocks = Vars.content.blocks();
   for (let i = 0; i < blocks.size; i++) {
     const b = blocks.get(i);
-    if (b.name == "domex-mod-fornace-domex" && b.drawer != fornaceDrawer) {
-      prevDrawer = b.drawer;
+    if ((b.name == "domex-mod-fornace-domex" || b.name == "domex-mod-fornace-domex-avanzata") && b.drawer != fornaceDrawer) {
+      prevDrawers[b.name] = b.drawer;
       b.drawer = fornaceDrawer;
     }
   }

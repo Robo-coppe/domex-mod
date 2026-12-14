@@ -7,7 +7,9 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | Contenuto | Tipo | Dettagli |
 |---|---|---|
 | **Domex** (item) | risorsa | Lega marrone, `hardness 3`. È un item normale: **si conserva nel core** come gli altri materiali. Sblocco in tech tree dopo il Kiln (con obiettivo *Produce* automatico). |
-| **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 2 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
+| **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 1,5 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
+| **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base. |
+| **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → carbone, come la pressa di grafite. |
 | **Muro Domex** | muro 1×1 | Costo 6 Domex · **vita 440 = muro in titanio** |
 | **Muro Domex Grande** | muro 2×2 | Costo 24 Domex · **vita 1760 = grande muro in titanio** |
 | **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
@@ -20,8 +22,8 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura le unità amiche danneggiate col raggio verde (`RepairBeamWeapon`) |
 | **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core |
 | **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20. Prodotto direttamente dalla Fabbrica Aerea |
-| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Uno per tier: MK-I→MK-II→MK-III→MK-IV→MK-V, consumando Domex (15/30/60/120) |
-| **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 20–35 blocchi (160–280 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. |
+| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000) |
+| **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 26–45,5 blocchi (208–364 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. |
 
 Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
 (Kiln per item/fornace, `titanium-wall` per i muri, `ripple` per il cannone,
@@ -40,6 +42,34 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.20.0
+
+- **Fornace Domex Avanzata potenziata**: acqua ridotta a 0,04/tick (come le
+  presse vanilla a basso consumo) e output triplicato a **9 Domex a ciclo**;
+  aggiunta la pulsazione gialla sul piccolo cerchio centrale come la fornace
+  base (anelli JSON + gradiente JS condiviso).
+
+## Aggiornamenti v1.19.0
+
+- **Convertitore Domex più veloce**: `craftTime` 180 → 90 tick e
+  `itemCapacity` 40 (buffer per non bloccare i nastri in entrata).
+- **Nuova Pressa al Carbone** (2×2, senza energia): sabbia+rame → carbone.
+- **Nuova Fornace Domex Avanzata** (3×3): rame+piombo+acqua+energia →
+  **3 Domex a ciclo** (stesso tempo ciclo della fornace base).
+
+## Aggiornamenti v1.18.1
+
+- **Tier 1 sempre sbloccati**: Ragno Domex I e Camminatore MK-I ora hanno
+  `alwaysUnlocked: true` come i tier superiori — in campagna/settore il menu
+  fabbrica filtra per unità sbloccate e il Ragno I non lo era nei salvataggi.
+
+## Aggiornamenti v1.18.0
+
+- **Bilanciamento costi dei Ricostruttori Domex condivisi**: oltre al Domex
+  (150/300/600/1000), ora richiedono risorse secondarie per tier —
+  **tier II: +100 grafite**, **tier III: +80 titanio**,
+  **tier IV: +100 plastanio + acqua**, **tier V: +100 torio + acqua**.
 
 ## Aggiornamenti v1.17.0
 

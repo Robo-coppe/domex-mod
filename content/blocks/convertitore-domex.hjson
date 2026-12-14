@@ -14,7 +14,8 @@ requirements: [
   domex-mod-domex/40
 ]
 
-craftTime: 180
+craftTime: 90
+itemCapacity: 40
 outputItem: titanium/5
 
 consumes: {

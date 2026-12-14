@@ -1,6 +1,6 @@
 type: Reconstructor
 name: Ricostruttore Domex
-description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-I -> MK-II e Ragno Domex I -> II, consumando 150 Domex.
+description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-I -> MK-II e Ragno Domex I -> II, consumando 150 Domex e 100 grafite.
 
 size: 3
 health: 520
@@ -23,5 +23,6 @@ consumes: {
   power: 2
   items: [
     domex-mod-domex/150
+    graphite/100
   ]
 }

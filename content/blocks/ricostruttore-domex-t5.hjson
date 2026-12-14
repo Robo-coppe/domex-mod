@@ -1,6 +1,6 @@
 type: Reconstructor
 name: Ricostruttore Domex MK-V
-description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-IV -> MK-V e Ragno Domex IV -> V, il tier finale, consumando 1000 Domex. Richiede prima il Ricostruttore Domex MK-IV.
+description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-IV -> MK-V e Ragno Domex IV -> V, il tier finale, consumando 1000 Domex, 100 torio e acqua in lavorazione. Richiede prima il Ricostruttore Domex MK-IV.
 
 size: 7
 health: 2800
@@ -24,5 +24,7 @@ consumes: {
   power: 6
   items: [
     domex-mod-domex/1000
+    thorium/100
   ]
+  liquid: water/0.25
 }
