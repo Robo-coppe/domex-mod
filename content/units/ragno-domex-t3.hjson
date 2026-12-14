@@ -1,0 +1,34 @@
+type: legs
+alwaysUnlocked: true
+name: Ragno Domex III
+description: Clone Domex dell'Anthicus di Erekir: ragno terrestre pesante con laser a fuoco rapido. Colori Domex, occhi rossi frontali.
+
+health: 2700
+speed: 0.65
+armor: 7
+hitSize: 21
+rotateSpeed: 2.6
+itemCapacity: 20
+hovering: true
+research: ragno-domex-t2
+
+legCount: 6
+legLength: 18
+legBaseOffset: 7
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 5
+    mirror: false
+    reload: 10
+    bullet: {
+      type: LaserBulletType
+      damage: 14
+      length: 220
+      width: 4
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

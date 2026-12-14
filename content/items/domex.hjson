@@ -1,0 +1,6 @@
+name: Domex
+description: Lega marrone prodotta dalla Fornace Domex da rame e piombo. Si conserva nel core e serve per muri, torrette e camminatori pesanti.
+color: 9a6238
+hardness: 3
+cost: 1.5
+research: kiln

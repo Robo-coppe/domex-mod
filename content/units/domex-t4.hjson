@@ -1,0 +1,58 @@
+type: legs
+name: Camminatore Domex MK-IV
+description: Camminatore terrestre da assedio: corazzatura spessa e cannone a lungo raggio con schegge In aggiunta monta un lanciafiamme a corto raggio.
+
+health: 5200
+speed: 0.7
+hitSize: 19
+armor: 7
+rotateSpeed: 2.4
+research: domex-t3
+
+legCount: 6
+legLength: 31
+legBaseOffset: 9
+legSpeed: 0.16
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 9
+    mirror: false
+    reload: 105
+    bullet: {
+      type: BasicBulletType
+      damage: 240
+      speed: 8
+      lifetime: 40.625
+      hitSize: 5
+      width: 14
+      height: 30
+      shrinkY: 0.2
+      splashDamage: 50
+      splashDamageRadius: 34
+    }
+  }
+  {
+    # lanciafiamme a corto raggio (in aggiunta al cannone)
+    x: 7
+    y: 4
+    mirror: true
+    rotate: false
+    reload: 1
+    shootSound: shootFlame
+    bullet: {
+      type: ContinuousFlameBulletType
+      damage: 10
+      length: 125
+      width: 6
+      collidesAir: false
+      status: burning
+      statusDuration: 120
+      hitColor: ff9a1f
+      flareColor: ff9a1f
+      colors: [eb7a2e, ffa03c, ffcf4d, fff3b0, ffffff]
+    }
+  }
+]

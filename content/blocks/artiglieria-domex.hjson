@@ -1,0 +1,44 @@
+type: ItemTurret
+name: Artiglieria Domex
+description: Torretta di artiglieria a lungo raggio: proiettili Domex esplosivi a caduta contro bersagli di terra. Il raffreddamento accelera la ricarica.
+
+size: 2
+health: 450
+category: turret
+research: hail
+
+requirements: [
+  copper/150
+  lead/100
+  graphite/50
+  domex-mod-domex/40
+]
+
+range: 340
+reload: 170
+targetAir: false
+targetGround: true
+shake: 2
+
+ammoTypes: {
+  domex-mod-domex: {
+    type: ArtilleryBulletType
+    damage: 140
+    speed: 3
+    lifetime: 115
+    width: 13
+    height: 13
+    hitSize: 7
+    collidesTiles: false
+    splashDamage: 90
+    splashDamageRadius: 40
+  }
+}
+
+# Raffreddamento: acqua +100% cadenza, criofuido ~+225% (come le altre torrette Domex)
+coolantMultiplier: 10
+consumes: {
+  coolant: {
+    amount: 0.25
+  }
+}

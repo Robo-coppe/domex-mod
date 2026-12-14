@@ -1,0 +1,21 @@
+type: flying
+flying: true
+lowAltitude: true
+name: Drone Carbone Domex MK-II
+description: Drone minatore volante tier 2 (aspetto da Poly vanilla in colori Domex): scava solo carbone (mineSpeed 3,5, stiva 20) e lo scarica al core.
+
+health: 240
+speed: 2.1
+accel: 0.14
+drag: 0.06
+rotateSpeed: 12
+engineOffset: 6.5
+engineSize: 2.2
+range: 50
+hitSize: 9
+itemCapacity: 20
+mineTier: 2
+mineSpeed: 3.5
+mineItems: [coal]
+defaultCommand: mine
+research: fabbrica-aerea-domex

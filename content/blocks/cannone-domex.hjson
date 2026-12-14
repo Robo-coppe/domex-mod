@@ -1,0 +1,40 @@
+type: ItemTurret
+name: Cannone Domex
+description: Torretta terrestre a lungo raggio ispirata al Longsword di Unlimited Armament Works. Colpisce solo bersagli di terra con proiettili al Domex: pochi colpi, danni enormi.
+
+size: 2
+health: 380
+category: turret
+research: ripple
+
+requirements: [
+  copper/120
+  lead/60
+  domex-mod-domex/35
+]
+
+range: 300
+reload: 110
+targetAir: false
+targetGround: true
+inaccuracy: 2
+shake: 1
+
+ammoTypes: {
+  domex-mod-domex: {
+    type: BasicBulletType
+    damage: 110
+    speed: 9
+    lifetime: 40
+    hitSize: 5
+  }
+}
+
+# Raffreddamento: acqua +100% cadenza, criofuido ~+225% (formula vanilla:
+# bonus = consumo x heatCapacity x coolantMultiplier; 0.25 x 10 x 0.4/0.9)
+coolantMultiplier: 10
+consumes: {
+  coolant: {
+    amount: 0.25
+  }
+}

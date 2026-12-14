@@ -1,0 +1,12 @@
+type: Wall
+name: Muro Domex Grande
+description: Versione 2x2 del muro in Domex. Stessa vita del grande muro in titanio.
+
+size: 2
+health: 1760
+category: defense
+research: muro-domex
+
+requirements: [
+  domex-mod-domex/24
+]

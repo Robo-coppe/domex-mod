@@ -1,0 +1,21 @@
+type: flying
+flying: true
+lowAltitude: true
+name: Drone Minatore Domex
+description: Drone volante minatore come il Mono vanilla, specializzato nella sabbia: cerca e scava solo la sabbia e la scarica al core. Se non c'e' sabbia sulla mappa resta in idle vicino al core.
+
+health: 110
+speed: 1.6
+accel: 0.12
+drag: 0.06
+rotateSpeed: 10
+engineOffset: 5.7
+engineSize: 1.8
+range: 50
+hitSize: 8
+itemCapacity: 10
+mineTier: 1
+mineSpeed: 2.5
+mineItems: [sand]
+defaultCommand: mine
+research: fabbrica-aerea-domex

@@ -1,0 +1,34 @@
+type: legs
+name: Ragno Domex I
+description: Clone Domex del Merui di Erekir: ragno terrestre leggero con laser a fuoco rapido. Colori Domex, occhi rossi frontali.
+
+health: 680
+speed: 0.72
+drag: 0.11
+armor: 4
+hitSize: 9
+rotateSpeed: 3
+itemCapacity: 10
+hovering: true
+research: fabbrica-domex
+
+legCount: 6
+legLength: 8
+legBaseOffset: 3
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 3
+    mirror: false
+    reload: 8
+    bullet: {
+      type: LaserBulletType
+      damage: 6
+      length: 180
+      width: 3
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

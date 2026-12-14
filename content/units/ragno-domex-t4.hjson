@@ -1,0 +1,34 @@
+type: legs
+alwaysUnlocked: true
+name: Ragno Domex IV
+description: Clone Domex del Tecta di Erekir: enorme ragno terrestre da assedio con laser a fuoco rapido. Colori Domex, occhi rossi frontali.
+
+health: 6500
+speed: 0.6
+armor: 5
+hitSize: 30
+rotateSpeed: 2.2
+itemCapacity: 30
+hovering: true
+research: ragno-domex-t3
+
+legCount: 6
+legLength: 15
+legBaseOffset: 9
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 6
+    mirror: false
+    reload: 9
+    bullet: {
+      type: LaserBulletType
+      damage: 19
+      length: 275
+      width: 7
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

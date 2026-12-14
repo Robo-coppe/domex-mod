@@ -1,0 +1,28 @@
+type: Reconstructor
+name: Ricostruttore Domex MK-III
+description: Ricostruttore condiviso Camminatori/Ragni: Camminatore MK-II -> MK-III e Ragno Domex II -> III, consumando 300 Domex. Richiede prima il Ricostruttore Domex.
+
+size: 4
+health: 900
+category: units
+research: ricostruttore-domex
+
+requirements: [
+  copper/400
+  lead/100
+  graphite/150
+  domex-mod-domex/150
+]
+
+constructTime: 700
+upgrades: [
+  [domex-t2, domex-t3],
+  [ragno-domex-t2, ragno-domex-t3]
+]
+
+consumes: {
+  power: 3
+  items: [
+    domex-mod-domex/300
+  ]
+}

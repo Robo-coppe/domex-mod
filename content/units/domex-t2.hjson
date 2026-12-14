@@ -1,0 +1,56 @@
+type: legs
+name: Camminatore Domex MK-II
+description: Camminatore terrestre più corazzato del MK-I, cannone a lungo raggio potenziato In aggiunta monta un lanciafiamme a corto raggio.
+
+health: 1200
+speed: 0.8
+hitSize: 13
+armor: 2
+rotateSpeed: 2.8
+research: domex-t1
+
+legCount: 6
+legLength: 23
+legBaseOffset: 7
+legSpeed: 0.2
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 7
+    mirror: false
+    reload: 85
+    bullet: {
+      type: BasicBulletType
+      damage: 70
+      speed: 8
+      lifetime: 30.875
+      hitSize: 4
+      width: 10
+      height: 22
+      shrinkY: 0.25
+    }
+  }
+  {
+    # lanciafiamme a corto raggio (in aggiunta al cannone)
+    x: 5
+    y: 3
+    mirror: true
+    rotate: false
+    reload: 1
+    shootSound: shootFlame
+    bullet: {
+      type: ContinuousFlameBulletType
+      damage: 3
+      length: 105
+      width: 5
+      collidesAir: false
+      status: burning
+      statusDuration: 120
+      hitColor: ff9a1f
+      flareColor: ff9a1f
+      colors: [eb7a2e, ffa03c, ffcf4d, fff3b0, ffffff]
+    }
+  }
+]

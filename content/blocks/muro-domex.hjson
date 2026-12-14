@@ -1,0 +1,12 @@
+type: Wall
+name: Muro Domex
+description: Muro in Domex. Ha la stessa vita del muro in titanio, ma si costruisce con il Domex prodotto dalla Fornace Domex.
+
+size: 1
+health: 440
+category: defense
+research: titanium-wall
+
+requirements: [
+  domex-mod-domex/6
+]

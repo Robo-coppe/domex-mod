@@ -1,0 +1,65 @@
+type: GenericCrafter
+name: Fornace Domex
+description: Alimentata a energia, fonde rame e piombo per produrre Domex. Stile e ruolo simili al Kiln del metaglass, in palette marrone.
+
+size: 2
+health: 260
+category: crafting
+research: kiln
+
+requirements: [
+  copper/200
+  lead/100
+  graphite/100
+]
+
+craftTime: 90
+outputItem: domex-mod-domex/1
+
+consumes: {
+  items: [
+    copper/2
+    lead/1
+  ]
+  power: 0.9
+}
+
+# Animazione del cerchio centrale (sistema ibrido):
+# - questi DrawPulseShape (JSON, sempre attivi) sono limitati al piccolo
+#   cerchio centrale: radiusScl <= 0.30 (blocco 2x2: raggio max ~2,4 unita'),
+#   colori dal giallo chiaro all'arancio scuro, spessore legato al warmup
+#   (visibili solo mentre la fornace produce);
+# - scripts/main.js aggiunge sopra un gradiente pieno che oscilla
+#   chiaro -> scuro -> chiaro nel tempo (solo lato client).
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: fff3b0
+      radiusScl: 0.16
+      stroke: 2
+      timeScl: 60
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: ffcf4d
+      radiusScl: 0.23
+      stroke: 1.6
+      timeScl: 60
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: ff9a1f
+      radiusScl: 0.3
+      stroke: 1.2
+      timeScl: 60
+    }
+  ]
+}

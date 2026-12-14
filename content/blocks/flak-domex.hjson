@@ -1,0 +1,39 @@
+type: ItemTurret
+name: Flak Domex
+description: Torretta antiaerea ispirata alle torrette missilistiche di Unlimited Armament Works. Colpisce solo bersagli in volo; i proiettili al Domex esplodono in una nuvola di schegge.
+
+size: 2
+health: 340
+category: turret
+research: swarmer
+
+requirements: [
+  copper/100
+  lead/80
+  domex-mod-domex/25
+]
+
+range: 230
+reload: 27.5
+targetAir: true
+targetGround: false
+inaccuracy: 3
+
+ammoTypes: {
+  domex-mod-domex: {
+    type: FlakBulletType
+    damage: 42
+    speed: 10
+    lifetime: 28
+    hitSize: 5
+    explodeRange: 28
+  }
+}
+
+# Raffreddamento: acqua +100% cadenza, criofuido ~+225% (stessa formula del Cannone)
+coolantMultiplier: 10
+consumes: {
+  coolant: {
+    amount: 0.25
+  }
+}

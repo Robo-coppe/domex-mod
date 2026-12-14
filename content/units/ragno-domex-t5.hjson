@@ -1,0 +1,34 @@
+type: legs
+alwaysUnlocked: true
+name: Ragno Domex V
+description: Clone Domex del Collaris di Erekir: ragno terrestre ammiraglia con laser pesante a fuoco rapido. Colori Domex, occhi rossi frontali.
+
+health: 18000
+speed: 1.1
+armor: 9
+hitSize: 44
+rotateSpeed: 2
+itemCapacity: 50
+hovering: true
+research: ragno-domex-t4
+
+legCount: 8
+legLength: 30
+legBaseOffset: 12
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 8
+    mirror: false
+    reload: 12
+    bullet: {
+      type: LaserBulletType
+      damage: 30
+      length: 320
+      width: 8
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

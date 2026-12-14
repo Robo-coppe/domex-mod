@@ -1,0 +1,58 @@
+type: legs
+name: Camminatore Domex MK-III
+description: Camminatore terrestre pesante: cannone a lungo raggio con danno ad area contenuto In aggiunta monta un lanciafiamme a corto raggio.
+
+health: 2600
+speed: 0.75
+hitSize: 16
+armor: 4
+rotateSpeed: 2.6
+research: domex-t2
+
+legCount: 6
+legLength: 27
+legBaseOffset: 8
+legSpeed: 0.18
+legMoveSpace: 1
+
+weapons: [
+  {
+    x: 0
+    y: 8
+    mirror: false
+    reload: 95
+    bullet: {
+      type: BasicBulletType
+      damage: 130
+      speed: 8
+      lifetime: 35.75
+      hitSize: 5
+      width: 12
+      height: 26
+      shrinkY: 0.25
+      splashDamage: 20
+      splashDamageRadius: 30
+    }
+  }
+  {
+    # lanciafiamme a corto raggio (in aggiunta al cannone)
+    x: 6
+    y: 3
+    mirror: true
+    rotate: false
+    reload: 1
+    shootSound: shootFlame
+    bullet: {
+      type: ContinuousFlameBulletType
+      damage: 5.5
+      length: 115
+      width: 5.5
+      collidesAir: false
+      status: burning
+      statusDuration: 120
+      hitColor: ff9a1f
+      flareColor: ff9a1f
+      colors: [eb7a2e, ffa03c, ffcf4d, fff3b0, ffffff]
+    }
+  }
+]

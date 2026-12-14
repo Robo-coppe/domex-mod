@@ -1,0 +1,319 @@
+# Domex — mod di Mindustry (v8 / build 160)
+
+Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e unità.
+
+## Contenuti
+
+| Contenuto | Tipo | Dettagli |
+|---|---|---|
+| **Domex** (item) | risorsa | Lega marrone, `hardness 3`. È un item normale: **si conserva nel core** come gli altri materiali. Sblocco in tech tree dopo il Kiln (con obiettivo *Produce* automatico). |
+| **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 2 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
+| **Muro Domex** | muro 1×1 | Costo 6 Domex · **vita 440 = muro in titanio** |
+| **Muro Domex Grande** | muro 2×2 | Costo 24 Domex · **vita 1760 = grande muro in titanio** |
+| **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
+| **Flak Domex** | torretta **antiaerea** | Solo bersagli in volo (`targetGround: false`), proiettili Flak al Domex che esplodono in schegge. Design ispirato alle torrette missilistiche di *Unlimited Armament Works*. |
+| **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra. Sprite da Hail ricolorata. |
+| **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. |
+| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I e Ragno Domex I. I tier superiori si ottengono con i Ricostruttori Domex condivisi |
+| **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi |
+| **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia |
+| **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura le unità amiche danneggiate col raggio verde (`RepairBeamWeapon`) |
+| **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core |
+| **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20. Prodotto direttamente dalla Fabbrica Aerea |
+| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Uno per tier: MK-I→MK-II→MK-III→MK-IV→MK-V, consumando Domex (15/30/60/120) |
+| **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 20–35 blocchi (160–280 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. |
+
+Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
+(Kiln per item/fornace, `titanium-wall` per i muri, `ripple` per il cannone,
+`swarmer` per il flak, `ground-factory` per la fabbrica,
+`additive-reconstructor` per il ricostruttore, poi a catena tra le unità).
+
+## Installazione / prova
+
+1. Copia la cartella `domex-mod/` (o lo ZIP `domex-mod.zip`, con `mod.hjson` in radice)
+   nella cartella mods del gioco:
+   - Windows: `%appdata%\Mindustry\mods\`
+   - Linux: `~/.local/share/Mindustry/mods/` · macOS: `~/Library/Application Support/Mindustry/mods/`
+   - Steam: `steam/steamapps/common/Mindustry/saves/mods/`
+2. In gioco: **Mod** → abilita "Domex" → applica/riavvia se richiesto.
+3. Prova rapida: mappa **sandbox** → piazza la **Fornace Domex**, alimenta rame+piombo
+   e collegala alla rete elettrica → il Domex deve arrivare nel core.
+   Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
+   Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.17.0
+
+- **Ragni Domex metallici**: corpi e zampe ora in acciaio (grigio freddo
+  desaturato, chiaro→scuro per tier; zampe in acciaio scuro) per distinguerli
+  nettamente dai Camminatori marroni. Zampe a punta su tutta la linea
+  (segmenti e basi in forma Collaris), occhi rossi frontali invariati.
+
+## Aggiornamenti v1.16.2
+
+- **Ragno MK-IV rifatto sul MK-III**: corpo e cellula ora usano lo sprite
+  dell'Anthicus (MK-III) scalato alla taglia del IV con la sua tonalità più
+  scura — linea visiva coerente e distinta dai Camminatori (prima il corpo
+  Tecta ricolorato somigliava loro).
+
+## Aggiornamenti v1.16.1
+
+- **Zampe a punta su tutti i Ragni Domex**: i segmenti zampa usano la forma
+  allungata con punta del Collaris (prima il MK-IV aveva zampe squadrate).
+- **Laser Ragni IV–V più grossi e lunghi**: IV `width` 4,5→7, gittata
+  240→275; V `width` 5→8, gittata 280→320.
+
+## Aggiornamenti v1.16.0
+
+- **Ricostruttori Domex condivisi Camminatori/Ragni**: eliminati i Ricostruttori
+  Ragno separati; i quattro Ricostruttori Domex (3×3→7×7) accettano ora anche
+  le coppie dei Ragni (I→II a II→V), stessi consumi Domex (150/300/600/1000).
+
+## Aggiornamenti v1.15.3
+
+- **Ricostruttori Ragno sempre sbloccati anche come blocchi**
+  (`alwaysUnlocked: true`): in campagna/settore compaiono nel menu di
+  costruzione senza ricerca, così il Ragno I non finisce per sbaglio nel
+  Ricostruttore Domex dei Camminatori (che lo rifiuta correttamente).
+
+## Aggiornamenti v1.15.2
+
+- **Bugfix ingresso Ragni nei ricostruttori**: i Ragni II–V ora hanno
+  `alwaysUnlocked: true` (il ricostruttore accetta un'unità solo se il tier
+  successivo è sbloccato; i Camminatori lo erano già nei salvataggi, i Ragni no).
+
+## Aggiornamenti v1.15.1
+
+- **Zampe dei Ragni Domex marrone molto scuro**: segmenti, piedi, giunti e basi
+  dipinti quasi neri per tutti i tier; corpo e cellula mantengono la scala
+  chiaro→scuro per tier.
+
+## Aggiornamenti v1.15.0
+
+- **Laser a fuoco rapido sui Ragni Domex**: niente più cannoni/missili —
+  ogni Ragno ha un `LaserBulletType` arancio/giallo con ricarica 8–12 tick
+  (danni 6→30 a colpo, gittata 180→280 unità mondo dai tier I a V).
+
+## Aggiornamenti v1.14.0
+
+- **Fabbrica Domex solo tier 1**: produce Camminatore MK-I e Ragno Domex I.
+  I Ragni II–V si ottengono con i nuovi **Ricostruttori Ragno II–V**
+  (3×3→7×7, consumi Domex 150/300/600/1000), come già accade per i Camminatori.
+
+## Aggiornamenti v1.13.0
+
+- **Ragni Domex (cloni dei ragni di Erekir)**: Merui→Cleroi→Anthicus→Tecta→Collaris
+  diventano i nostri **Ragno Domex I–V** (statistiche vanilla, armi semplificate
+  in stile cannone/missili/artiglieria, sprite ricolorati marrone per tier con
+  occhi rossi frontali). Sostituiscono le unità vanilla nei piani della Fabbrica
+  Domex: rimossi patch `alwaysUnlocked` e script di sblocco/non più necessari.
+
+## Aggiornamenti v1.12.2
+
+- **Ragni di Erekir visibili in fabbrica anche con regole di pianeta**:
+  lo script rimuove Merui/Cleroi/Anthicus/Tecta/Collaris dai `bannedUnits`
+  del mondo corrente (il filtro del menu fabbrica è
+  `unlockedNow() && !isBanned()`), oltre alla patch `alwaysUnlocked` di v1.12.1.
+
+## Aggiornamenti v1.12.1
+
+- **Ragni di Erekir visibili in fabbrica anche in campagna**: patch vanilla
+  (`alwaysUnlocked: true`) su Merui/Cleroi/Anthicus/Tecta/Collaris — il menu
+  di produzione mostra solo le unità sbloccate, e quelle di Erekir non lo
+  erano senza averle ricercate sul pianeta Erekir.
+
+## Aggiornamenti v1.12.0
+
+- **Fabbrica Domex produce anche i ragni vanilla di Erekir**: Merui, Cleroi,
+  Anthicus, Tecta e Collaris aggiunti come piani (costi in Domex scalati per
+  tier: 15/40/90/220/450 Domex). Sono le unità vanilla originali, nessun
+  contenuto nuovo necessario.
+
+## Aggiornamenti v1.11.0
+
+- **Solo Drone Carbone MK-II**: eliminati il Drone Carbone MK-I e il
+  Ricostruttore Aereo Domex. La Fabbrica Aerea produce direttamente il MK-II
+  tier 2 (20 Domex + 35 rame + 20 piombo, 15 s).
+
+## Aggiornamenti v1.10.0
+
+- **Drone Carbone a due tier**: la Fabbrica Aerea produce il **MK-I** (tier 1,
+  `mineTier` 2); il nuovo **Ricostruttore Aereo Domex** (3×3, consuma 40 Domex)
+  lo trasforma nel **MK-II** — aspetto da Poly vanilla (tier 2) in colori Domex
+  come il drone sabbia (centro e punte anteriori verdi, coda nera), `mineSpeed`
+  3,5 e stiva 20.
+
+## Aggiornamenti v1.9.1
+
+- **Bugfix Drone Carbone**: `mineTier` 1 → **2** (il carbone ha durezza 2:
+  con tier 1 il MinerAI lo escludeva e il drone restava in idle).
+  Coda (retro) del drone carbone dipinta di nero, solo punte anteriori verdi.
+
+## Aggiornamenti v1.9.0
+
+- **Minatori specializzati, niente switching**: rimossa la logica di
+  bilanciamento sabbia/carbone. Il Drone Minatore Domex scava **solo sabbia**,
+  nuovo **Drone Carbone Domex** (terzo piano della Fabbrica Aerea) scava
+  **solo carbone**; se il loro minerale non esiste sulla mappa restano in
+  idle vicino al core (comportamento MinerAI vanilla, nessuna logica custom).
+
+## Aggiornamenti v1.8.3
+
+- **Bugfix bilanciamento minatori**: il loop usava `Groups.unit.size` (metodo,
+  non campo) e non iterava mai i droni. Ora usa `Groups.unit.each(...)`:
+  verificato in simulazione headless (core con 300 sabbia → stance coal).
+
+## Aggiornamenti v1.8.1
+
+- **Bilanciamento sabbia/carbone dei Droni Minatori** (script, isteresi ±200):
+  se la sabbia nel core supera il carbone di oltre 200 i droni scavando carbone;
+  se il carbone supera la sabbia di oltre 200 tornano a scavare sabbia; nella
+  fascia centrale mantengono l'ultimo obiettivo, alternando i carichi.
+
+## Aggiornamenti v1.8.0
+
+- **Nuovo Drone Minatore Domex** (secondo piano della Fabbrica Aerea): volante
+  stile Mono vanilla (marrone Domex con nucleo e punte verdi), ma specializzato:
+  `mineItems: [sand, coal]` — cerca e scava **solo sabbia e carbone** e li
+  scarica al core, esattamente come il Mono. Costo: 10 Domex + 20 rame + 15 piombo, 11 s.
+
+## Aggiornamenti v1.7.0
+
+- **Nuova Fabbrica Aerea Domex (3×3)**: produce **Droni Domex** (unità volanti
+  tier 1 tipo Flare, marrone Domex con accenti verdi su ali, cabina e pad fabbrica).
+  Costo drone: 12 Domex + 25 rame + 10 piombo, 12 s. Richiede energia (1,2/tick).
+- **Drone Domex riparatore**: non spara — con `RepairBeamWeapon` cerca l'unità
+  amica danneggiata più vicina e la ripara (36 HP/s + 0,8% salute max/s,
+  raggio ~115), ideale al seguito dei Camminatori.
+
+## Aggiornamenti v1.6.2
+
+- **Occhi rossi ricollocati sulla fronte vera**: lo sprite delle unità legs ha il
+  davanti in alto (non a destra): i 4 occhi ora sono in fila orizzontale sulla
+  parte anteriore della testa, ben separati, come i ragni veri.
+
+## Aggiornamenti v1.6.1
+
+- **Occhi rossi dei Camminatori riposizionati**: ora sono quattro occhi frontali
+  a ventaglio sul bordo anteriore della testa, ben separati tra loro
+  (prima erano un gruppetto compatto sul lato destro del corpo).
+
+## Aggiornamenti v1.6.0
+
+- **Fabbrica Domex ora richiede energia** (consumo 1,5/tick).
+- **Boost raffreddamento su tutte le torrette Domex** (Cannone, Flak, Artiglieria):
+  con acqua la cadenza aumenta del **+100%**, con criofuido di circa **+200%**
+  (formula vanilla: consumo 0,25 × heatCapacity × moltiplicatore 10;
+  acqua 0,4 → +100% esatto, criofuido 0,9 → +225%).
+- **Nuova Trivella Domex**: `drillTime` 200 contro i 400 della trivella pneumatica
+  (**100% più veloce**), stesso tier 3. Costo: 120 rame, 80 piombo, 60 grafite, 30 Domex.
+- **Nuova torretta Artiglieria Domex**: proiettili esplosivi a caduta da 140 danni
+  (schegge 90), gittata ~340, ricarica lenta ma con lo stesso boost raffreddamento.
+- **Occhi rossi ai Camminatori**: 4 piccoli occhi rossi frontali (come i ragni)
+  disegnati sugli sprite corpo di ogni tier, visibili anche nelle icone `-full`.
+
+## Aggiornamenti v1.5.0
+
+- **Gittata cannoni Camminatori +30%**: 26 → 45,5 blocchi dai tier I a V
+  (lifetime 26/30,875/35,75/40,625/45,5 a velocità 8).
+- **Flak Domex: cadenza raddoppiata** (`reload` 55 → 27,5 tick).
+- **Consumo Domex dei ricostruttori aumentato**: 150 / 300 / 600 / 1000 per gli
+  upgrade a MK-II / MK-III / MK-IV / MK-V. Fabbrica Domex invariata.
+- **Nuovo blocco Convertitore Domex (3×3)**: consuma 10 Domex + 10 grafite +
+  10 metaglass (e energia) e produce **5 titanio** ogni 3 s. Costo: 250 rame,
+  150 piombo, 100 grafite, 40 Domex. Ricerca dopo la Fornace Domex.
+- **Camminatore MK-I più piccolo**: sprite ridimensionato (scala 0,42),
+  `hitSize` 11 → 9, zampe più corte (`legLength` 19 → 15).
+
+## Aggiornamenti v1.4.4
+
+- **Icone torrette nel menu corrette**: sprite Cannone/Flak portati a **64×64 esatti**
+  (blocco 2×2 = size×32 come i vanilla; prima 80px e 52px venivano tagliati/spostati
+  nella generazione dell'icona). La Flak mantiene il contenuto più piccolo (48px
+  centrati nel canvas) così resta visivamente più compatta in gioco.
+
+## Aggiornamenti v1.4.3
+
+- **Icone menu dei Camminatori v2**: le `-full` sono ora ritagli quadrati centrali
+  del corpo scalati a riempire la cella (margini 4 px su 64), come le icone vanilla.
+  La prima versione era scalata per larghezza e restava piccola/alta nel menu.
+
+## Aggiornamenti v1.4.2
+
+- **Icone dei Camminatori nel menu di costruzione corrette**: aggiunti sprite
+  `-full` dedicati (contenuto ritagliato e centrato su canvas 64×64), così le
+  icone nel menu Units sono centrate e a riempimento come quelle vanilla
+  (prima il gioco usava lo sprite del corpo con i suoi margini trasparenti).
+
+## Aggiornamenti v1.4.1
+
+- **Gittata del cannone ridotta e proporzionale al tier**: da 20 blocchi (MK-I)
+  a 35 blocchi (MK-V), in scala lineare (lifetime 20/23,75/27,5/31,25/35 a
+  velocità 8). Prima era 45–60 blocchi. Il lanciafiamme resta a 95–135 unità.
+
+## Aggiornamenti v1.4.0
+
+- **Lanciafiamme a corto raggio su tutti i Camminatori**, in aggiunta al cannone:
+  seconda arma gemella frontale (`ContinuousFlameBulletType`, come il lanciafiamme
+  vanilla) con status *burning*, solo bersagli di terra. Gittata 95→135 e danno
+  1,6→17 per tier (DPS ~19→~204 a bruciapelo, circa il 65–90% del cannone).
+
+## Aggiornamenti v1.3.3
+
+- **Consumo di Domex ai ricostruttori (proporzionale al tier)**, come i consumi item
+  dei ricostruttori vanilla: ogni upgrade consuma Domex all'ingresso del blocco —
+  **15** (MK-II), **30** (MK-III), **60** (MK-IV), **120** (MK-V). La capacità di
+  stoccaggio si adatta da sola (2× il consumo); alimentare con nastri di Domex.
+
+## Aggiornamenti v1.3.2
+
+- **Colore dei Camminatori per tier**: MK-I chiaro (marrone sabbia), ogni upgrade
+  più scuro e saturo, fino al **MK-V marrone profondo**. Rigenerati tutti gli sprite
+  unità (corpo, cellula, gambe) con scala di luminosità decrescente per tier.
+
+## Aggiornamenti v1.3
+
+- **Ricostruttori separati per tier (come i vanilla)**: il Ricostruttore Domex
+  esistente ora fa solo **MK-I → MK-II**; aggiunti **Ricostruttore Domex MK-III**
+  (MK-II → MK-III, 4×4), **MK-IV** (MK-III → MK-IV, 5×5) e **MK-V**
+  (MK-IV → MK-V, 7×7), in catena di ricerca uno dopo l'altro.
+- **Fornace: pulsazione ripristinata e limitata al cerchio centrale** — sistema ibrido:
+  piccoli `DrawPulseShape` da JSON (radiusScl ≤ 0,30, sempre attivi quando produce)
+  + gradiente oscillante chiaro→scuro→chiaro da `scripts/main.js` sopra di essi.
+
+## Aggiornamenti v1.2
+
+- **Fornace Domex — pulsazione solo sul cerchio centrale**: drawer custom in
+  `scripts/main.js` (lato client). Piccolo cerchio centrale con gradiente giallo
+  (arancio scuro ai bordi → giallo chiaro al centro) che oscilla chiaro → scuro → chiaro
+  nel tempo, visibile solo mentre la fornace produce. Rimossi gli anelli grandi precedenti.
+- **Fornace più veloce**: `craftTime` 120 → 90 tick (1 Domex ogni 1,5 s invece di 2 s).
+
+## Aggiornamenti v1.1
+
+- **Fornace Domex — animazione**: il cerchio centrale ora pulsa con anelli concentrici
+  giallo-bianco → giallo → arancione (drawer `DrawMulti` + `DrawPulseShape`), visibili
+  **solo mentre la fornace sta producendo** (il loro spessore è legato al `warmup` del blocco).
+- **Flak Domex più piccola**: sprite ridotto da 80×80 a 52×52 px (ingombro del blocco invariato: 2×2).
+- **Proiettili dei Camminatori più spessi**: larghezza 8→16 e altezza 18→34 dal MK-I al MK-V
+  (prima larghezza di default 5: sembravano una linea di 1 pixel).
+
+## Note di bilanciamento / da testare in gioco
+
+- Valori scelti “a tavolino” seguendo i parametri vanilla (vita muri titanio,
+  ricetta e potenza in stile Kiln, statistiche Arkyid per le unità): vanno provati
+  sul campo e ritoccati, soprattutto DPS dei Camminatori e costo/velocità della fornace.
+- Le unità `legs` usano gli sprite gambe/cellula generati dagli sprite Arkyid
+  ricolorati e scalati per tier (script: `../tools/genera_sprite_domex.py`).
+- Nota sintassi: in `ricostruttore-domex.hjson` il campo `upgrades` usa array
+  annidati multilinea, validi per il parser HJSON (modificato) di Mindustry —
+  la stessa forma usata dalle mod JSON reali — ma rifiutati dai parser HJSON
+  "standard" (es. la libreria Python `hjson`). Non è un errore della mod.
+- In multiplayer, tutti i giocatori devono avere la stessa versione della mod
+  (`hidden: false`, perché aggiunge contenuti di gameplay).
+
+## Crediti
+
+Sprite derivati per ricolorazione da asset vanilla di Mindustry (GPL-3.0, Anuken):
+Kiln, muri in titanio, Ripple (cannone), Swarmer (flak), Ground Factory,
+Additive Reconstructor, Arkyid e icona titanio. Design delle due torrette
+ispirato a *Unlimited Armament Works*.
