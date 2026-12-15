@@ -4,21 +4,21 @@ description: Il gradino finale della linea Domex: enorme camminatore terrestre c
 
 health: 10500
 speed: 0.65
-hitSize: 23
+hitSize: 34.5
 armor: 10
 rotateSpeed: 2.2
 research: domex-t4
 
 legCount: 6
-legLength: 36
-legBaseOffset: 10
+legLength: 54
+legBaseOffset: 15
 legSpeed: 0.15
 legMoveSpace: 1
 
 weapons: [
   {
     x: 0
-    y: 10
+    y: 15
     mirror: false
     reload: 115
     bullet: {
@@ -36,8 +36,8 @@ weapons: [
   }
   {
     # lanciafiamme a corto raggio (in aggiunta al cannone)
-    x: 8
-    y: 4
+    x: 12
+    y: 6
     mirror: true
     rotate: false
     reload: 1

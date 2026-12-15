@@ -9,21 +9,23 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Domex** (item) | risorsa | Lega marrone, `hardness 3`. È un item normale: **si conserva nel core** come gli altri materiali. Sblocco in tech tree dopo il Kiln (con obiettivo *Produce* automatico). |
 | **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 1,5 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
 | **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base. |
-| **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → carbone, come la pressa di grafite. |
+| **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → carbone, come la pressa di grafite. Costruzione: 60 rame + 30 rottami (niente grafite). |
+| **Macinatore Domex** | macinatore 1×1 | Senza energia: 2 rottami → 1 sabbia. |
+| **Frantoio Domex** | frantoio 1×1 | Senza energia: 2 rame → 1 rottami. |
 | **Muro Domex** | muro 1×1 | Costo 6 Domex · **vita 440 = muro in titanio** |
 | **Muro Domex Grande** | muro 2×2 | Costo 24 Domex · **vita 1760 = grande muro in titanio** |
 | **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
 | **Flak Domex** | torretta **antiaerea** | Solo bersagli in volo (`targetGround: false`), proiettili Flak al Domex che esplodono in schegge. Design ispirato alle torrette missilistiche di *Unlimited Armament Works*. |
-| **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra. Sprite da Hail ricolorata. |
+| **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra; raffica da 4 colpi rapidi imprecisi che cadono a grappolo. Sprite da Hail ricolorata. |
 | **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. |
-| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I e Ragno Domex I. I tier superiori si ottengono con i Ricostruttori Domex condivisi |
-| **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi |
-| **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia |
+| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I e Ragno Domex I. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
+| **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi. Il V è 1,5× la taglia vanilla. |
+| **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia. Sirena rotante sull'angolo di uscita, accesa solo in produzione. |
 | **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura le unità amiche danneggiate col raggio verde (`RepairBeamWeapon`) |
 | **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core |
 | **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20. Prodotto direttamente dalla Fabbrica Aerea |
-| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000) |
-| **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 26–45,5 blocchi (208–364 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. |
+| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000). Sirena rotante sull'angolo di uscita, accesa solo in lavorazione. |
+| **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 26–45,5 blocchi (208–364 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. Il MK-V è 1,5× la taglia base. |
 
 Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
 (Kiln per item/fornace, `titanium-wall` per i muri, `ripple` per il cannone,
@@ -42,6 +44,85 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.31.0
+
+- **Sirena rotante anche sulla Fabbrica Aerea Domex** — stessa sirena delle
+  altre fabbriche e dei Ricostruttori: angolo di uscita, coni lunghi,
+  accesa solo mentre produce droni.
+
+## Aggiornamenti v1.30.0
+
+- **Camminatore MK-V ridotto del 25%** — come il Ragno V, ora 1,5× la taglia
+  base (sprite, raggio 34,5, gambe e montaggi ridotti; armi invariate).
+- **Artiglieria Domex: raffica da 4 colpi** — spara 4 proiettili rapidi in
+  sequenza con scarsa precisione (`inaccuracy` 10): cadono a grappolo intorno
+  al bersaglio.
+
+## Aggiornamenti v1.29.0
+
+- **Ragno Domex V ridotto del 25%** — ora 1,5× la taglia vanilla (sprite,
+  raggio corpo 66, gambe e montaggio arma ridotti di conseguenza).
+- **Laser del Ragno V più spesso del doppio** — spessore da 10 a 20,
+  gittata invariata a 480.
+
+## Aggiornamenti v1.28.0
+
+- **Ragno Domex V: laser più spesso e più lungo** — spessore del fascio da
+  8 a 10, gittata aumentata del 50% (320 → 480). Danno invariato.
+
+## Aggiornamenti v1.27.0
+
+- **Camminatore MK-V e Ragno Domex V raddoppiati** — sprite, raggi corpi,
+  gambe e basi gambe (e punti di montaggio armi) del doppio; statistiche di
+  combattimento invariate. Attenzione: ora sono enormi, serve spazio libero
+  intorno al Ricostruttore MK-V per farli uscire.
+- **Sirena rotante su tutti i Ricostruttori Domex** — stessa sirena della
+  Fabbrica (angolo di uscita, accesa solo durante la ricostruzione).
+
+## Aggiornamenti v1.26.0
+
+- **Fabbrica Domex: coni della sirena triplicati** — i due coni di luce gialla
+  trasparenti sono ora tre volte più lunghi (frame 54×54, corpo invariato),
+  sempre accesi solo in produzione.
+
+## Aggiornamenti v1.25.0
+
+- **Fabbrica Domex: sirena raddoppiata e accesa solo in produzione** — ora
+  12×12 pixel, sull'angolo di uscita opposto; i 2 coni di luce gialla sono
+  trasparenti e si dissolvono verso l'esterno ruotando con la sirena.
+  Animazione spenta (niente luce) se la fabbrica non produce, accesa appena
+  va in produzione.
+
+## Aggiornamenti v1.24.0
+
+- **Fabbrica Domex: sirena rotante sull'angolo di uscita** — piccola sirena
+  6×6 pixel animata (12 frame): corpo diviso in 4 settori (+) nero/giallo
+  sfumati, con 2 coni di luce gialla rotanti in direzione opposta.
+
+## Aggiornamenti v1.23.0
+
+- **Pressa al Carbone: costo di costruzione senza grafite** — richiede
+  60 rame + 30 rottami (prima: 60 rame + 30 grafite).
+
+## Aggiornamenti v1.22.0
+
+- **Macinatore/Frantoio Domex: nuovo aspetto stile Polverizzatore** — sprite
+  del Polverizzatore vanilla ricolorati in palette Domex (Frantoio più scuro)
+  con la stessa animazione dell'originale: anello centrale che ruota mentre
+  macina (`-rotator`, velocità 2) sotto la copertura `-top`. Sostituisce il
+  motivo con tacche/anello della v1.21.1.
+
+## Aggiornamenti v1.21.1
+
+- **Macinatore/Frantoio: nuovo aspetto e costi senza Domex** — sprite col motivo
+  richiesto (tacche ai bordi + anello centrale, Frantoio in versione scura);
+  costruzione con solo rame e piombo (niente Domex nei requisiti).
+
+## Aggiornamenti v1.21.0
+
+- **Macinatore Domex (1×1, senza energia)**: macina 2 rottami in 1 sabbia (75 tick).
+- **Nuovo Frantoio Domex (1×1, senza energia)**: macina 2 rame in 1 rottami (60 tick).
 
 ## Aggiornamenti v1.20.0
 

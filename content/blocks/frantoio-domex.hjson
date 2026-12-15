@@ -1,0 +1,45 @@
+type: GenericCrafter
+name: Frantoio Domex
+description: Macina il rame in rottami, senza bisogno di energia. Compatto 1x1: rame in entrata, rottami in uscita.
+
+size: 1
+health: 120
+itemCapacity: 20
+category: crafting
+research: macinatore-domex
+
+requirements: [
+  copper/40
+  lead/20
+]
+
+craftTime: 60
+outputItem: scrap/1
+
+consumes: {
+  items: [
+    copper/2
+  ]
+}
+
+# Aspetto e animazione del Polverizzatore vanilla, in tinta Domex scura:
+# base + anello centrale che ruota mentre macina (-rotator, come l'originale)
+# + copertura superiore (-top).
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawRegion
+      suffix: -rotator
+      spinSprite: true
+      rotateSpeed: 2
+    }
+    {
+      type: DrawRegion
+      suffix: -top
+    }
+  ]
+}

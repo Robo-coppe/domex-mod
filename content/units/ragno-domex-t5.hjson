@@ -6,28 +6,28 @@ description: Clone Domex del Collaris di Erekir: ragno terrestre ammiraglia con 
 health: 18000
 speed: 1.1
 armor: 9
-hitSize: 44
+hitSize: 66
 rotateSpeed: 2
 itemCapacity: 50
 hovering: true
 research: ragno-domex-t4
 
 legCount: 8
-legLength: 30
-legBaseOffset: 12
+legLength: 45
+legBaseOffset: 18
 legMoveSpace: 1
 
 weapons: [
   {
     x: 0
-    y: 8
+    y: 12
     mirror: false
     reload: 12
     bullet: {
       type: LaserBulletType
       damage: 30
-      length: 320
-      width: 8
+      length: 480
+      width: 20
       colors: [ff5a26, ffa03c, fff3b0]
     }
   }

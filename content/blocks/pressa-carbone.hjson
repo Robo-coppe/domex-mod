@@ -10,7 +10,7 @@ research: graphite-press
 
 requirements: [
   copper/60
-  graphite/30
+  scrap/30
 ]
 
 craftTime: 90

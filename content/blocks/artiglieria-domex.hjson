@@ -20,6 +20,14 @@ targetAir: false
 targetGround: true
 shake: 2
 
+# Raffica da 4 colpi rapidi in sequenza, con scarsa precisione:
+# i proiettili cadono a grappolo intorno al bersaglio.
+inaccuracy: 10
+shoot: {
+  shots: 4
+  shotDelay: 7
+}
+
 ammoTypes: {
   domex-mod-domex: {
     type: ArtilleryBulletType

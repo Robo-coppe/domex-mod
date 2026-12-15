@@ -1,0 +1,45 @@
+type: GenericCrafter
+name: Macinatore Domex
+description: Macina i rottami in sabbia, senza bisogno di energia. Compatto 1x1, ideale vicino ai punti di demolizione.
+
+size: 1
+health: 120
+itemCapacity: 20
+category: crafting
+research: separator
+
+requirements: [
+  copper/50
+  lead/25
+]
+
+craftTime: 75
+outputItem: sand/1
+
+consumes: {
+  items: [
+    scrap/2
+  ]
+}
+
+# Aspetto e animazione del Polverizzatore vanilla, in tinta Domex:
+# base + anello centrale che ruota mentre macina (-rotator, come l'originale)
+# + copertura superiore (-top).
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawRegion
+      suffix: -rotator
+      spinSprite: true
+      rotateSpeed: 2
+    }
+    {
+      type: DrawRegion
+      suffix: -top
+    }
+  ]
+}
