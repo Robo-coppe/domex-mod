@@ -14,7 +14,7 @@ requirements: [
 ]
 
 craftTime: 90
-outputItem: coal/1
+outputItem: coal/3
 
 consumes: {
   items: [

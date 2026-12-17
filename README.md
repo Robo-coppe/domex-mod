@@ -7,11 +7,12 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | Contenuto | Tipo | Dettagli |
 |---|---|---|
 | **Domex** (item) | risorsa | Lega marrone, `hardness 3`. È un item normale: **si conserva nel core** come gli altri materiali. Sblocco in tech tree dopo il Kiln (con obiettivo *Produce* automatico). |
+| **Domex Planet** | pianeta | Pianeta senza campagna sulla griglia di Serpulo: partenza dal settore 170 generato facile (niente tutorial), tutti gli altri settori generati da scoprire giocando. Generazione e ondate vanilla. Tech tree invariato (Serpulo). |
 | **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 1,5 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
 | **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base. |
-| **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → carbone, come la pressa di grafite. Costruzione: 60 rame + 30 rottami (niente grafite). |
-| **Macinatore Domex** | macinatore 1×1 | Senza energia: 2 rottami → 1 sabbia. |
-| **Frantoio Domex** | frantoio 1×1 | Senza energia: 2 rame → 1 rottami. |
+| **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → 3 carbone per ciclo, come la pressa di grafite. Costruzione: 60 rame + 30 rottami (niente grafite). |
+| **Macinatore Domex** | macinatore 1×1 | Senza energia: 2 rottami → 2 sabbia. |
+| **Frantoio Domex** | frantoio 1×1 | Senza energia: 2 rame **o** 2 piombo → 2 rottami. |
 | **Muro Domex** | muro 1×1 | Costo 6 Domex · **vita 440 = muro in titanio** |
 | **Muro Domex Grande** | muro 2×2 | Costo 24 Domex · **vita 1760 = grande muro in titanio** |
 | **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
@@ -44,6 +45,45 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.35.0
+
+- **Frantoio Domex: accetta anche il piombo** — macina 2 rottami da
+  2 rame **oppure** 2 piombo (consumo alternativo, a ciclo).
+- **Bonus risorse settori Domex** — alla prima apertura di un settore
+  Domex il nucleo riceve 3000 silicio, 3000 grafite e 3000 metaglass
+  (una volta per settore).
+
+## Aggiornamenti v1.34.0
+
+- **Macinatore/Frantoio: output raddoppiato** — 2 rottami → 2 sabbia e
+  2 rame → 2 rottami per ciclo (consumi invariati).
+- **Pressa al Carbone: carbone triplicato** — 3 carbone per ciclo
+  (consumi invariati).
+
+## Aggiornamenti v1.33.0
+
+- **Domex Planet senza campagna** — nessun preset (niente tutorial):
+  si parte dal settore 170 generato facile e tutti gli altri settori si
+  scoprono giocando, nessuno bloccato da requisiti missione. Menù
+  costruzione non più legato alle missioni campagna. Generazione e
+  ondate **vanilla** (niente rimescolamento/raddoppio: semplificazione
+  dopo un crash legato al generatore esteso).
+- **Fix menù costruzione su Domex Planet** — i contenuti ora sono
+  "mostrabili" anche su questo pianeta (prima il menù risultava vuoto);
+  tech tree di Serpulo invariato.
+- **Progressione senza requisito nucleo** — i settori adiacenti a quelli
+  catturati sono sbarcabili senza il vincolo "Core: Foundation Required"
+  (ottenibile solo con le missioni preset, assenti su questo pianeta).
+- **Cromia Domex del pianeta** — atmosfera, nuvole e colori della sfera
+  in tonalità bronzo/marrone nella schermata di selezione dei settori.
+
+## Aggiornamenti v1.32.0
+
+- **Nuovo pianeta Domex Planet** — clone di Serpulo con tutta la campagna
+  (stessi preset missione). I settori generati (non campagna) hanno i
+  contenuti rimescolati casualmente e ondate + nemici di tier 1 raddoppiati.
+  L'albero tecnologico non è toccato: resta quello di Serpulo.
 
 ## Aggiornamenti v1.31.0
 

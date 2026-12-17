@@ -14,7 +14,7 @@ requirements: [
 ]
 
 craftTime: 75
-outputItem: sand/1
+outputItem: sand/2
 
 consumes: {
   items: [

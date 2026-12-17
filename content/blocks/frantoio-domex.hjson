@@ -1,6 +1,6 @@
 type: GenericCrafter
 name: Frantoio Domex
-description: Macina il rame in rottami, senza bisogno di energia. Compatto 1x1: rame in entrata, rottami in uscita.
+description: Macina il rame o il piombo in rottami, senza bisogno di energia. Compatto 1x1: rame o piombo in entrata, rottami in uscita.
 
 size: 1
 health: 120
@@ -14,7 +14,7 @@ requirements: [
 ]
 
 craftTime: 60
-outputItem: scrap/1
+outputItem: scrap/2
 
 consumes: {
   items: [
