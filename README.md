@@ -9,24 +9,30 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Domex** (item) | risorsa | Lega marrone, `hardness 3`. È un item normale: **si conserva nel core** come gli altri materiali. Sblocco in tech tree dopo il Kiln (con obiettivo *Produce* automatico). |
 | **Domex Planet** | pianeta | Pianeta senza campagna sulla griglia di Serpulo: partenza dal settore 170 generato facile (niente tutorial), tutti gli altri settori generati da scoprire giocando. Generazione e ondate vanilla. Tech tree invariato (Serpulo). |
 | **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 1,5 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
-| **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base. |
+| **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base e sirena rotante sull'angolo quando in produzione. |
+| **Convertitore Domex** | crafter 3×3 | 10 Domex + 10 grafite + 10 metaglass + energia (2/tick) → **5 titanio** ogni 1,5 s (90 tick), buffer 40. Costo: 250 rame, 150 piombo, 100 grafite, 40 Domex. Sblocco: dopo la Fornace Domex. |
 | **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → 3 carbone per ciclo, come la pressa di grafite. Costruzione: 60 rame + 30 rottami (niente grafite). |
+| **Nastro Domex** | nastro 1×1 | Velocità 1,5× il nastro di titanio. |
+| **Nastro Ponte Domex** | ponte 1×1 | Trasparente come il ponte vanilla, ma collega fino a 8 blocchi di distanza. |
+| **Condotto Ponte Domex** | ponte liquidi 1×1 | Trasparente, collega fino a 8 blocchi (vanilla: 5). |
 | **Macinatore Domex** | macinatore 1×1 | Senza energia: 2 rottami → 2 sabbia. |
 | **Frantoio Domex** | frantoio 1×1 | Senza energia: 2 rame **o** 2 piombo → 2 rottami. |
 | **Muro Domex** | muro 1×1 | Costo 6 Domex · **vita 440 = muro in titanio** |
 | **Muro Domex Grande** | muro 2×2 | Costo 24 Domex · **vita 1760 = grande muro in titanio** |
+| **Caveau Domex** | deposito 3×3 | Capienza doppia del Vault vanilla: **2000 per risorsa**. Costo: 250 Domex + 125 torio. |
 | **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
 | **Flak Domex** | torretta **antiaerea** | Solo bersagli in volo (`targetGround: false`), proiettili Flak al Domex che esplodono in schegge. Design ispirato alle torrette missilistiche di *Unlimited Armament Works*. |
 | **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra; raffica da 4 colpi rapidi imprecisi che cadono a grappolo. Sprite da Hail ricolorata. |
 | **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. |
-| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I e Ragno Domex I. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
+| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I, Ragno Domex I e Sfera Domex. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
 | **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi. Il V è 1,5× la taglia vanilla. |
 | **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia. Sirena rotante sull'angolo di uscita, accesa solo in produzione. |
-| **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura le unità amiche danneggiate col raggio verde (`RepairBeamWeapon`) |
-| **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core |
-| **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20. Prodotto direttamente dalla Fabbrica Aerea |
+| **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura unità amiche e strutture danneggiate col raggio verde (`RepairBeamWeapon`) |
+| **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core; in idle ripara le strutture vicine |
+| **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20; in idle ripara le strutture vicine. Prodotto direttamente dalla Fabbrica Aerea |
 | **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000). Sirena rotante sull'angolo di uscita, accesa solo in lavorazione. |
 | **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 26–45,5 blocchi (208–364 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. Il MK-V è 1,5× la taglia base. |
+| **Sfere Domex I–V** | unità terrestri rotolanti (hover) | Sfera metallica lucida senza occhi che rotola (rotazione legata a direzione/velocità), corazza 8, nessun'arma: esplode al contatto con nemici/edifici (450 danni, raggio 70). |
 
 Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
 (Kiln per item/fornace, `titanium-wall` per i muri, `ripple` per il cannone,
@@ -45,6 +51,101 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.41.1
+
+- **Ponti Domex più resistenti** — Nastro Ponte e Condotto Ponte Domex:
+  vita 160 (4× i 40 dei ponti vanilla) e corazza 3 (vanilla: 0).
+
+## Aggiornamenti v1.41.0
+
+- **Nuovo Condotto Ponte Domex** — come il Nastro Ponte Domex ma per i
+  liquidi: trasparente, collega fino a 8 blocchi (contro i 5 del condotto
+  a ponte vanilla), capacità 120. Costo: 4 grafite, 8 metaglass, 5 Domex.
+  Ricerca dopo il condotto a ponte vanilla.
+
+## Aggiornamenti v1.40.1
+
+- **Drone Domex ripara anche le strutture** — il raggio verde ora cura
+  sia le unità amiche sia gli edifici danneggiati nel suo raggio, anche
+  quando lo sposti a comando (`targetBuildings: true`).
+
+## Aggiornamenti v1.40.0
+
+- **Nuove Sfere Domex II–V** — linea a 5 tier come Camminatori e Ragni:
+  I dalla Fabbrica, II–V dai Ricostruttori Domex condivisi. Diametro
+  disegnato 2/3/4/5/6 blocchi (max 6×6), tinta più scura per tier.
+
+  | Tier | Vita | Corazza | Ingombro | Velocità | Esplosione | Raggio |
+  |---|---|---|---|---|---|---|
+  | I | 900 | 8 | 22 | 2,6 | 450 | 70 |
+  | II | 2400 | 10 | 33 | 2,3 | 1000 | 95 |
+  | III | 6000 | 13 | 44 | 2,0 | 2200 | 125 |
+  | IV | 14000 | 16 | 55 | 1,7 | 4800 | 160 |
+  | V | 30000 | 20 | 66 | 1,4 | 10000 | 200 |
+
+  Raggio di attrazione verso i nemici 260→380; dal tier III esplosione
+  grande (effetto reattore) e scossa dello schermo crescente.
+- **Ombra rotonda più visibile** — sfumata solo sul bordo, 1,45× il
+  diametro: ora si vede attorno alla sfera.
+- **Sfere sotto le unità a gambe** — corpo e ombre disegnati al layer
+  delle unità di terra: Camminatori e Ragni passano sopra le sfere.
+- **Nastro Ponte Domex** — aggiunti gli sprite `-end`, `-bridge`, `-arrow`
+  mancanti (prima comparivano riquadri "oh no").
+
+## Aggiornamenti v1.39.1
+
+- **Sfera Domex: niente più ombra ottagonale** — l'ombra vanilla sotto la
+  sfera è disattivata davvero (prima veniva disegnata la regione "error"
+  dell'atlante tinta di scuro); resta solo l'ombra portata sfumata, fissa
+  in basso a destra, opposta al riflesso. Spenti anche lo sprite base e il
+  contorno grigio vanilla (l'alone ottagonale attorno alla sfera): la sfera
+  è disegnata solo dai frame di rotolamento.
+- **Sfera Domex: bordi morbidi** — bordo nero schiarito e contorno grigio
+  sottile e sfumato come le unità vanilla (tutti i 256 frame + icona). I frame di rotolamento sono ora in un unico
+  foglio `sfera-domex-rollsheet.png` (16×16 da 64 px); i vecchi file singoli
+  `sfera-domex-roll-D-P.png` restano solo come riserva.
+- **Sfera Domex: ombra circolare** — nuova ombra rotonda sfumata centrata
+  sotto la sfera (`sfera-domex-groundshadow`), oltre a quella portata.
+
+## Aggiornamenti v1.39.0
+
+- **Nuovi nastri Domex** — Nastro Domex con velocità 1,5× il nastro di
+  titanio e Nastro Ponte Domex trasparente con lunghezza 8 blocchi
+  (contro i 5 del ponte vanilla).
+
+## Aggiornamenti v1.38.0
+
+- **Nuova unità Sfera Domex** (dalla Fabbrica Domex, nuovo ramo) — sfera
+  metallica lucida terrestre senza occhi che **rotola** in movimento
+  (animazione 16×16 frame: giunture con rivetti Domex chiari che scorrono
+  sulla superficie, cerchio polare rosso, riflesso fisso, ombra morbida
+  portata senza anello vanilla), molto corazzata, senza armi:
+  **esplode al contatto** con edifici o nemici (450 danni in raggio 70).
+  Se viene abbattuta a distanza, non esplode. Se non comandata dal
+  giocatore, viene attratta dal nemico più vicino nel raggio (260),
+  sterzando intorno a pareti/elevazioni invece di incastrarsi.
+- **Droni minatori in fuga** — se un nemico entra nel loro raggio (200)
+  e non sono sotto comando manuale, scappano via invece di farsi
+  abbattere mentre minano; il mining riprende a zona libera. Da ferma non sfarfalla.
+
+## Aggiornamenti v1.37.0
+
+- **Nuovo Caveau Domex** — deposito 3×3 con capienza doppia rispetto al
+  Vault vanilla (2000 per risorsa invece di 1000).
+- **Sirena rotante sulla Fornace Domex Avanzata** — stessa sirena di
+  fabbriche e ricostruttori, accesa solo mentre la fornace cuoce, sul
+  lato opposto al flag di stato.
+- **Fix conteggio Domex nella ricerca** — Domex Planet condivide l’albero
+  tecnologico di Serpulo: le risorse stoccate nei suoi settori catturati
+  contano per sbloccare i blocchi (es. Caveau Domex).
+
+## Aggiornamenti v1.36.0
+
+- **Droni minatori: riparazione in idle** — Minatore (sabbia) e Carbone
+  MK-II hanno un raggio riparatore per le strutture: in idle (o fermi su
+  comando manuale) riparano gli edifici danneggiati vicini. Il mining
+  resta invariato.
 
 ## Aggiornamenti v1.35.0
 

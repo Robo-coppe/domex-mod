@@ -2,7 +2,7 @@ type: flying
 flying: true
 lowAltitude: true
 name: Drone Carbone Domex MK-II
-description: Drone minatore volante tier 2 (aspetto da Poly vanilla in colori Domex): scava solo carbone (mineSpeed 3,5, stiva 20) e lo scarica al core.
+description: Drone minatore volante tier 2 (aspetto da Poly vanilla in colori Domex): scava solo carbone (mineSpeed 3,5, stiva 20) e lo scarica al core; in idle ripara con il raggio verde le strutture danneggiate vicine.
 
 health: 240
 speed: 2.1
@@ -19,3 +19,24 @@ mineSpeed: 3.5
 mineItems: [coal]
 defaultCommand: mine
 research: fabbrica-aerea-domex
+
+# Raggio riparatore per le strutture in idle/comando manuale (come il Minatore)
+weapons: [
+  {
+    type: RepairBeamWeapon
+    x: 0
+    y: 4
+    reload: 1
+    targetUnits: false
+    targetBuildings: true
+    repairSpeed: 0.4
+    fractionRepairSpeed: 0.005
+    beamWidth: 2
+    laserColor: 7dff9a
+    healColor: 7dff9a
+    bullet: {
+      type: BasicBulletType
+      maxRange: 115
+    }
+  }
+]

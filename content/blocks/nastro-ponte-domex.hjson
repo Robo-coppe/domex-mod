@@ -1,0 +1,21 @@
+type: BufferedItemBridge
+name: Nastro Ponte Domex
+description: Ponte trasportatore Domex trasparente: collega fino a 8 blocchi di distanza (invece dei 5 del ponte vanilla).
+
+range: 7
+speed: 74
+arrowSpacing: 6
+bufferCapacity: 14
+crushFragile: true
+fadeIn: false
+moveArrows: false
+health: 160
+armor: 3
+category: distribution
+research: bridge-conveyor
+
+requirements: [
+  lead/6
+  copper/6
+  domex-mod-domex/5
+]

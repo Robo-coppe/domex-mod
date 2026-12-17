@@ -1,0 +1,20 @@
+type: hover
+alwaysUnlocked: true
+name: Sfera Domex III
+description: Sfera Domex di tier 3: 4 blocchi di diametro, piu' corazzata e con un'esplosione al contatto piu' potente (2200 danni, raggio 125).
+
+health: 6000
+speed: 2.0
+accel: 0.18
+drag: 0.05
+rotateSpeed: 12
+range: 50
+hitSize: 44
+armor: 13
+itemCapacity: 0
+mineTier: 0
+mineSpeed: 0
+buildSpeed: 0
+shadowElevation: 0
+drawSoftShadow: false
+research: sfera-domex-t2

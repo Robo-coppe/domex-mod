@@ -2,7 +2,7 @@ type: flying
 flying: true
 lowAltitude: true
 name: Drone Domex
-description: Drone volante di supporto: non spara, cerca le unita' amiche danneggiate e le ripara con il raggio verde finche' non sono guarite.
+description: Drone volante di supporto: non spara, ripara con il raggio verde le unita' amiche e le strutture danneggiate vicine (anche spostato a comando).
 
 health: 170
 speed: 2.4
@@ -27,7 +27,7 @@ weapons: [
     y: 4
     reload: 1
     targetUnits: true
-    targetBuildings: false
+    targetBuildings: true
     repairSpeed: 0.6
     fractionRepairSpeed: 0.008
     beamWidth: 2

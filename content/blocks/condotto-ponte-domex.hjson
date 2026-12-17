@@ -1,0 +1,21 @@
+type: LiquidBridge
+name: Condotto Ponte Domex
+description: Condotto a ponte Domex trasparente: trasporta liquidi fino a 8 blocchi di distanza (invece dei 5 del condotto a ponte vanilla).
+
+range: 7
+liquidCapacity: 120
+arrowSpacing: 6
+fadeIn: false
+moveArrows: false
+floating: true
+hasPower: false
+health: 160
+armor: 3
+category: liquid
+research: bridge-conduit
+
+requirements: [
+  graphite/4
+  metaglass/8
+  domex-mod-domex/5
+]

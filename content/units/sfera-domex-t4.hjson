@@ -1,0 +1,20 @@
+type: hover
+alwaysUnlocked: true
+name: Sfera Domex IV
+description: Sfera Domex di tier 4: 5 blocchi di diametro, piu' corazzata e con un'esplosione al contatto piu' potente (4800 danni, raggio 160).
+
+health: 14000
+speed: 1.7
+accel: 0.18
+drag: 0.05
+rotateSpeed: 12
+range: 50
+hitSize: 55
+armor: 16
+itemCapacity: 0
+mineTier: 0
+mineSpeed: 0
+buildSpeed: 0
+shadowElevation: 0
+drawSoftShadow: false
+research: sfera-domex-t3

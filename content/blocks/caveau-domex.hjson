@@ -1,0 +1,14 @@
+type: StorageBlock
+name: Caveau Domex
+description: Versione Domex del Caveau: deposito 3x3 con capienza doppia (2000 per risorsa) rispetto al Caveau vanilla.
+
+size: 3
+itemCapacity: 2000
+scaledHealth: 55
+category: effect
+research: vault
+
+requirements: [
+  domex-mod-domex/250
+  thorium/125
+]

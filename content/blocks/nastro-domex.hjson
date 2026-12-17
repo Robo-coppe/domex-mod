@@ -1,0 +1,15 @@
+type: Conveyor
+name: Nastro Domex
+description: Nastro trasportatore Domex: velocita' 1,5x il nastro di titanio.
+
+health: 65
+speed: 0.1202
+displayedSpeed: 15
+category: distribution
+research: titanium-conveyor
+
+requirements: [
+  copper/1
+  lead/1
+  domex-mod-domex/1
+]
