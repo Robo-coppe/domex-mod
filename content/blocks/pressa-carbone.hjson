@@ -1,6 +1,6 @@
 type: GenericCrafter
-name: Pressa al Carbone
-description: Come la pressa di grafite ma senza energia: comprime sabbia e rame per ottenere carbone.
+name: Pressa al Carbone Domex
+description: Pressa Domex senza energia, al doppio della velocita' della versione base: comprime sabbia e rame per ottenere carbone.
 
 size: 2
 health: 220
@@ -13,7 +13,7 @@ requirements: [
   scrap/30
 ]
 
-craftTime: 90
+craftTime: 45
 outputItem: coal/3
 
 consumes: {

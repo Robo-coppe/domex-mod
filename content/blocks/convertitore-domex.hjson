@@ -1,6 +1,6 @@
 type: GenericCrafter
 name: Convertitore Domex
-description: Converte 10 Domex, 10 grafite e 10 metaglass in 5 titanio. Richiede energia.
+description: Converte 10 Domex, 10 grafite e 10 metaglass in 10 titanio. Richiede energia.
 
 size: 3
 health: 650
@@ -16,7 +16,7 @@ requirements: [
 
 craftTime: 90
 itemCapacity: 40
-outputItem: titanium/5
+outputItem: titanium/10
 
 consumes: {
   items: [

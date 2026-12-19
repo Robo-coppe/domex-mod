@@ -32,6 +32,14 @@ const fornaceDrawer = extend(DrawBlock, {
     const pd = prevDrawers[block.name];
     if (pd != null) pd.load(block);
   },
+  // icona del blocco (menu, costruzione in corso): senza questo metodo il
+  // DrawBlock base restituisce un array vuoto e durante la costruzione il
+  // gioco disegna il segnaposto "oh no" al posto dello sprite
+  icons(block) {
+    const pd = prevDrawers[block.name];
+    if (pd != null) return pd.icons(block);
+    return this.super$icons(block);
+  },
   draw(build) {
     // 1) drawer originale dal JSON: sprite base + anelli pulsanti piccoli
     const pd = prevDrawers[build.block.name];
@@ -101,7 +109,9 @@ function drawFabbricaBeacon() {
         active = build.currentPlan != -1 && build.efficiency > 0;
       } else if (isAdvanced) {
         // blocchi avanzati: in produzione (warmup > 0, come la pulsazione centrale)
-        active = buildWarmup(build) > 0.01;
+        // torrette avanzate: accesa mentre spara (ha un bersaglio)
+        if (String(build.block.category) == "turret") active = build.isShooting();
+        else active = buildWarmup(build) > 0.01;
       } else {
         // ricostruttore: payload presente, alimentato e in lavorazione
         active = build.payload != null && build.efficiency > 0 && build.progress > 0;
@@ -170,25 +180,49 @@ Events.on(WorldLoadEvent, event => {
       sector.clearInfo();
     }
 
-    // bonus risorse una-tantum per settore: 3000 silicio/grafite/metaglass
-    // nel deposito del nucleo alla prima apertura del settore Domex
+    // Ondate da sopravvivere per catturare il settore: il doppio del valore
+    // vanilla (10 + 5 * max(minaccia*10, 1): 25 a minaccia 0,3 -> 50).
+    // Idempotente: raddoppia solo se il valore corrente e' ancora quello
+    // vanilla, cosi' un salvataggio gia' a 50 non diventa 100. Settori con
+    // base nemica (winWave <= 0) invariati. clearInfo() sopra azzera
+    // info.winWave, quindi lo si riscrive per entrambi.
     try {
-      const core = Vars.state.rules.defaultTeam.core();
-      const key = "domex-grant-" + sector.planet.name + "-" + sector.id;
-      if (core != null && !Core.settings.getBool(key, false)) {
-        core.items.add(Items.silicon, 3000);
-        core.items.add(Items.graphite, 3000);
-        core.items.add(Items.metaglass, 3000);
-        Core.settings.put(key, true);
+      const base = 10 + 5 * Math.max(Math.floor(sector.threat * 10 + 1e-4), 1);
+      const cur = Vars.state.rules.winWave;
+      if (cur > 0 && cur == base) {
+        Vars.state.rules.winWave = base * 2;
+        sector.info.winWave = base * 2;
+      } else if (cur == base * 2) {
+        sector.info.winWave = cur;
       }
     } catch (e) {}
+
+    // Dotazione iniziale SOLO per l'avvio del settore di partenza (startSector del
+    // Domex Planet), finche' non e' catturato: rame, piombo, silicio, grafite
+    // e metaglass portati a 1000. Nessun flag nei settings: il settore di
+    // partenza e' rigenerato da zero a ogni apertura, quindi la dotazione
+    // riguarda solo l'avvio del settore 0 e non si riattiva negli altri settori
+    // ne' dopo un azzeramento delle impostazioni di gioco.
+    if (sector.id == sector.planet.startSector && !sector.info.wasCaptured) {
+      try {
+        const core = Vars.state.rules.defaultTeam.core();
+        if (core != null) {
+          const dotazione = [Items.copper, Items.lead, Items.silicon, Items.graphite, Items.metaglass];
+          for (let i = 0; i < dotazione.length; i++) {
+            const item = dotazione[i];
+            const mancante = 1000 - core.items.get(item);
+            if (mancante > 0) core.items.add(item, mancante);
+          }
+        }
+      } catch (e) {}
+    }
   } catch (e) {}
 });
 
 // Domex Planet: pianeta sulla griglia di Serpulo con generatore VANILLA
 // invariato (spawn e ondate identici a Serpulo, nessun rimescolamento ne'
 // raddoppio). Nessun preset (niente tutorial/missioni): si parte dal
-// settore 170 generato facile e si scoprono gli altri giocando. Il
+// settore 0 generato facile e si scoprono gli altri giocando. Il
 // pianeta JSON usa un generatore placeholder: qui viene sostituito con
 // un nuovo SerpuloPlanetGenerator vanilla.
 let domexPlanetPatched = false;
@@ -254,8 +288,8 @@ function patchDomexPlanet() {
     }
   } catch (e) {}
 
-  // Unico preset: Ground Zero al suo settore vanilla di partenza (170),
-  // come in Serpulo. Tutti gli altri settori sono generati vanilla e
+  // Nessun preset (settore di partenza: 0, vedi planets/domex-planet.hjson),
+  // Tutti gli altri settori sono generati vanilla e
   // scopribili giocando (nessun blocco da requisiti di missione).
 
   // Progressione: i settori catturati di Domex Planet sono lanciabili
@@ -282,7 +316,10 @@ function patchDomexPlanet() {
       for (let i = 0; i < list.size; i++) {
         try {
           let c = list.get(i);
-          if (c.shownPlanets != null) c.shownPlanets.add(dp);
+          // solo se l'insieme non e' vuoto: vuoto = visibile su tutti i pianeti
+          // (sorgenti/vuoti sandbox, ecc.); aggiungere Domex Planet a un insieme
+          // vuoto li limiterebbe a quel solo pianeta, nascondendoli altrove
+          if (c.shownPlanets != null && c.shownPlanets.size > 0) c.shownPlanets.add(dp);
         } catch (e) {}
       }
     }
@@ -292,11 +329,38 @@ function patchDomexPlanet() {
 
   // Nessun preset su Domex Planet (niente tutorial/missioni campagna):
   // il settore di partenza e' generato, senza base nemica e con minaccia
-  // minima vanilla (0.3: sotto, Waves.generate produce gruppi patologici).
+  // media (0.4; sotto 0.3 Waves.generate produce gruppi patologici).
   try {
     const start = dp.sectors.get(dp.startSector);
     start.generateEnemyBase = false;
-    start.threat = 0.3;
+    start.threat = 0.4;
+  } catch (e) {}
+
+  // Difficolta' crescente intorno alla partenza: i settori entro 3 salti dal
+  // settore di partenza hanno minaccia in fascia 0.4-0.5 / 0.5-0.6 / 0.6-0.7
+  // (portata dentro la fascia, in alto o in basso) e quelli a 1 salto non
+  // hanno base nemica. Oltre: vanilla.
+  try {
+    const caps = [0.5, 0.6, 0.7];
+    const seen = {};
+    seen[dp.startSector] = 0;
+    let ring = [dp.sectors.get(dp.startSector)];
+    for (let hop = 0; hop < caps.length; hop++) {
+      let next = [];
+      for (let ri = 0; ri < ring.length; ri++) {
+        let near = ring[ri].near();
+        for (let ni = 0; ni < near.size; ni++) {
+          let s = near.get(ni);
+          if (seen[s.id] !== undefined) continue;
+          seen[s.id] = hop + 1;
+          next.push(s);
+          if (hop == 0) s.generateEnemyBase = false;
+          if (s.threat > caps[hop]) s.threat = caps[hop];
+          else if (s.threat < caps[hop] - 0.1) s.threat = caps[hop] - 0.1;
+        }
+      }
+      ring = next;
+    }
   } catch (e) {}
 }
 
@@ -752,5 +816,92 @@ function patchFornace() {
   }
 }
 
-Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); });
-Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); });
+// Swarmer Domex Avanzato: copia dallo Swarmer vanilla la raffica a 4 canne, il
+// suono e TUTTE le munizioni (copie dei proiettili: lo Swarmer originale non
+// viene toccato); il Domex e' gia' definito nel JSON. Poi limitRange() adegua
+// la vita dei proiettili alla nuova gittata (+30%).
+let swarmerDomexPatched = false;
+
+function patchSwarmerDomex() {
+  if (swarmerDomexPatched) return;
+  let t = null;
+  const blocks = Vars.content.blocks();
+  for (let i = 0; i < blocks.size; i++) {
+    if (blocks.get(i).name == "domex-mod-swarmer-domex-avanzato") { t = blocks.get(i); break; }
+  }
+  if (t == null) return;
+  swarmerDomexPatched = true;
+  const v = Blocks.swarmer;
+  try { t.shoot = v.shoot.copy(); } catch (e) { t.shoot = v.shoot; }
+  try { t.shootSound = v.shootSound; } catch (e) {}
+  try {
+    v.ammoTypes.each((item, bt) => {
+      t.ammoTypes.put(item, bt.copy());
+      // il filtro degli oggetti accettati e' calcolato in init(): aggiungi i nuovi
+      // (itemFilter e' un boolean[] Java: assegnazione per indice, niente .set)
+      try { t.itemFilter[item.id] = true; } catch (e1) {}
+    });
+  } catch (e) {}
+  try { t.limitRange(); } catch (e) {}
+}
+
+// Deviatore Domex 2x2 (troppopieno): trasferimento istantaneo come lo Smistatore.
+// Direzione "dritto" = lato opposto a quello da cui entra l'oggetto; se nessun
+// edificio li' accetta, prova i due lati alternando. Non rimanda mai indietro.
+function deviatoreCandidati(build, source, dir) {
+  const out = [];
+  const prox = build.proximity;
+  for (let i = 0; i < prox.size; i++) {
+    let p = prox.get(i);
+    if (p == source || p.team != build.team) continue;
+    if ((p.relativeToEdge(build.tile) + 2) % 4 == dir) out.push(p);
+  }
+  return out;
+}
+
+const deviatoreTurno = {};
+function deviatoreTarget(build, source, item, commit) {
+  const from = build.relativeToEdge(source.tile);
+  if (from < 0) return null;
+  const inst = source.block.instantTransfer;
+  const ok = p => !(inst && p.block.instantTransfer) && p.acceptItem(build, item);
+  const dritti = deviatoreCandidati(build, source, (from + 2) % 4);
+  for (let i = 0; i < dritti.length; i++) if (ok(dritti[i])) return dritti[i];
+  const lati = deviatoreCandidati(build, source, (from + 1) % 4)
+    .concat(deviatoreCandidati(build, source, (from + 3) % 4));
+  if (lati.length == 0) return null;
+  const start = Number(deviatoreTurno[build.pos()] || 0);
+  for (let k = 0; k < lati.length; k++) {
+    let p = lati[(start + k) % lati.length];
+    if (ok(p)) { if (commit) deviatoreTurno[build.pos()] = (start + k + 1) % 64; return p; }
+  }
+  return null;
+}
+
+let deviatorePatched = false;
+function patchDeviatore() {
+  if (deviatorePatched) return;
+  const b = Vars.content.getByName(ContentType.block, "domex-mod-deviatore-domex");
+  if (b == null) return;
+  deviatorePatched = true;
+  b.instantTransfer = true;
+  b.buildType = () => extend(Building, {
+    acceptItem(source, item) {
+      return this.team == source.team && deviatoreTarget(this, source, item) != null;
+    },
+    handleItem(source, item) {
+      const t = deviatoreTarget(this, source, item, true);
+      if (t != null) t.handleItem(this, item);
+    },
+    getMaximumAccepted(item) { return 0; }
+  });
+}
+
+Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); });
+Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); });
+
+
+
+
+
+

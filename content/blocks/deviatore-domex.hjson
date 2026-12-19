@@ -1,0 +1,22 @@
+type: Router
+name: Deviatore Domex
+description: Deviatore di troppopieno Domex 2x2: gli oggetti proseguono dritti; quando davanti e' pieno o bloccato escono dai lati (a turno). Accetta ingressi da qualunque lato, senza buffer e senza rimandare nulla indietro.
+
+size: 2
+health: 220
+armor: 3
+itemCapacity: 1
+solid: false
+update: true
+hasItems: true
+destructible: true
+underBullets: true
+category: distribution
+research: overflow-gate
+
+requirements: [
+  lead/6
+  copper/6
+  domex-mod-domex/4
+]
+

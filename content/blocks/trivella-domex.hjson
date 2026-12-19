@@ -1,6 +1,6 @@
 type: Drill
 name: Trivella Domex
-description: Estrae le risorse il doppio piu' velocemente della trivella pneumatica (drillTime 200 contro 400), stesso livello di durezza (tier 3).
+description: Estrae le risorse il doppio piu' velocemente della trivella pneumatica (drillTime 200 contro 400), stesso livello di durezza (tier 3). L'acqua la potenzia del 60%, come sulla trivella pneumatica.
 
 size: 2
 health: 210
@@ -9,9 +9,18 @@ drillTime: 200
 category: production
 research: pneumatic-drill
 
+# Boost acqua: stesso consumo della trivella pneumatica vanilla (3.5/60)
+# e stessa intensita'. "liquidsBoost" crea un consumer opzionale (booster):
+# senza acqua la trivella funziona comunque, con acqua va piu' veloce.
+liquidBoostIntensity: 1.6
+
 requirements: [
   copper/120
   lead/80
   graphite/60
   domex-mod-domex/30
 ]
+
+consumes: {
+  liquidsBoost: [water/0.0583]
+}

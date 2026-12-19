@@ -1,12 +1,12 @@
 name: Domex Planet
-description: Pianeta indipendente ispirato a Serpulo, senza campagna ne' tutorial: si parte dal settore 170 generato facile e si scoprono tutti gli altri settori giocando. Generazione e ondate vanilla. L'albero tecnologico resta quello di Serpulo, invariato.
+description: Pianeta indipendente ispirato a Serpulo, senza campagna ne' tutorial: si parte dal settore 0 generato facile, con settori vicini a difficolta' crescente e si scoprono tutti gli altri settori giocando. Generazione e ondate vanilla. L'albero tecnologico resta quello di Serpulo, invariato.
 
 parent: sun
 radius: 1
 sectorSize: 3
 
 sectorSeed: 2
-startSector: 170
+startSector: 0
 
 alwaysUnlocked: true
 allowCampaignRules: false

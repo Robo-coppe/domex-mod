@@ -7,13 +7,14 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | Contenuto | Tipo | Dettagli |
 |---|---|---|
 | **Domex** (item) | risorsa | Lega marrone, `hardness 3`. È un item normale: **si conserva nel core** come gli altri materiali. Sblocco in tech tree dopo il Kiln (con obiettivo *Produce* automatico). |
-| **Domex Planet** | pianeta | Pianeta senza campagna sulla griglia di Serpulo: partenza dal settore 170 generato facile (niente tutorial), tutti gli altri settori generati da scoprire giocando. Generazione e ondate vanilla. Tech tree invariato (Serpulo). |
+| **Domex Planet** | pianeta | Pianeta senza campagna sulla griglia di Serpulo: partenza dal **settore 0** generato facile (niente tutorial, senza base nemica) con settori intorno a difficoltà crescente, tutti gli altri generati da scoprire giocando. All'avvio del solo settore 0: rame, piombo, silicio, grafite e metaglass **a 1000**. Generazione e ondate vanilla. Tech tree invariato (Serpulo). |
 | **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 1,5 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
 | **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base e sirena rotante sull'angolo quando in produzione. |
-| **Convertitore Domex** | crafter 3×3 | 10 Domex + 10 grafite + 10 metaglass + energia (2/tick) → **5 titanio** ogni 1,5 s (90 tick), buffer 40. Costo: 250 rame, 150 piombo, 100 grafite, 40 Domex. Sblocco: dopo la Fornace Domex. |
+| **Convertitore Domex** | crafter 3×3 | 10 Domex + 10 grafite + 10 metaglass + energia (2/tick) → **10 titanio** ogni 1,5 s (90 tick), buffer 40. Costo: 250 rame, 150 piombo, 100 grafite, 40 Domex. Fessure blu titanio illuminate. Sblocco: dopo la Fornace Domex. |
 | **Convertitore Domex Avanzato** | crafter 3×3 | 15 Domex + 10 grafite + 5 titanio + acqua + energia (4/tick) → **5 torio** ogni 2 s. Sblocco: dopo il Convertitore Domex. |
 | **Coltivatore Domex Avanzato** | coltivatore 3×3 | Acqua + energia (4/tick) → **4 baccelli di spore** ogni 80 tick (5× il vanilla). Sblocco: dopo il Coltivatore. |
-| **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → 3 carbone per ciclo, come la pressa di grafite. Costruzione: 60 rame + 30 rottami (niente grafite). |
+| **Deviatore Domex** | distribuzione 2×2 | Deviatore di troppopieno (opzionale, facile da togliere): dritto se libero, altrimenti dai lati a turno; ingressi da qualunque lato, non rimanda mai indietro. Costo: 6 piombo, 6 rame, 4 Domex. Sblocco: dopo il Deviatore vanilla. |
+| **Pressa al Carbone Domex** | pressa 2×2 | Senza energia: sabbia+rame → 3 carbone ogni 0,75 s (doppia velocità). Costruzione: 60 rame + 30 rottami (niente grafite). |
 | **Nastro Domex** | nastro 1×1 | Velocità 1,5× il nastro di titanio. |
 | **Nastro Ponte Domex** | ponte 1×1 | Trasparente come il ponte vanilla, ma collega fino a 8 blocchi di distanza, con la stessa portata del Nastro Domex (15 oggetti/s). |
 | **Condotto Ponte Domex** | ponte liquidi 1×1 | Trasparente, collega fino a 8 blocchi (vanilla: 5). |
@@ -24,8 +25,9 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Caveau Domex** | deposito 3×3 | Capienza doppia del Vault vanilla: **2000 per risorsa**. Costo: 250 Domex + 125 torio. |
 | **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
 | **Flak Domex** | torretta **antiaerea** | Solo bersagli in volo (`targetGround: false`), proiettili Flak al Domex che esplodono in schegge. Design ispirato alle torrette missilistiche di *Unlimited Armament Works*. |
+| **Swarmer Domex Avanzato** | torretta **a terra e in aria** | Swarmer con **gittata +30%** (312 contro 240), stessa raffica a 4 canne, stessa vita e stessa cadenza. Munizioni: quelle dello Swarmer vanilla (composto esplosivo, piratite, lega di sovratensione) **più il Domex**. Costo: 50 grafite, 40 titanio, 40 silicio, 50 Domex. Sirena rotante come gli altri blocchi avanzati (accesa mentre spara). |
 | **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra; raffica da 4 colpi rapidi imprecisi che cadono a grappolo. Sprite da Hail ricolorata. |
-| **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. |
+| **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. Boost con acqua **+60%** (0,0583/frame, come la pneumatica). |
 | **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I, Ragno Domex I e Sfera Domex. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
 | **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi. Il V è 1,5× la taglia vanilla. |
 | **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia. Sirena rotante sull'angolo di uscita, accesa solo in produzione. |
@@ -53,6 +55,97 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.48.0
+
+- **Deviatore Domex** (nuovo, 2×2, opzionale): deviatore di troppopieno. L'oggetto prosegue dritto (lato opposto all'ingresso); se davanti è pieno o assente esce dai lati, a turno. Più ingressi su lati diversi, mai indietro. Trasferimento istantaneo (nessun buffer). Per toglierlo: cancellare content/blocks/deviatore-domex.hjson, sprites/deviatore-domex.png, la funzione patchDeviatore in scripts/main.js e le due chiavi nei bundle.
+- **Fix sandbox**: sorgenti/vuoti sandbox (oggetti, energia, liquidi, payload) tornano visibili. Il patch che rende i blocchi vanilla visibili su Domex Planet li limitava a quel solo pianeta; ora tocca solo i blocchi che hanno già una lista di pianeti.
+- **Fix Deviatore**: file salvato con un carattere invisibile (BOM) che faceva ignorare 	ype: Router.
+- **Pressa al Carbone Domex**: rinominata e resa **2× più veloce** (ciclo 90 → 45 tick: consuma e produce il doppio).
+
+## Aggiornamenti v1.47.0
+
+- **Nuova torretta: Swarmer Domex Avanzato** (2×2, a terra e in aria) —
+  gittata **+30%** rispetto allo Swarmer (312 invece di 240); cadenza, vita
+  (1200), dispersione e raffica a 4 canne identiche al vanilla. Munizioni:
+  **le stesse dello Swarmer vanilla** (composto esplosivo, piratite, lega di
+  sovratensione, copiate dal gioco, lo Swarmer originale non cambia) **più il
+  Domex** (missile a ricerca, 14 + 50 ad area). I proiettili vivono più a
+  lungo in proporzione alla nuova gittata. Costo 50 grafite, 40 titanio,
+  40 silicio, 50 Domex; si sblocca con lo Swarmer. Avendo "-domex-avanzat"
+  nel nome, ha la sirena rotante (accesa mentre spara).
+
+## Aggiornamenti v1.46.10
+
+- **Difficoltà media nei settori di partenza** — il settore 0 parte a minaccia
+  0,4 (prima 0,3), sempre senza base nemica. I settori intorno stanno in
+  fasce più dure: 0,4-0,5 a 1 salto, 0,5-0,6 a 2 salti, 0,6-0,7 a 3 salti
+  (prima massimo 0,35 / 0,45 / 0,55). Nessuna base nemica a 1 salto.
+  La dotazione resta di 1000 risorse. Le ondate per catturare il settore
+  seguono la minaccia (doppio del valore vanilla: a 0,4 sono 60).
+
+## Aggiornamenti v1.46.9
+
+- **Ondate per catturare il settore raddoppiate** — il contatore va da 0 a 50
+  invece che da 0 a 25 (in generale il doppio del valore vanilla, es. 25 -> 50
+  a minaccia 0,3). Il valore viene impostato una volta sola: un salvataggio
+  già a 50 non viene raddoppiato di nuovo. I settori con base nemica non
+  cambiano.
+
+## Aggiornamenti v1.46.8
+
+- **Fix texture rotta in costruzione** — mentre si costruivano le Fornaci
+  Domex (normale e avanzata) il gioco mostrava il segnaposto "oh no" al posto
+  dello sprite: il drawer personalizzato non forniva l'icona del blocco.
+  Ora inoltra anche l'icona al drawer originale.
+
+## Aggiornamenti v1.46.7
+
+- **Partenza dal settore 0** (prima il 170) — il settore 0 parte senza base
+  nemica e con minaccia minima (0,3). I settori intorno hanno difficoltà
+  adeguata e crescente: entro 1 / 2 / 3 salti la minaccia massima è
+  0,35 / 0,45 / 0,55 (mai alzata, mai sotto 0,3), e a 1 salto non ci sono
+  basi nemiche (prima, vicino allo 0, c'erano minaccia fino a 0,74 e due
+  basi adiacenti). La dotazione di 1000 risorse va ora al settore 0.
+  Attenzione: un salvataggio già iniziato sul 170 resta com'è.
+
+## Aggiornamenti v1.46.6
+
+- **Dotazione solo all'avvio del settore 170** — il settore di partenza del
+  Domex Planet ora inizia con **1000** di rame, piombo, silicio, grafite e
+  metaglass (portati a 1000, non aggiunti). Gli altri settori non ricevono
+  nulla. Niente flag nei settings: nessuna riattivazione a seguito di un
+  reset delle impostazioni o in altri settori. Sostituisce il vecchio bonus
+  di 3000 che era stato rimosso in v1.46.5.
+
+## Aggiornamenti v1.46.5
+
+- **Rimosso il bonus di 3000 risorse** — niente più 3000 silicio, grafite e
+  metaglass gratis all'apertura di un settore Domex: i settori partono con
+  l'equipaggiamento vanilla. Il vecchio flag `domex-grant-...` nelle
+  impostazioni non viene più usato (e il bonus non si riattiva più quando si
+  azzerano le impostazioni di gioco).
+
+## Aggiornamenti v1.46.4
+
+- **Trivella Domex: boost con acqua** — ora accetta acqua come consumer
+  opzionale (`liquidsBoost: [water/0.0583]`, come la trivella pneumatica
+  vanilla): senza acqua funziona come prima, con acqua va **+60% più
+  veloce** (`liquidBoostIntensity: 1.6`). Descrizioni EN/IT aggiornate.
+
+## Aggiornamenti v1.46.3
+
+- **Convertitore Domex: output raddoppiato** — da **5 a 10 titanio** per
+  ciclo, con gli stessi input (10 Domex + 10 grafite + 10 metaglass +
+  energia) e lo stesso tempo (90 tick). Descrizioni EN/IT aggiornate.
+
+## Aggiornamenti v1.46.2
+
+- **Convertitore Domex: fessure blu titanio** — i cinque fori del crafter
+  ora sono illuminati in azzurro brillante, come le fessure rosa del
+  Convertitore Avanzato ma in statico (nessuna pulsazione animata). La
+  sprite pulita è conservata in `tools/convertitore-domex-pristine.png` e
+  viene usata anche dal generatore del torio, che resta invariato.
 
 ## Aggiornamenti v1.46.1
 
