@@ -1,0 +1,58 @@
+type: GenericCrafter
+name: Convertitore Domex Avanzato
+description: Converte 15 Domex, 10 grafite e 5 titanio in 5 torio. Richiede acqua ed energia.
+
+size: 3
+health: 900
+category: crafting
+research: convertitore-domex
+
+requirements: [
+  copper/400
+  lead/250
+  graphite/200
+  metaglass/60
+  titanium/100
+  domex-mod-domex/120
+]
+
+craftTime: 120
+itemCapacity: 40
+liquidCapacity: 40
+outputItem: thorium/5
+
+consumes: {
+  items: [
+    domex-mod-domex/15
+    graphite/10
+    titanium/5
+  ]
+  liquid: water/0.1
+  power: 4
+}
+
+# Pulsazione rosa torio sul cerchio centrale, visibile solo in produzione
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: ffe0ee
+      radiusScl: 0.1
+      stroke: 2
+      timeScl: 60
+    }
+    {
+      type: DrawPulseShape
+      square: false
+      color: f9a3c7
+      radiusScl: 0.18
+      stroke: 1.6
+      timeScl: 60
+    }
+  ]
+}

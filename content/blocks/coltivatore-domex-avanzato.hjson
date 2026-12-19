@@ -1,0 +1,60 @@
+type: AttributeCrafter
+name: Coltivatore Domex Avanzato
+description: Coltiva spore con acqua ed energia: 4 baccelli di spore a ciclo, 5 volte la resa del coltivatore vanilla. Rende di piu' su terreno ricco di spore.
+
+size: 3
+health: 700
+category: production
+research: cultivator
+
+requirements: [
+  copper/150
+  lead/100
+  metaglass/40
+  silicon/40
+  domex-mod-domex/80
+]
+
+craftTime: 80
+itemCapacity: 20
+liquidCapacity: 120
+craftEffect: none
+outputItem: spore-pod/4
+
+# bonus del terreno come il coltivatore vanilla (normalizzato da 2x2 a 3x3)
+attribute: spores
+boostScale: 0.444
+maxBoost: 2
+hasLiquids: true
+
+consumes: {
+  liquid: water/0.9
+  power: 4
+}
+
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawRegion
+      suffix: -bottom
+    }
+    {
+      type: DrawLiquidTile
+      drawLiquid: water
+    }
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawCultivator
+      bubbles: 24
+      spread: 5
+      radius: 4
+    }
+    {
+      type: DrawRegion
+      suffix: -top
+    }
+  ]
+}

@@ -20,7 +20,18 @@ function buildWarmup(build) {
   } catch (e) { return 0; }
 }
 
+// ATTENZIONE: nei cicli usare sempre let, mai const: in Rhino, nelle funzioni
+// senza closure, una const dentro un ciclo resta ferma al primo valore.
 const fornaceDrawer = extend(DrawBlock, {
+  // anteprima di posizionamento: quella del drawer originale
+  drawPlan(block, plan, list) {
+    const pd = prevDrawers[block.name];
+    if (pd != null) pd.drawPlan(block, plan, list);
+  },
+  load(block) {
+    const pd = prevDrawers[block.name];
+    if (pd != null) pd.load(block);
+  },
   draw(build) {
     // 1) drawer originale dal JSON: sprite base + anelli pulsanti piccoli
     const pd = prevDrawers[build.block.name];
@@ -40,15 +51,15 @@ const fornaceDrawer = extend(DrawBlock, {
 
     // solo il piccolo cerchio centrale (raggio ~2,6 unita' mondo)
     const baseR = 2.6;
-    for (let i = 6; i >= 0; i--) {
-      const f = i / 6; // 1 = bordo esterno, 0 = centro
-      const r = baseR * (0.35 + 0.65 * f) * (0.92 + 0.16 * pulse);
+    try { for (let i = 6; i >= 0; i--) {
+      let f = i / 6; // 1 = bordo esterno, 0 = centro
+      let r = baseR * (0.35 + 0.65 * f) * (0.92 + 0.16 * pulse);
       // gradiente: arancio scuro all'esterno -> giallo chiaro al centro,
       // con l'intera scala che si schiarisce/scurisce insieme alla pulsazione
-      const lf = Math.min(1, f * 0.5 + pulse * 0.5);
+      let lf = Math.min(1, f * 0.5 + pulse * 0.5);
       Draw.color(1.0, 0.58 + 0.36 * lf, 0.1 + 0.58 * lf, warm);
       Fill.circle(build.x, build.y, r);
-    }
+    } } catch (e) {}
     Draw.color();
   }
 });
@@ -79,16 +90,17 @@ function drawFabbricaBeacon() {
   Groups.build.each(build => {
     const isFactory = build.block.name == "domex-mod-fabbrica-domex" || build.block.name == "domex-mod-fabbrica-aerea-domex";
     const isReconstructor = build.block.name.indexOf("domex-mod-ricostruttore-domex") == 0;
-    const isFurnaceAdv = build.block.name == "domex-mod-fornace-domex-avanzata";
-    if (!isFactory && !isReconstructor && !isFurnaceAdv) return;
+    // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro
+    const isAdvanced = build.block.name.indexOf("domex-mod-") == 0 && build.block.name.indexOf("-domex-avanzat") > 0;
+    if (!isFactory && !isReconstructor && !isAdvanced) return;
     // spenta (niente luce) se il blocco non e' in produzione
     try {
       let active = false;
       if (isFactory) {
         // fabbrica: piano selezionato + alimentata (condizione vanilla)
         active = build.currentPlan != -1 && build.efficiency > 0;
-      } else if (isFurnaceAdv) {
-        // fornace avanzata: in cottura (warmup > 0, come la pulsazione centrale)
+      } else if (isAdvanced) {
+        // blocchi avanzati: in produzione (warmup > 0, come la pulsazione centrale)
         active = buildWarmup(build) > 0.01;
       } else {
         // ricostruttore: payload presente, alimentato e in lavorazione
@@ -104,7 +116,7 @@ function drawFabbricaBeacon() {
     const half = build.block.size * 4;
     const off = half - beaconSize / 2 - 0.15;
     let bx, by;
-    if (isFurnaceAdv) {
+    if (isAdvanced) {
       // angolo fisso in basso a sinistra (mai sotto il flag di stato, che
       // sta sempre in alto a destra a prescindere dalla rotazione)
       bx = build.x - off;
@@ -148,7 +160,7 @@ Events.on(WorldLoadEvent, event => {
     const spawns = Vars.state.rules.spawns;
     if (spawns != null) {
       for (let i = spawns.size - 1; i >= 0; i--) {
-        const g = spawns.get(i);
+        let g = spawns.get(i);
         if (g.unitAmount > 50 || g.max > 500) spawns.remove(i);
       }
     }
@@ -236,7 +248,7 @@ function patchDomexPlanet() {
     if (data != null && data.attackSectors != null) {
       // attackSectors e' un int[] Java: length e indicizzazione diretta
       for (let i = 0; i < data.attackSectors.length; i++) {
-        const id = data.attackSectors[i];
+        let id = data.attackSectors[i];
         if (id >= 0 && id < dp.sectors.size) dp.sectors.get(id).generateEnemyBase = true;
       }
     }
@@ -266,10 +278,10 @@ function patchDomexPlanet() {
     try { lists.push(Vars.content.units()); } catch (e) {}
     try { lists.push(Vars.content.liquids()); } catch (e) {}
     for (let li = 0; li < lists.length; li++) {
-      const list = lists[li];
+      let list = lists[li];
       for (let i = 0; i < list.size; i++) {
         try {
-          const c = list.get(i);
+          let c = list.get(i);
           if (c.shownPlanets != null) c.shownPlanets.add(dp);
         } catch (e) {}
       }
@@ -371,7 +383,7 @@ function patchFrantoio() {
     try {
       const derived = [b.nonOptionalConsumers, b.optionalConsumers, b.updateConsumers];
       for (let li = 0; li < derived.length; li++) {
-        const list = derived[li];
+        let list = derived[li];
         for (let i = 0; i < list.length; i++) {
           if (list[i] instanceof ConsumeItems) list[i] = custom;
         }
@@ -429,6 +441,9 @@ let sferaPatched = false;
 // scalata in dimensione (2..6 blocchi di diametro disegnato) e tinta piu'
 // scura per tier; esplosione (danno/raggio) e raggio di attrazione per tier.
 const SFERA_BASE = "domex-mod-sfera-domex";
+// hitbox = questa frazione del diametro disegnato (draw), per ogni tier:
+// le sfere si fermano appena prima di toccarsi. Cambiando draw la hitbox segue.
+const SFERA_HITBOX = 0.94;
 const SFERA_TIERS = {
   "domex-mod-sfera-domex":    { tier: 1, draw: 16, dmg: 450,   radius: 70,  aggro: 260, tint: 1.00 },
   "domex-mod-sfera-domex-t2": { tier: 2, draw: 24, dmg: 1000,  radius: 95,  aggro: 290, tint: 0.93 },
@@ -448,6 +463,12 @@ function patchSfera() {
     if (SFERA_TIERS[units.get(i).name] != null) sfere.push(units.get(i));
   }
   if (sfere.length == 0) return;
+
+  // hitbox calcolata dal diametro disegnato (i valori nei file .hjson sono solo
+  // un ripiego): applicata prima che nascano le unita', che la copiano dal tipo
+  for (let si = 0; si < sfere.length; si++) {
+    try { sfere[si].hitSize = sferaParams(sfere[si]).draw * SFERA_HITBOX; } catch (e) {}
+  }
 
   // niente ombra vanilla (anello ottagonale attorno alla sfera): resta
   // solo l'ombra portata personalizzata disegnata dall'abilita'.
@@ -498,7 +519,7 @@ function patchSfera() {
             const y0 = Math.floor((unit.y - cr) / 8), y1 = Math.floor((unit.y + cr) / 8);
             for (let tx = x0; tx <= x1 && !boom; tx++) {
               for (let ty = y0; ty <= y1 && !boom; ty++) {
-                const tile = Vars.world.tile(tx, ty);
+                let tile = Vars.world.tile(tx, ty);
                 if (tile != null && tile.build != null && tile.build.team != unit.team && tile.build.team != Team.derelict) boom = true;
               }
             }
@@ -523,9 +544,9 @@ function patchSfera() {
               const by0 = Math.floor((unit.y - aggro) / 8), by1 = Math.floor((unit.y + aggro) / 8);
               for (let bx = bx0; bx <= bx1; bx++) {
                 for (let by = by0; by <= by1; by++) {
-                  const tile = Vars.world.tile(bx, by);
+                  let tile = Vars.world.tile(bx, by);
                   if (tile != null && tile.build != null && tile.build.team != unit.team && tile.build.team != Team.derelict) {
-                    const dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
+                    let dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
                     if (d2 < bestD2) { bestD2 = d2; tx = tile.build.x; ty = tile.build.y; }
                   }
                 }
@@ -550,10 +571,10 @@ function patchSfera() {
                 const probes = [0, 0.44, -0.44, 0.87, -0.87, 1.35, -1.35, 1.9, -1.9];
                 let chosen = null;
                 for (let pi = 0; pi < probes.length; pi++) {
-                  const ang = baseAng + probes[pi];
-                  const px = unit.x + Math.cos(ang) * (unit.type.hitSize + 6);
-                  const py = unit.y + Math.sin(ang) * (unit.type.hitSize + 6);
-                  const tile = Vars.world.tileWorld(px, py);
+                  let ang = baseAng + probes[pi];
+                  let px = unit.x + Math.cos(ang) * (unit.type.hitSize + 6);
+                  let py = unit.y + Math.sin(ang) * (unit.type.hitSize + 6);
+                  let tile = Vars.world.tileWorld(px, py);
                   let blocked = tile == null || tile.solid();
                   if (blocked && tile != null && tile.build != null && tile.build.x == tx && tile.build.y == ty) blocked = false;
                   if (!blocked) { chosen = ang; break; }
@@ -691,9 +712,9 @@ function patchMinersFlee() {
             const by0 = Math.floor((unit.y - range) / 8), by1 = Math.floor((unit.y + range) / 8);
             for (let bx = bx0; bx <= bx1; bx++) {
               for (let by = by0; by <= by1; by++) {
-                const tile = Vars.world.tile(bx, by);
+                let tile = Vars.world.tile(bx, by);
                 if (tile != null && tile.build != null && tile.build.team != unit.team && tile.build.team != Team.derelict) {
-                  const dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
+                  let dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
                   if (d2 < bestD2) { bestD2 = d2; ex = tile.build.x; ey = tile.build.y; }
                 }
               }
@@ -723,7 +744,7 @@ function patchMinersFlee() {
 function patchFornace() {
   const blocks = Vars.content.blocks();
   for (let i = 0; i < blocks.size; i++) {
-    const b = blocks.get(i);
+    let b = blocks.get(i);
     if ((b.name == "domex-mod-fornace-domex" || b.name == "domex-mod-fornace-domex-avanzata") && b.drawer != fornaceDrawer) {
       prevDrawers[b.name] = b.drawer;
       b.drawer = fornaceDrawer;

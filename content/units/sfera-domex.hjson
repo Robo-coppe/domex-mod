@@ -8,7 +8,7 @@ accel: 0.18
 drag: 0.05
 rotateSpeed: 12
 range: 50
-hitSize: 22
+hitSize: 15
 armor: 8
 itemCapacity: 0
 mineTier: 0

@@ -3,9 +3,10 @@ name: Nastro Ponte Domex
 description: Ponte trasportatore Domex trasparente: collega fino a 8 blocchi di distanza (invece dei 5 del ponte vanilla).
 
 range: 7
-speed: 74
+speed: 58
 arrowSpacing: 6
-bufferCapacity: 14
+bufferCapacity: 20
+displayedSpeed: 15
 crushFragile: true
 fadeIn: false
 moveArrows: false

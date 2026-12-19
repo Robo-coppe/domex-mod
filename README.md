@@ -11,9 +11,11 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Fornace Domex** | blocco 2×2 | Costo: **200 rame, 100 piombo, 100 grafite**. Consuma elettricità + 2 rame/1 piombo a ciclo, produce 1 Domex ogni 1,5 s. Aspetto ispirato al Kiln (forno del metaglass), ricolorato marrone. Sblocco: dopo il Kiln. |
 | **Fornace Domex Avanzata** | blocco 3×3 | Versione efficiente: rame+piombo+poca acqua+energia → **9 Domex a ciclo** (90 tick), con pulsazione gialla centrale come la fornace base e sirena rotante sull'angolo quando in produzione. |
 | **Convertitore Domex** | crafter 3×3 | 10 Domex + 10 grafite + 10 metaglass + energia (2/tick) → **5 titanio** ogni 1,5 s (90 tick), buffer 40. Costo: 250 rame, 150 piombo, 100 grafite, 40 Domex. Sblocco: dopo la Fornace Domex. |
+| **Convertitore Domex Avanzato** | crafter 3×3 | 15 Domex + 10 grafite + 5 titanio + acqua + energia (4/tick) → **5 torio** ogni 2 s. Sblocco: dopo il Convertitore Domex. |
+| **Coltivatore Domex Avanzato** | coltivatore 3×3 | Acqua + energia (4/tick) → **4 baccelli di spore** ogni 80 tick (5× il vanilla). Sblocco: dopo il Coltivatore. |
 | **Pressa al Carbone** | pressa 2×2 | Senza energia: sabbia+rame → 3 carbone per ciclo, come la pressa di grafite. Costruzione: 60 rame + 30 rottami (niente grafite). |
 | **Nastro Domex** | nastro 1×1 | Velocità 1,5× il nastro di titanio. |
-| **Nastro Ponte Domex** | ponte 1×1 | Trasparente come il ponte vanilla, ma collega fino a 8 blocchi di distanza. |
+| **Nastro Ponte Domex** | ponte 1×1 | Trasparente come il ponte vanilla, ma collega fino a 8 blocchi di distanza, con la stessa portata del Nastro Domex (15 oggetti/s). |
 | **Condotto Ponte Domex** | ponte liquidi 1×1 | Trasparente, collega fino a 8 blocchi (vanilla: 5). |
 | **Macinatore Domex** | macinatore 1×1 | Senza energia: 2 rottami → 2 sabbia. |
 | **Frantoio Domex** | frantoio 1×1 | Senza energia: 2 rame **o** 2 piombo → 2 rottami. |
@@ -51,6 +53,67 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.46.1
+
+- **Hitbox delle Sfere calcolata in automatico** — lo script la ricava dal
+  diametro disegnato di ogni tier (`SFERA_HITBOX` = 94%): cambiando la
+  dimensione di un tier la hitbox segue da sola.
+
+## Aggiornamenti v1.46.0
+
+- **Sfere Domex: hitbox ridotta** — ora il 94% del diametro disegnato
+  (prima il 137%): le sfere si avvicinano fino a quasi toccarsi invece di
+  respingersi a distanza. L'aumento era servito contro l'incastro sulle
+  pareti rialzate, risolto a parte nella modalità strategica.
+
+  | Tier | I | II | III | IV | V |
+  |---|---|---|---|---|---|
+  | Diametro disegnato | 16 | 24 | 32 | 40 | 48 |
+  | Hitbox (prima → ora) | 22 → 15 | 33 → 23 | 44 → 30 | 55 → 38 | 66 → 45 |
+
+## Aggiornamenti v1.45.1
+
+- **Caveau Domex: riflesso dimezzato** — la luce bianca della nuova skin è
+  ridotta del 50% e riportata al tono bronzo del materiale
+  (`tools\riduci_riflesso_caveau.py`, originale in
+  `tools\caveau-domex-originale.png`).
+
+## Aggiornamenti v1.45.0
+
+- **Skin migliorata del Caveau Domex** — solo aspetto: bevel marcato
+  chiaro/scuro sui pannelli (rilievo 2D), riflesso bianco fisso e
+  gradiente metallico Domex. Statistiche invariate (capienza 2000).
+
+## Aggiornamenti v1.44.0
+
+- **Nuovo Coltivatore Domex Avanzato** (3×3): acqua (0,9/tick) + energia
+  (4/tick) → **4 baccelli di spore** ogni 80 tick (3/s), 5 volte il
+  coltivatore vanilla con il triplo dei consumi. Bonus su terreno ricco di
+  spore come il vanilla. Costo: 150 rame, 100 piombo, 40 metaglass,
+  40 silicio, 80 Domex. Ricerca dopo il Coltivatore. Sirena rotante accesa
+  solo in produzione.
+- **Sirena su tutti i blocchi avanzati** — Fornace, Convertitore e
+  Coltivatore; i prossimi blocchi avanzati la avranno automaticamente.
+- **Fix pulsazione delle fornaci** — il gradiente giallo al centro di
+  Fornace e Fornace Avanzata non veniva mai attivato (variabili `const`
+  dentro i cicli, che il motore JS del gioco non aggiorna). Corretti tutti
+  i cicli dello script, incluso il filtro dei gruppi spawn anomali.
+
+## Aggiornamenti v1.43.0
+
+- **Nuovo Convertitore Domex Avanzato** (3×3): 15 Domex + 10 grafite +
+  5 titanio + acqua (0,1/tick) + energia (4/tick) → **5 torio** ogni 2 s.
+  Costo: 400 rame, 250 piombo, 200 grafite, 60 metaglass, 100 titanio,
+  120 Domex (niente torio). Ricerca dopo il Convertitore Domex. Luce rosa
+  pulsante e sirena rotante, accese solo in produzione.
+
+## Aggiornamenti v1.42.0
+
+- **Nastro Ponte Domex veloce come il Nastro Domex** — portata da 11 a
+  15 oggetti/s e attraversamento più rapido (58 tick invece di 74, il tempo
+  che il Nastro Domex impiega sulla stessa distanza massima). Il ponte non
+  fa più da collo di bottiglia. Portata in blocchi invariata (8).
 
 ## Aggiornamenti v1.41.1
 
