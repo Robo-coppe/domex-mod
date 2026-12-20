@@ -56,6 +56,10 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
 
+## Aggiornamenti v1.48.1
+
+- **Ottimizzazione script** (nessun cambio di gameplay): sirena delle fabbriche con tipo di blocco in cache (niente confronto di nomi su ogni edificio a ogni frame); sfere e droni minatori cercano l'edificio nemico piu' vicino con l'indice spaziale del gioco invece di scansionare centinaia di tile; errori degli script ora scritti nel log (una volta sola per tipo) invece di essere ignorati; rimossi commenti obsoleti.
+
 ## Aggiornamenti v1.48.0
 
 - **Deviatore Domex** (nuovo, 2×2, opzionale): deviatore di troppopieno. L'oggetto prosegue dritto (lato opposto all'ingresso); se davanti è pieno o assente esce dai lati, a turno. Più ingressi su lati diversi, mai indietro. Trasferimento istantaneo (nessun buffer). Per toglierlo: cancellare content/blocks/deviatore-domex.hjson, sprites/deviatore-domex.png, la funzione patchDeviatore in scripts/main.js e le due chiavi nei bundle.

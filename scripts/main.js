@@ -20,6 +20,38 @@ function buildWarmup(build) {
   } catch (e) { return 0; }
 }
 
+// Registra un errore una sola volta per etichetta (i catch vuoti nascondevano
+// i problemi: cosi' restano nel log senza intasarlo ad ogni frame).
+const erroriGia = {};
+function logErr(tag, e) {
+  if (erroriGia[tag]) return;
+  erroriGia[tag] = true;
+  try { Log.err("[domex-mod] " + tag + ": " + e); } catch (x) {}
+}
+
+// Edificio nemico piu' vicino entro "range" (esclusi i derelict) tramite
+// l'indice spaziale del gioco: molto piu' leggero della scansione tile per tile.
+// Ripiego sulla scansione se l'indice non e' disponibile.
+function nearestEnemyBuilding(unit, range) {
+  try {
+    const b = Vars.indexer.findEnemyTile(unit.team, unit.x, unit.y, range, bb => bb.team != Team.derelict);
+    return b;
+  } catch (e) { logErr("indexer.findEnemyTile", e); }
+  let best = null, bestD2 = range * range;
+  const bx0 = Math.floor((unit.x - range) / 8), bx1 = Math.floor((unit.x + range) / 8);
+  const by0 = Math.floor((unit.y - range) / 8), by1 = Math.floor((unit.y + range) / 8);
+  for (let bx = bx0; bx <= bx1; bx++) {
+    for (let by = by0; by <= by1; by++) {
+      let tile = Vars.world.tile(bx, by);
+      if (tile != null && tile.build != null && tile.build.team != unit.team && tile.build.team != Team.derelict) {
+        let dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
+        if (d2 < bestD2) { bestD2 = d2; best = tile.build; }
+      }
+    }
+  }
+  return best;
+}
+
 // ATTENZIONE: nei cicli usare sempre let, mai const: in Rhino, nelle funzioni
 // senza closure, una const dentro un ciclo resta ferma al primo valore.
 const fornaceDrawer = extend(DrawBlock, {
@@ -83,6 +115,7 @@ const fornaceDrawer = extend(DrawBlock, {
 // (stessa condizione del vanilla: piano/payload + alimentata), altrimenti
 // e' spenta e invisibile.
 let beaconFrames = null;
+const beaconKind = {}; // id blocco -> 0 nessuno, 1 fabbrica, 2 ricostruttore, 3 avanzato
 
 function drawFabbricaBeacon() {
   if (beaconFrames == null) {
@@ -96,11 +129,20 @@ function drawFabbricaBeacon() {
   if (reg == null) return;
 
   Groups.build.each(build => {
-    const isFactory = build.block.name == "domex-mod-fabbrica-domex" || build.block.name == "domex-mod-fabbrica-aerea-domex";
-    const isReconstructor = build.block.name.indexOf("domex-mod-ricostruttore-domex") == 0;
-    // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro
-    const isAdvanced = build.block.name.indexOf("domex-mod-") == 0 && build.block.name.indexOf("-domex-avanzat") > 0;
-    if (!isFactory && !isReconstructor && !isAdvanced) return;
+    // tipo di blocco calcolato una sola volta per blocco (cache per id): il
+    // confronto di nomi ad ogni frame su ogni edificio era il costo maggiore
+    let kind = beaconKind[build.block.id];
+    if (kind === undefined) {
+      const nm = String(build.block.name);
+      kind = 0;
+      if (nm == "domex-mod-fabbrica-domex" || nm == "domex-mod-fabbrica-aerea-domex") kind = 1;
+      else if (nm.indexOf("domex-mod-ricostruttore-domex") == 0) kind = 2;
+      // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro
+      else if (nm.indexOf("domex-mod-") == 0 && nm.indexOf("-domex-avanzat") > 0) kind = 3;
+      beaconKind[build.block.id] = kind;
+    }
+    if (kind == 0) return;
+    const isFactory = kind == 1, isReconstructor = kind == 2, isAdvanced = kind == 3;
     // spenta (niente luce) se il blocco non e' in produzione
     try {
       let active = false;
@@ -120,7 +162,7 @@ function drawFabbricaBeacon() {
         }
       }
       if (!active) return;
-    } catch (e) { return; }
+    } catch (e) { logErr("sirena", e); return; }
     const beaconSize = 3.0; // corpo della sirena: 12 pixel di texture (32 px = 1 tile = 8 unita')
     const beaconDrawSize = 13.5; // frame intero 54 px, con i coni triplicati
     const half = build.block.size * 4;
@@ -227,10 +269,6 @@ Events.on(WorldLoadEvent, event => {
 // un nuovo SerpuloPlanetGenerator vanilla.
 let domexPlanetPatched = false;
 
-// (niente rimescolamento ne' raddoppio ondate: generazione vanilla pura)
-
-// (ondate e spawn lasciati vanilla, senza modifiche)
-
 function makeDomexGenerator() {
   // generatore vanilla puro: nessuna sottoclasse, nessuna modifica a
   // generazione, spawn o ondate (la progressione e' sbloccata impostando
@@ -287,10 +325,6 @@ function patchDomexPlanet() {
       }
     }
   } catch (e) {}
-
-  // Nessun preset (settore di partenza: 0, vedi planets/domex-planet.hjson),
-  // Tutti gli altri settori sono generati vanilla e
-  // scopribili giocando (nessun blocco da requisiti di missione).
 
   // Progressione: i settori catturati di Domex Planet sono lanciabili
   // verso i vicini senza requisito di taglia del nucleo (bestCoreType
@@ -604,17 +638,8 @@ function patchSfera() {
               });
             } catch (e) {}
             if (tx == null && ((Math.floor(Time.time) + unit.id) % 30) == 0) {
-              const bx0 = Math.floor((unit.x - aggro) / 8), bx1 = Math.floor((unit.x + aggro) / 8);
-              const by0 = Math.floor((unit.y - aggro) / 8), by1 = Math.floor((unit.y + aggro) / 8);
-              for (let bx = bx0; bx <= bx1; bx++) {
-                for (let by = by0; by <= by1; by++) {
-                  let tile = Vars.world.tile(bx, by);
-                  if (tile != null && tile.build != null && tile.build.team != unit.team && tile.build.team != Team.derelict) {
-                    let dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
-                    if (d2 < bestD2) { bestD2 = d2; tx = tile.build.x; ty = tile.build.y; }
-                  }
-                }
-              }
+              const eb = nearestEnemyBuilding(unit, aggro);
+              if (eb != null) { tx = eb.x; ty = eb.y; }
               if (tx != null) sphereTargetByUnit[unit.id] = [tx, ty];
               else delete sphereTargetByUnit[unit.id];
             } else if (tx != null) {
@@ -656,7 +681,7 @@ function patchSfera() {
             try { Effect.shake(sp0.tier * 1.5, sp0.tier * 8, unit.x, unit.y); } catch (e) {}
             unit.kill();
           }
-        } catch (e) {}
+        } catch (e) { logErr("sfera.update", e); }
       },
       draw(unit) {
         try {
@@ -725,7 +750,7 @@ function patchSfera() {
           Draw.rect(reg, unit.x, unit.y, sz, sz, 0);
           Draw.color();
           Draw.z(z0);
-        } catch (e) {}
+        } catch (e) { logErr("sfera.draw", e); }
       }
     });
     for (let si = 0; si < sfere.length; si++) sfere[si].abilities.add(ability);
@@ -772,17 +797,8 @@ function patchMinersFlee() {
             fleeTargetByUnit[unit.id] = [ex, ey];
           } else if (((Math.floor(Time.time) + unit.id) % 30) == 0) {
             // scansione edifici nemici (ogni 30 tick, sfalsata per unita')
-            const bx0 = Math.floor((unit.x - range) / 8), bx1 = Math.floor((unit.x + range) / 8);
-            const by0 = Math.floor((unit.y - range) / 8), by1 = Math.floor((unit.y + range) / 8);
-            for (let bx = bx0; bx <= bx1; bx++) {
-              for (let by = by0; by <= by1; by++) {
-                let tile = Vars.world.tile(bx, by);
-                if (tile != null && tile.build != null && tile.build.team != unit.team && tile.build.team != Team.derelict) {
-                  let dx = tile.build.x - unit.x, dy = tile.build.y - unit.y, d2 = dx * dx + dy * dy;
-                  if (d2 < bestD2) { bestD2 = d2; ex = tile.build.x; ey = tile.build.y; }
-                }
-              }
-            }
+            const eb = nearestEnemyBuilding(unit, range);
+            if (eb != null) { ex = eb.x; ey = eb.y; }
             if (ex != null) fleeTargetByUnit[unit.id] = [ex, ey];
             else delete fleeTargetByUnit[unit.id];
           } else {
@@ -798,7 +814,7 @@ function patchMinersFlee() {
               unit.vel.set(dx / d * sp, dy / d * sp);
             }
           }
-        } catch (e) {}
+        } catch (e) { logErr("minatori.fuga", e); }
       }
     });
     for (let i = 0; i < targets.length; i++) targets[i].abilities.add(fleeAbility);
