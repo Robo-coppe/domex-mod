@@ -222,19 +222,20 @@ Events.on(WorldLoadEvent, event => {
       sector.clearInfo();
     }
 
-    // Ondate da sopravvivere per catturare il settore: il doppio del valore
-    // vanilla (10 + 5 * max(minaccia*10, 1): 25 a minaccia 0,3 -> 50).
-    // Idempotente: raddoppia solo se il valore corrente e' ancora quello
-    // vanilla, cosi' un salvataggio gia' a 50 non diventa 100. Settori con
+    // Ondate da sopravvivere per catturare il settore: 1,7 volte il valore
+    // vanilla (10 + 5 * max(minaccia*10, 1): 30 a minaccia 0,4 -> 51), cioe'
+    // il 15% in meno del doppio usato fino alla v1.55.0. Idempotente: cambia
+    // solo il valore vanilla o il vecchio doppio (partite gia' iniziate). Settori con
     // base nemica (winWave <= 0) invariati. clearInfo() sopra azzera
     // info.winWave, quindi lo si riscrive per entrambi.
     try {
       const base = 10 + 5 * Math.max(Math.floor(sector.threat * 10 + 1e-4), 1);
       const cur = Vars.state.rules.winWave;
-      if (cur > 0 && cur == base) {
-        Vars.state.rules.winWave = base * 2;
-        sector.info.winWave = base * 2;
-      } else if (cur == base * 2) {
+      const ondate = Math.round(base * 17 / 10);
+      if (cur > 0 && (cur == base || cur == base * 2)) {
+        Vars.state.rules.winWave = ondate;
+        sector.info.winWave = ondate;
+      } else if (cur == ondate) {
         sector.info.winWave = cur;
       }
     } catch (e) {}

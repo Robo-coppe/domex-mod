@@ -60,6 +60,10 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
 
+## Aggiornamenti v1.55.1
+
+- **Domex Planet: 15% di ondate in meno** per catturare un settore (nel settore di partenza 51 invece di 60). Vale anche per le partite già iniziate. I settori con base nemica non cambiano.
+
 ## Aggiornamenti v1.55.0
 
 - **Robot da Difesa**: nuova testa con casco liscio e occhio unico ciano in fronte.
