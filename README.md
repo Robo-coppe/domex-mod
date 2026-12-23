@@ -60,6 +60,15 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
 
+## Aggiornamenti v1.55.0
+
+- **Robot da Difesa**: nuova testa con casco liscio e occhio unico ciano in fronte.
+- **Draghi Domex**: nuovo volto con **visore rosso che pulsa** al posto dei due occhi ciano; colore della squadra sulla placca in fronte.
+
+## Aggiornamenti v1.54.3
+
+- **Robot da Difesa e Draghi**: colori riportati alla **palette Domex** (rame, bronzo e marrone scuro), come fabbriche, muri e cannoni; anche i cingoli.
+
 ## Aggiornamenti v1.54.2
 
 - **Robot da Difesa**: tolte del tutto le orbite dei vecchi occhi, chiuse da due piastre del casco. Resta solo l'occhio ciano in fronte.

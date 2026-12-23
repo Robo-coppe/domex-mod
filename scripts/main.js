@@ -1328,7 +1328,7 @@ function creaRobotDifesa(tier) {
         Draw.z(z0 + 0.001);
         const p = pulsoOcchio(unit, 0);
         const rinculo = m.weapon.recoil * m.recoil; // l'occhio segue la testa quando spara
-        const ex = unit.x + Angles.trnsx(dir, -134.5 * k - rinculo), ey = unit.y + Angles.trnsy(dir, -134.5 * k - rinculo);
+        const ex = unit.x + Angles.trnsx(dir, -127.5 * k - rinculo), ey = unit.y + Angles.trnsy(dir, -127.5 * k - rinculo);
         Draw.color(0.03, 0.16, 0.18, (1 - p) * 0.72);
         Fill.circle(ex, ey, 19 * k);
         Draw.color(0.80, 1, 0.96, p * 0.85);
@@ -1454,9 +1454,11 @@ function creaDrago(tier) {
       try {
         const p = 0.5 + 0.5 * Math.sin((Time.time + unit.id * 37) / OCCHI_PERIODO * Math.PI * 2);
         Draw.blend(Blending.additive);
-        dragoA.set(0.15, 0.85, 1, 0.2 + p * 0.6); dragoB.set(0.15, 0.85, 1, 0);
-        for (let s = -1; s <= 1; s += 2) {
-          Fill.light(unit.x + Angles.trnsx(unit.rotation, -69 * k, s * 53 * k), unit.y + Angles.trnsy(unit.rotation, -69 * k, s * 53 * k), 14, 36 * k, dragoA, dragoB);
+        // visore rosso: luce forte al centro, piu' debole verso le punte
+        for (let s = -1; s <= 1; s++) {
+          let av = (s == 0 ? -50 : -57) * k;
+          dragoA.set(1, 0.22, 0.10, (0.12 + p * 0.68) * (s == 0 ? 1 : 0.55)); dragoB.set(1, 0.22, 0.10, 0);
+          Fill.light(unit.x + Angles.trnsx(unit.rotation, av, s * 27 * k), unit.y + Angles.trnsy(unit.rotation, av, s * 27 * k), 14, (s == 0 ? 40 : 26) * k, dragoA, dragoB);
         }
         Draw.blend();
       } catch (e) { Draw.blend(); logErr("drago.draw", e); }
