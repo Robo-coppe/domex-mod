@@ -1,0 +1,32 @@
+type: Reconstructor
+name: Ricostruttore Navale Domex MK-IV
+description: Ricostruttore navale galleggiante: aggiorna le navi Domex da MK-III -> MK-IV, consumando 600 Domex, 100 plastanio e acqua in lavorazione. Richiede prima il Ricostruttore Navale Domex MK-III.
+
+size: 5
+floating: true
+health: 1600
+category: units
+research: ricostruttore-navale-domex-t3
+
+requirements: [
+  copper/800
+  lead/200
+  graphite/250
+  metaglass/180
+  domex-mod-domex/300
+]
+
+constructTime: 900
+upgrades: [
+  [nave-domex-t3, nave-domex-t4],
+  [nave-riparatrice-domex-t3, nave-riparatrice-domex-t4]
+]
+
+consumes: {
+  power: 4
+  items: [
+    domex-mod-domex/600
+    plastanium/100
+  ]
+  liquid: water/0.15
+}

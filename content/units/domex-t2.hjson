@@ -5,6 +5,7 @@ description: Camminatore terrestre più corazzato del MK-I, cannone a lungo ragg
 health: 1200
 speed: 0.8
 hitSize: 13
+outlines: false
 armor: 2
 rotateSpeed: 2.8
 research: domex-t1

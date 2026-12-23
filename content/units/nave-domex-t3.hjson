@@ -1,0 +1,61 @@
+type: naval
+name: Nave Domex MK-III
+description: Incrociatore medio Domex: doppi cannoni pesanti esplosivi, corazza rinforzata e doppia batteria laser a lungo raggio. Si ottiene nel Ricostruttore Navale Domex MK-III.
+
+health: 1800
+speed: 0.94
+drag: 0.15
+accel: 0.32
+hitSize: 22
+drawShadow: false
+outlines: false
+armor: 8
+rotateSpeed: 2.2
+faceTarget: true
+research: nave-domex-t2
+
+weapons: [
+  {
+    name: mount-weapon
+    x: 8
+    y: 1
+    mirror: true
+    reload: 24
+    rotate: true
+    rotateSpeed: 26
+    shootCone: 30
+    alternate: false
+    shootSound: shootBig
+    bullet: {
+      type: BasicBulletType
+      damage: 48
+      splashDamage: 22
+      splashDamageRadius: 24
+      speed: 3.8
+      lifetime: 62
+      width: 10
+      height: 14
+      backColor: a9713c
+      frontColor: ffd37f
+      trailColor: d9914d
+      hitColor: d9914d
+    }
+  }
+  {
+    x: 3
+    y: 5
+    mirror: true
+    reload: 9
+    rotate: true
+    rotateSpeed: 28
+    shootCone: 30
+    alternate: false
+    bullet: {
+      type: LaserBulletType
+      damage: 20
+      length: 235
+      width: 5
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

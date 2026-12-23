@@ -7,6 +7,7 @@ health: 18000
 speed: 1.1
 armor: 9
 hitSize: 66
+outlines: false
 rotateSpeed: 2
 itemCapacity: 50
 hovering: true

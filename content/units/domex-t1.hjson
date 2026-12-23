@@ -6,6 +6,7 @@ description: Unità terrestre a gambe (stile Arkyid) armata con un cannone a lun
 health: 550
 speed: 0.85
 hitSize: 9
+outlines: false
 armor: 0
 rotateSpeed: 3
 research: fabbrica-domex

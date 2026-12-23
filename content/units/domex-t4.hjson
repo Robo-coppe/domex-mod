@@ -5,6 +5,7 @@ description: Camminatore terrestre da assedio: corazzatura spessa e cannone a lu
 health: 5200
 speed: 0.7
 hitSize: 19
+outlines: false
 armor: 7
 rotateSpeed: 2.4
 research: domex-t3

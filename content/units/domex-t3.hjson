@@ -5,6 +5,7 @@ description: Camminatore terrestre pesante: cannone a lungo raggio con danno ad 
 health: 2600
 speed: 0.75
 hitSize: 16
+outlines: false
 armor: 4
 rotateSpeed: 2.6
 research: domex-t2

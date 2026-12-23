@@ -1,0 +1,43 @@
+type: naval
+alwaysUnlocked: true
+name: Nave Posamine Domex MK-I
+description: Nave Domex posamine di primo livello: ha solo un cannoncino di difesa, ma il suo punto di forza e' che mentre si sposta rilascia sull'acqua mine esplosive che colpiscono i nemici a contatto. Le mine sono permanenti e non colpiscono le unita' alleate.
+
+health: 380
+speed: 1.0
+drag: 0.14
+accel: 0.4
+hitSize: 12
+drawShadow: false
+outlines: false
+armor: 3
+rotateSpeed: 3.2
+faceTarget: true
+research: fabbrica-navale-domex
+
+weapons: [
+  {
+    # cannoncino di difesa (come quello della Nave Riparatrice)
+    name: mount-weapon
+    x: 0
+    y: -4
+    mirror: false
+    reload: 24
+    rotate: true
+    rotateSpeed: 30
+    shootCone: 30
+    shootSound: shoot
+    bullet: {
+      type: BasicBulletType
+      damage: 9
+      speed: 3
+      lifetime: 50
+      width: 6
+      height: 9
+      backColor: a9713c
+      frontColor: ffd37f
+      trailColor: d9914d
+      hitColor: d9914d
+    }
+  }
+]

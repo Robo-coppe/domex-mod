@@ -30,6 +30,7 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. Boost con acqua **+60%** (0,0583/frame, come la pneumatica). |
 | **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I, Ragno Domex I e Sfera Domex. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
 | **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi. Il V è 1,5× la taglia vanilla. |
+| **Fabbrica Navale Domex** | fabbrica navale 3×3 | Costruisce le navi Domex di tier 1 (si costruisce anche sull'acqua; richiede energia): **Nave Domex MK-I** (attacco: 420 vita, 2 cannoni + laser dei Ragni, velocità 1,2), **Nave Riparatrice Domex MK-I** (supporto: raggio riparatore + piccolo cannone di difesa) e **Nave Posamine Domex MK-I** (cannoncino di difesa; rilascia mine esplosive mentre si muove). Tutte con statistiche sopra le vanilla (Risso/Retusa). Sirena sulla fabbrica. |
 | **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia. Sirena rotante sull'angolo di uscita, accesa solo in produzione. |
 | **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura unità amiche e strutture danneggiate col raggio verde (`RepairBeamWeapon`) |
 | **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core; in idle ripara le strutture vicine |
@@ -55,6 +56,82 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.50.2
+
+- **Restyling Ragni Domex I–V**: gradiente **grigio–bianco** con **striature Domex effetto tigre** simmetriche, occhi rossi ravvivati e contorno scuro pulito da 1 px (`outlines: false`), così si distinguono subito dai Camminatori.
+- **Restyling Camminatori Domex MK-I…V**: palette bronzo Domex ad alto contrasto (più leggibile su MK-IV e MK-V), ombre acciaio caldo, accenti rame/oro sui tier alti e contorno scuro 1 px (`outlines: false`). Aggiornati **68 sprite** complessivi (`tools/genera_sprite_ragni_camminatori.py`).
+
+## Aggiornamenti v1.50.1
+
+- **Correzione controllo manuale armi navali**: su tutte le navi Domex (`nave-domex-t1..t5`, `nave-riparatrice-domex-t1..t5`, `nave-posamine-domex-t1`) aumentato `shootCone` a `30°` e `rotateSpeed` dei cannoni, abilitato `rotate: true` con `shootCone: 30` anche sui laser (che prima sparavano solo con lo scafo perfettamente dritto) e impostato `alternate: false` sulle batterie doppie così sparano insieme senza buchi di fuoco.
+
+## Aggiornamenti v1.50.0
+
+- **Navi Domex T2–T5 (attacco e riparatrice)**: aggiunte 8 nuove unità navali con scala e corazza crescenti fino al tier ammiraglia MK-V (`nave-domex-t2..t5` e `nave-riparatrice-domex-t2..t5`), sprite pixel art evoluti dai design T1 v3 (`tools/genera_sprite_navi_t2_t5.py`) e ombra blu-notte uniforme su tutta la flotta.
+- **4 Ricostruttori Navali Domex** (`ricostruttore-navale-domex` 3×3, `-t3` 4×4, `-t4` 5×5, `-t5` 7×7): blocchi galleggianti (`floating: true`) con strisce blu navali e sirena rotante, collegati in tech tree alla `Fabbrica Navale Domex` per far salire di tier le navi d'attacco e riparatrici da MK-I a MK-V.
+
+## Aggiornamenti v1.49.14
+
+- **Nuovo sprite delle mine (variante B)**: sostituita la piastra esagonale disegnata via codice con uno sprite pixel art `32×32` (`sprites/mina-domex.png`) a disco corazzato con 8 piastre radiali bronzo/acciaio, coordinato alle nuove navi T1 v3. Mantenuti l'ombra scura sull'acqua e il nucleo arancio pulsante. Script: `tools/genera_sprite_mina.py`.
+
+## Aggiornamenti v1.49.13
+
+- **Restyling navi T1 (sprite v3)**: nuovi sprite pixel art `70×78` ricavati dai concept v2 con simmetria speculare, palette compatta e contorno scuro pulito da 1 px (`outlines: false` invariato). Abbinamento: **Nave Domex MK-I** ← Cannoniera C, **Nave Riparatrice MK-I** ← Supporto A (pinze anteriori), **Nave Posamine MK-I** ← Supporto C (4 alloggiamenti a poppa). Script: `tools/genera_sprite_navi_v3.py`.
+
+## Aggiornamenti v1.49.12
+
+- **Navi T1**: contorno automatico del gioco **tolto del tutto** (`outlines: false`), al posto del bordo marrone sottile della v1.49.11. Restano il bordo scuro disegnato nello sprite e l'ombra scura sull'acqua.
+
+## Aggiornamenti v1.49.11
+
+- **Navi T1**: tolto l'alone grigio attorno agli scafi. Era il contorno automatico del gioco (grigio 565666, spesso 3 px): ora è marrone scuro come il bordo dello sprite e spesso 2 px (`outlineColor: 241a12`, `outlineRadius: 2`). L'ombra scura sull'acqua resta.
+
+## Aggiornamenti v1.49.10
+
+- **Navi T1**: tre sagome di nuovo ben diverse (attacco a punta di freccia con ali, riparatrice larga e tondeggiante, posamine a chiatta), mantenendo i dettagli nuovi (striscia blu, pannelli arancio, luci di ruolo, cupola, mine a poppa).
+- **Ombra**: l'ombra grigia vanilla resta tolta; al suo posto un'ombra **più scura**, blu-notte, disegnata dallo script sotto lo scafo (due passate leggermente sfalsate).
+
+## Aggiornamenti v1.49.9
+
+- **Navi T1**: tolta l'ombra grigia vanilla attorno agli scafi (`drawShadow: false`).
+
+## Aggiornamenti v1.49.8
+
+- **Sprite delle tre navi T1 ridisegnati da zero** (non più ricolorati da Risso/Retusa): scafo a prua appuntita con bordo scuro morbido (disegnato con supersampling), striscia blu centrale come sulle fabbriche, pannelli arancio, luce di ruolo (rossa attacco, verde riparatrice, gialla posamine). Riparatrice con cupola e croce verde, posamine con tre mine esagonali a poppa. Le basi delle armi sono allineate alle posizioni reali di cannoni e laser. Dimensione invariata (70x78): il gioco disegna 1 pixel = 1/4 di unità, quindi più pixel renderebbero le navi più grandi. Script: `tools/genera_sprite_navi_v2.py`.
+
+## Aggiornamenti v1.49.7
+
+- **Mine della Nave Posamine**: aspetto definitivo scelto da Daniele: **piastra esagonale** bassa color Domex con sei borchie arancio, ombra a terra e nucleo luminoso che pulsa (sostituisce la sfera a punte della v1.49.6). Solo grafica.
+
+## Aggiornamenti v1.49.6
+
+- **Mine della Nave Posamine**: nuovo aspetto (non più puntini gialli): sfera metallica color Domex con 8 punte, ombra a terra e spia rossa che lampeggia (sfasata per ogni mina). Disegnate sotto le unità di terra. Solo grafica, nessun cambio di danno o raggio.
+
+## Aggiornamenti v1.49.5
+
+- **Fabbrica Navale Domex**: strisce **blu** sui quattro lati, stesso stile della Fabbrica Aerea (che le ha verdi).
+- **Nave Domex MK-I** (attacco): oltre ai due cannoni monta ora anche il **laser a fuoco rapido dei Ragni Domex** (6 di danno ogni 8 tick, lunghezza 180).
+
+## Aggiornamenti v1.49.4
+
+- **Nave Posamine Domex MK-I**: ora ha anche un cannoncino rotante di difesa (9 di danno ogni 24 tick, gittata 150, aria e terra), uguale a quello della Riparatrice ma con proiettili color Domex. Le mine restano invariate.
+
+## Aggiornamenti v1.49.3
+
+- **Nave Riparatrice Domex MK-I**: ora si può difendere, con un piccolo cannone rotante (9 di danno ogni 24 tick, gittata 150, proiettili verdi), più debole di quello della Nave d'attacco. Il raggio riparatore resta invariato.
+
+## Aggiornamenti v1.49.2
+
+- **Nave Posamine Domex**: una mina ogni **2 secondi** (prima 0,75 s) mentre si muove.
+
+## Aggiornamenti v1.49.1
+
+- **Nave Posamine Domex**: le mine sono ora **permanenti** (restano finché un nemico le fa esplodere) e non collidono con unità ed edifici alleati. Per non appesantire il gioco, al massimo 120 mine attive per squadra: oltre, la più vecchia sparisce senza esplodere.
+
+## Aggiornamenti v1.49.0
+
+- **Fabbrica Navale Domex** (3×3, nuova) con tre navi di tier 1: **Nave Domex MK-I** (attacco: vita 420, corazza 3, velocità 1,2, due cannoni 14 di danno ogni 18 tick, gittata 165), **Nave Riparatrice Domex MK-I** (vita 400, corazza 4, raggio riparatore 1,1 e portata 140) e **Nave Posamine Domex MK-I** (cannoncino di difesa 9 di danno ogni 24 tick; mentre si muove lascia una mina esplosiva ogni 0,75 s, 95 di danno ad area, permanenti, non colpiscono le unità alleate; tetto di sicurezza 120 mine per squadra, oltre la più vecchia viene rimossa). Tutte sopra le statistiche vanilla (Risso: vita 280, velocità 1,1, corazza 2, danno 9 ogni 26; Retusa: vita 270, velocità 0,9, corazza 3, riparazione 0,75). Sprite ricolorati dal Risso/Retusa vanilla (provvisori). Sirena anche sulla fabbrica navale. Le navi non hanno ancora un livello superiore (nessun Ricostruttore navale).
 
 ## Aggiornamenti v1.48.1
 

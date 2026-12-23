@@ -1,0 +1,74 @@
+type: naval
+name: Nave Riparatrice Domex MK-V
+description: Ammiraglia di supporto Domex: tre raggi riparatori ad altissima potenza e doppia batteria laser verde difensiva. Si ottiene nel Ricostruttore Navale Domex MK-V.
+
+health: 8600
+speed: 0.64
+drag: 0.18
+accel: 0.24
+hitSize: 40
+drawShadow: false
+outlines: false
+armor: 17
+rotateSpeed: 1.25
+faceTarget: true
+range: 270
+research: nave-riparatrice-domex-t4
+
+weapons: [
+  {
+    type: RepairBeamWeapon
+    name: repair-beam-weapon-center
+    x: 0
+    y: 8
+    mirror: false
+    reload: 1
+    targetUnits: true
+    targetBuildings: true
+    repairSpeed: 7.0
+    fractionRepairSpeed: 0.030
+    beamWidth: 4.2
+    laserColor: 7dff9a
+    healColor: 7dff9a
+    bullet: {
+      type: BasicBulletType
+      maxRange: 270
+    }
+  }
+  {
+    type: RepairBeamWeapon
+    name: repair-beam-weapon-center
+    x: 11
+    y: 3
+    mirror: true
+    reload: 1
+    targetUnits: true
+    targetBuildings: true
+    repairSpeed: 5.5
+    fractionRepairSpeed: 0.025
+    beamWidth: 3.5
+    laserColor: 7dff9a
+    healColor: 7dff9a
+    bullet: {
+      type: BasicBulletType
+      maxRange: 270
+    }
+  }
+  {
+    x: 8
+    y: -7
+    mirror: true
+    reload: 16
+    rotate: true
+    rotateSpeed: 24
+    shootCone: 30
+    alternate: false
+    bullet: {
+      type: LaserBulletType
+      damage: 65
+      length: 250
+      width: 6
+      colors: [2ec85d, 7dff9a, f0fff4]
+    }
+  }
+]

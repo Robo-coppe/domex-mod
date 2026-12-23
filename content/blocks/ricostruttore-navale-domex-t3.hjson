@@ -1,0 +1,31 @@
+type: Reconstructor
+name: Ricostruttore Navale Domex MK-III
+description: Ricostruttore navale galleggiante: aggiorna le navi Domex da MK-II -> MK-III, consumando 300 Domex e 80 titanio. Richiede prima il Ricostruttore Navale Domex.
+
+size: 4
+floating: true
+health: 900
+category: units
+research: ricostruttore-navale-domex
+
+requirements: [
+  copper/400
+  lead/100
+  graphite/150
+  metaglass/120
+  domex-mod-domex/150
+]
+
+constructTime: 700
+upgrades: [
+  [nave-domex-t2, nave-domex-t3],
+  [nave-riparatrice-domex-t2, nave-riparatrice-domex-t3]
+]
+
+consumes: {
+  power: 3
+  items: [
+    domex-mod-domex/300
+    titanium/80
+  ]
+}

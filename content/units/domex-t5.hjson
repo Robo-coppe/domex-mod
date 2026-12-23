@@ -5,6 +5,7 @@ description: Il gradino finale della linea Domex: enorme camminatore terrestre c
 health: 10500
 speed: 0.65
 hitSize: 34.5
+outlines: false
 armor: 10
 rotateSpeed: 2.2
 research: domex-t4

@@ -1,0 +1,54 @@
+type: UnitFactory
+name: Fabbrica Navale Domex
+description: Costruisce le navi Domex di tier 1: la Nave Domex MK-I (attacco), la Nave Riparatrice Domex MK-I (supporto) e la Nave Posamine Domex MK-I (mine). Si costruisce anche sull'acqua; le navi navigano solo sull'acqua profonda. Richiede energia.
+
+size: 3
+floating: true
+health: 320
+category: units
+research: naval-factory
+
+requirements: [
+  copper/150
+  lead/130
+  metaglass/120
+  domex-mod-domex/20
+]
+
+capacities: [80, 80, 80]
+plans: [
+  {
+    unit: nave-domex-t1
+    requirements: [
+      domex-mod-domex/15
+      copper/40
+      lead/25
+      metaglass/10
+    ]
+    time: 840
+  }
+  {
+    unit: nave-riparatrice-domex-t1
+    requirements: [
+      domex-mod-domex/12
+      copper/30
+      lead/25
+      metaglass/15
+    ]
+    time: 780
+  }
+  {
+    unit: nave-posamine-domex-t1
+    requirements: [
+      domex-mod-domex/14
+      copper/35
+      lead/30
+      metaglass/10
+    ]
+    time: 840
+  }
+]
+
+consumes: {
+  power: 1.2
+}

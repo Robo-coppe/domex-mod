@@ -1,0 +1,60 @@
+type: naval
+name: Nave Domex MK-II
+description: Evoluzione della Nave Domex MK-I: scafo piu' ampio e corazzato, due cannoni medi a colpo esplosivo e laser rapido potenziato. Si ottiene nel Ricostruttore Navale Domex.
+
+health: 860
+speed: 1.08
+drag: 0.14
+accel: 0.36
+hitSize: 16
+drawShadow: false
+outlines: false
+armor: 5
+rotateSpeed: 2.8
+faceTarget: true
+research: nave-domex-t1
+
+weapons: [
+  {
+    name: mount-weapon
+    x: 6
+    y: 1
+    mirror: true
+    reload: 20
+    rotate: true
+    rotateSpeed: 28
+    shootCone: 30
+    alternate: false
+    shootSound: shoot
+    bullet: {
+      type: BasicBulletType
+      damage: 26
+      splashDamage: 14
+      splashDamageRadius: 18
+      speed: 3.4
+      lifetime: 58
+      width: 8
+      height: 12
+      backColor: a9713c
+      frontColor: ffd37f
+      trailColor: d9914d
+      hitColor: d9914d
+    }
+  }
+  {
+    x: 0
+    y: 4
+    mirror: false
+    reload: 8
+    rotate: true
+    rotateSpeed: 30
+    shootCone: 30
+    bullet: {
+      type: LaserBulletType
+      damage: 12
+      length: 205
+      width: 4
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

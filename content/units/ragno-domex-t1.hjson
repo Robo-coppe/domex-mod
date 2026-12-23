@@ -8,6 +8,7 @@ speed: 0.72
 drag: 0.11
 armor: 4
 hitSize: 9
+outlines: false
 rotateSpeed: 3
 itemCapacity: 10
 hovering: true

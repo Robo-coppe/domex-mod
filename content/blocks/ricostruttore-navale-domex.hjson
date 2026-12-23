@@ -1,0 +1,30 @@
+type: Reconstructor
+name: Ricostruttore Navale Domex
+description: Ricostruttore navale galleggiante: aggiorna la Nave Domex MK-I -> MK-II e la Nave Riparatrice Domex MK-I -> MK-II, consumando 150 Domex e 100 grafite. Si costruisce anche sull'acqua.
+
+size: 3
+floating: true
+health: 520
+category: units
+research: fabbrica-navale-domex
+
+requirements: [
+  copper/200
+  graphite/100
+  metaglass/80
+  domex-mod-domex/80
+]
+
+constructTime: 500
+upgrades: [
+  [nave-domex-t1, nave-domex-t2],
+  [nave-riparatrice-domex-t1, nave-riparatrice-domex-t2]
+]
+
+consumes: {
+  power: 2
+  items: [
+    domex-mod-domex/150
+    graphite/100
+  ]
+}

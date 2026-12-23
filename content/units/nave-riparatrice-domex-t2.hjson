@@ -1,0 +1,62 @@
+type: naval
+name: Nave Riparatrice Domex MK-II
+description: Evoluzione della Nave Riparatrice MK-I: raggio riparatore piu' potente e a portata maggiore, affiancato da due cannoncini verdi di difesa. Si ottiene nel Ricostruttore Navale Domex.
+
+health: 820
+speed: 0.96
+drag: 0.14
+accel: 0.36
+hitSize: 16
+drawShadow: false
+outlines: false
+armor: 6
+rotateSpeed: 2.8
+faceTarget: true
+range: 165
+research: nave-riparatrice-domex-t1
+
+weapons: [
+  {
+    type: RepairBeamWeapon
+    name: repair-beam-weapon-center
+    x: 0
+    y: 2
+    mirror: false
+    reload: 1
+    targetUnits: true
+    targetBuildings: true
+    repairSpeed: 2.1
+    fractionRepairSpeed: 0.012
+    beamWidth: 2.5
+    laserColor: 7dff9a
+    healColor: 7dff9a
+    bullet: {
+      type: BasicBulletType
+      maxRange: 165
+    }
+  }
+  {
+    name: mount-weapon
+    x: 5
+    y: -4
+    mirror: true
+    reload: 22
+    rotate: true
+    rotateSpeed: 28
+    shootCone: 30
+    alternate: false
+    shootSound: shoot
+    bullet: {
+      type: BasicBulletType
+      damage: 14
+      speed: 3.3
+      lifetime: 52
+      width: 6
+      height: 10
+      backColor: 7dff9a
+      frontColor: ffffff
+      trailColor: 7dff9a
+      hitColor: 7dff9a
+    }
+  }
+]

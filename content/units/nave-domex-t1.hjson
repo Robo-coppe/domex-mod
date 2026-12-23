@@ -1,0 +1,60 @@
+type: naval
+alwaysUnlocked: true
+name: Nave Domex MK-I
+description: Nave Domex d'attacco di primo livello: scafo robusto e veloce con due cannoni a tiro rapido piu' il laser a fuoco rapido dei Ragni Domex, superiore al Risso in vita, corazza, velocita', danno e gittata. Naviga solo sull'acqua profonda.
+
+health: 420
+speed: 1.2
+drag: 0.14
+accel: 0.4
+hitSize: 12
+drawShadow: false
+outlines: false
+armor: 3
+rotateSpeed: 3.2
+faceTarget: true
+research: fabbrica-navale-domex
+
+weapons: [
+  {
+    name: mount-weapon
+    x: 4
+    y: 1
+    mirror: true
+    reload: 18
+    rotate: true
+    rotateSpeed: 30
+    shootCone: 30
+    alternate: false
+    shootSound: shoot
+    bullet: {
+      type: BasicBulletType
+      damage: 14
+      speed: 3
+      lifetime: 55
+      width: 7
+      height: 10
+      backColor: a9713c
+      frontColor: ffd37f
+      trailColor: d9914d
+      hitColor: d9914d
+    }
+  }
+  {
+    # laser a fuoco rapido, come quello dei Ragni Domex
+    x: 0
+    y: 3
+    mirror: false
+    reload: 8
+    rotate: true
+    rotateSpeed: 32
+    shootCone: 30
+    bullet: {
+      type: LaserBulletType
+      damage: 6
+      length: 180
+      width: 3
+      colors: [ff5a26, ffa03c, fff3b0]
+    }
+  }
+]

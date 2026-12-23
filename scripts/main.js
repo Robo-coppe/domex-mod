@@ -135,8 +135,8 @@ function drawFabbricaBeacon() {
     if (kind === undefined) {
       const nm = String(build.block.name);
       kind = 0;
-      if (nm == "domex-mod-fabbrica-domex" || nm == "domex-mod-fabbrica-aerea-domex") kind = 1;
-      else if (nm.indexOf("domex-mod-ricostruttore-domex") == 0) kind = 2;
+      if (nm == "domex-mod-fabbrica-domex" || nm == "domex-mod-fabbrica-aerea-domex" || nm == "domex-mod-fabbrica-navale-domex") kind = 1;
+      else if (nm.indexOf("domex-mod-ricostruttore-domex") == 0 || nm.indexOf("domex-mod-ricostruttore-navale-domex") == 0) kind = 2;
       // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro
       else if (nm.indexOf("domex-mod-") == 0 && nm.indexOf("-domex-avanzat") > 0) kind = 3;
       beaconKind[build.block.id] = kind;
@@ -913,8 +913,150 @@ function patchDeviatore() {
   });
 }
 
-Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); });
-Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); });
+// Nave Posamine Domex: mentre si sposta rilascia sull'acqua mine esplosive.
+// La mina e' un proiettile fermo (velocita' 0), PERMANENTE: resta finche' un
+// nemico a terra/acqua non la fa esplodere. Non collide mai con le unita' e gli
+// edifici alleati. Tetto di sicurezza: al massimo MINE_MAX_PER_SQUADRA mine
+// attive per squadra; oltre, la piu' vecchia viene rimossa (senza esplodere)
+// per non appesantire il gioco.
+// --- Ombra scura sull'acqua per le navi Domex T1 -------------------------------
+// L'ombra vanilla (grigia, chiara) e' disattivata con drawShadow:false nei file
+// hjson delle navi; qui ne disegniamo una piu' scura e blu-notte, sotto lo scafo.
+let ombraNaviPatched = false;
+function patchOmbraNavi() {
+  if (ombraNaviPatched) return;
+  const nomi = [
+    "nave-domex-t1", "nave-domex-t2", "nave-domex-t3", "nave-domex-t4", "nave-domex-t5",
+    "nave-riparatrice-domex-t1", "nave-riparatrice-domex-t2", "nave-riparatrice-domex-t3", "nave-riparatrice-domex-t4", "nave-riparatrice-domex-t5",
+    "nave-posamine-domex-t1"
+  ];
+  let ok = 0;
+  for (let i = 0; i < nomi.length; i++) {
+    const t = Vars.content.getByName(ContentType.unit, "domex-mod-" + nomi[i]);
+    if (t == null) continue;
+    const ab = extend(Ability, {
+      draw(unit) {
+        try {
+          const reg = unit.type.region;
+          const z0 = Draw.z();
+          Draw.z(Layer.groundUnit - 1);
+          Draw.color(0.01, 0.04, 0.12, 0.30);
+          Draw.rect(reg, unit.x - 2.0, unit.y - 3.0, unit.rotation - 90);
+          Draw.color(0.01, 0.04, 0.12, 0.22);
+          Draw.rect(reg, unit.x - 3.5, unit.y - 5.0, unit.rotation - 90);
+          Draw.color();
+          Draw.z(z0);
+        } catch (e) { logErr("ombraNavi.draw", e); }
+      }
+    });
+    t.abilities.add(ab);
+    ok++;
+  }
+  if (ok == nomi.length) ombraNaviPatched = true;
+}
+let posaminePatched = false;
+const posamineTimer = {};
+const MINE_MAX_PER_SQUADRA = 120;
+const posamineAttive = {}; // id squadra -> mine (piu' vecchia per prima)
+function patchPosamine() {
+  if (posaminePatched) return;
+  let t = null;
+  const units = Vars.content.units();
+  for (let i = 0; i < units.size; i++) {
+    if (units.get(i).name == "domex-mod-nave-posamine-domex-t1") { t = units.get(i); break; }
+  }
+  if (t == null) return;
+  posaminePatched = true;
+  try {
+    // mina con sprite pixel art 32x32 (disco corazzato a 8 piastre bronzo/acciaio,
+    // domex-mod-mina-domex), ombra scura morbida e nucleo luminoso che pulsa
+    // (sfasato per mina). Disegnata sotto le unita' di terra.
+    let minaReg = null;
+    const mina = extend(BasicBulletType, {
+      draw(b) {
+        try {
+          const z0 = Draw.z();
+          Draw.z(Layer.groundUnit - 2);
+          if (minaReg == null) {
+            const r = Core.atlas.find("domex-mod-mina-domex");
+            minaReg = (r != null && r.found()) ? r : false;
+          }
+          const SZ = 11.5;
+          if (minaReg) {
+            // ombra blu-notte sotto la mina
+            Draw.color(0.05, 0.09, 0.15, 0.48);
+            Draw.rect(minaReg, b.x + 0.9, b.y - 1.1, SZ, SZ);
+            Draw.color();
+            Draw.rect(minaReg, b.x, b.y, SZ, SZ);
+          } else {
+            const R = 5.2;
+            Draw.color(0, 0, 0, 0.28);
+            Fill.poly(b.x + 1.2, b.y - 1.2, 6, R + 0.8, 0);
+            Draw.color(0.2, 0.15, 0.11, 1);
+            Fill.poly(b.x, b.y, 6, R, 0);
+            Draw.color(0.48, 0.33, 0.2, 1);
+            Fill.poly(b.x, b.y, 6, R - 1.0, 0);
+          }
+          // nucleo luminoso pulsante al centro
+          let blink = 0.5 + 0.5 * Math.sin(Time.time * 0.1 + (b.id % 17));
+          Draw.color(1, 0.38 + 0.38 * blink, 0.14, 1);
+          Fill.circle(b.x, b.y, 1.3);
+          Draw.color(1, 0.95, 0.78, 0.65 + 0.35 * blink);
+          Fill.circle(b.x, b.y, 0.6);
+          Draw.color();
+          Draw.z(z0);
+        } catch (e) { logErr("posamine.draw", e); }
+      }
+    });    mina.speed = 0;
+    mina.damage = 0;
+    mina.lifetime = 3.0e8; // permanente
+    mina.splashDamage = 95;
+    mina.splashDamageRadius = 38;
+    mina.collidesAir = false;
+    mina.collidesGround = true;
+    mina.collidesTiles = false;
+    mina.collidesTeam = false; // nessuna collisione con unita' ed edifici alleati
+    mina.hittable = false;
+    mina.absorbable = false;
+    mina.keepVelocity = false;
+    mina.despawnHit = false;
+    mina.hitSize = 9;
+    mina.width = 8;
+    mina.height = 8;
+    mina.shrinkY = 0;
+    mina.backColor = Color.valueOf("a9713c");
+    mina.frontColor = Color.valueOf("ffd37f");
+    mina.hitEffect = Fx.blastExplosion;
+    mina.despawnEffect = Fx.none;
+    mina.hitSound = Sounds.explosion;
+    const ability = extend(Ability, {
+      update(unit) {
+        try {
+          if (unit == null || unit.dead) { if (unit != null) delete posamineTimer[unit.id]; return; }
+          const sp = Math.sqrt(unit.vel.x * unit.vel.x + unit.vel.y * unit.vel.y);
+          if (sp < 0.25) return;
+          let tm = (posamineTimer[unit.id] || 0) + Time.delta;
+          if (tm >= 120) { // una mina ogni 2 secondi
+            tm = 0;
+            const a = Math.atan2(unit.vel.y, unit.vel.x) + Math.PI; // dietro la nave
+            const d = unit.type.hitSize * 0.7;
+            let m = mina.create(unit, unit.team, unit.x + Math.cos(a) * d, unit.y + Math.sin(a) * d, 0);
+            let lista = posamineAttive[unit.team.id];
+            if (lista == null) { lista = []; posamineAttive[unit.team.id] = lista; }
+            lista.push(m);
+            // scarta le gia' esplose e rispetta il tetto per squadra
+            while (lista.length > 0 && !lista[0].isAdded()) lista.shift();
+            while (lista.length > MINE_MAX_PER_SQUADRA) { let vecchia = lista.shift(); if (vecchia.isAdded()) vecchia.remove(); }
+          }
+          posamineTimer[unit.id] = tm;
+        } catch (e) { logErr("posamine", e); }
+      }
+    });
+    t.abilities.add(ability);
+  } catch (e) { logErr("posamine.init", e); }
+}
+Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); });
+Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); });
 
 
 

@@ -1,0 +1,63 @@
+type: naval
+alwaysUnlocked: true
+name: Nave Riparatrice Domex MK-I
+description: Nave Domex di supporto di primo livello: ripara con un raggio verde le unita' amiche e le strutture danneggiate vicine e si difende con un piccolo cannone. Superiore alla Retusa in vita, corazza, velocita', potenza e raggio di riparazione.
+
+health: 400
+speed: 1.05
+drag: 0.14
+accel: 0.4
+hitSize: 12
+drawShadow: false
+outlines: false
+armor: 4
+rotateSpeed: 3.2
+faceTarget: true
+range: 140
+research: fabbrica-navale-domex
+
+weapons: [
+  {
+    type: RepairBeamWeapon
+    name: repair-beam-weapon-center
+    x: 0
+    y: 1
+    mirror: false
+    reload: 1
+    targetUnits: true
+    targetBuildings: true
+    repairSpeed: 1.1
+    fractionRepairSpeed: 0.008
+    beamWidth: 2
+    laserColor: 7dff9a
+    healColor: 7dff9a
+    bullet: {
+      type: BasicBulletType
+      maxRange: 140
+    }
+  }
+  {
+    # arma di difesa: piccolo cannone rotante, piu' debole di quello d'attacco
+    name: mount-weapon
+    x: 0
+    y: -4
+    mirror: false
+    reload: 24
+    rotate: true
+    rotateSpeed: 30
+    shootCone: 30
+    shootSound: shoot
+    bullet: {
+      type: BasicBulletType
+      damage: 9
+      speed: 3
+      lifetime: 50
+      width: 6
+      height: 9
+      backColor: 7dff9a
+      frontColor: ffffff
+      trailColor: 7dff9a
+      hitColor: 7dff9a
+    }
+  }
+]
