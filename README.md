@@ -28,15 +28,18 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Swarmer Domex Avanzato** | torretta **a terra e in aria** | Swarmer con **gittata +30%** (312 contro 240), stessa raffica a 4 canne, stessa vita e stessa cadenza. Munizioni: quelle dello Swarmer vanilla (composto esplosivo, piratite, lega di sovratensione) **più il Domex**. Costo: 50 grafite, 40 titanio, 40 silicio, 50 Domex. Sirena rotante come gli altri blocchi avanzati (accesa mentre spara). |
 | **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra; raffica da 4 colpi rapidi imprecisi che cadono a grappolo. Sprite da Hail ricolorata. |
 | **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. Boost con acqua **+60%** (0,0583/frame, come la pneumatica). |
-| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I, Ragno Domex I e Sfera Domex. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
+| **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I, Ragno Domex I, Sfera Domex, Drone da Assalto MK-I e Robot da Difesa MK-I. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
 | **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi. Il V è 1,5× la taglia vanilla. |
 | **Fabbrica Navale Domex** | fabbrica navale 3×3 | Costruisce le navi Domex di tier 1 (si costruisce anche sull'acqua; richiede energia): **Nave Domex MK-I** (attacco: 420 vita, 2 cannoni + laser dei Ragni, velocità 1,2), **Nave Riparatrice Domex MK-I** (supporto: raggio riparatore + piccolo cannone di difesa) e **Nave Posamine Domex MK-I** (cannoncino di difesa; rilascia mine esplosive mentre si muove). Tutte con statistiche sopra le vanilla (Risso/Retusa). Sirena sulla fabbrica. |
 | **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia. Sirena rotante sull'angolo di uscita, accesa solo in produzione. |
 | **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura unità amiche e strutture danneggiate col raggio verde (`RepairBeamWeapon`) |
 | **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core; in idle ripara le strutture vicine |
 | **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20; in idle ripara le strutture vicine. Prodotto direttamente dalla Fabbrica Aerea |
-| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000). Sirena rotante sull'angolo di uscita, accesa solo in lavorazione. |
+| **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni/Sfere/**Navi** (attacco e riparatrice)/**Droni da Assalto**/**Robot da Difesa**/**Draghi**, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000). Sirena rotante sull'angolo di uscita, accesa solo in lavorazione. |
 | **Camminatori Domex MK-I…V** | unità terrestri `legs` | Linea di 5 tier in stile Arkyid (a gambe, “tipo octopod”) con **cannone singolo a lungo raggio** (`mirror: false`): gittata 26–45,5 blocchi (208–364 unità mondo) in scala per tier, danni da 35 a 430, corazza crescente fino a 10. Il MK-V è 1,5× la taglia base. |
+| **Droni da Assalto Domex MK-I…V** | unità terrestri `legs` | Quattro zampe, cannone a rotaia e minigun contro terra e aria; **scarica EMP** ad anelli che paralizza unità e torrette nemiche vicine per 5 s (ricarica 15 s). Il I dalla Fabbrica Domex, II–V dai Ricostruttori Domex. |
+| **Robot da Difesa Domex MK-I…V** | unità terrestri `tank` | Cingolato lento e molto resistente con testa girevole, due cannoni contro terra e aria e **scudo ad arco neon di 135°** davanti al volto che ferma i proiettili. Il I dalla Fabbrica Domex, II–V dai Ricostruttori Domex. |
+| **Drago Domex MK-I…V** | unità volanti `payload` | Raffiche di **impulsi laser neon** contro terra e aria, **trasporto** di risorse (stiva 60–1000) e di blocchi interi (da 2×2 a 5×5, anche contenitori pieni), **esplosione ad area** quando viene distrutto. Il I dalla Fabbrica Aerea Domex, II–V dai Ricostruttori Domex. |
 | **Sfere Domex I–V** | unità terrestri rotolanti (hover) | Sfera metallica lucida senza occhi che rotola (rotazione legata a direzione/velocità), corazza 8, nessun'arma: esplode al contatto con nemici/edifici (450 danni, raggio 70). |
 
 Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
@@ -56,6 +59,73 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.53.4
+
+- **Camminatori Domex MK-I…V**: aggiunta l'ombra a terra con la sagoma completa, come Ragni e Droni da Assalto.
+
+## Aggiornamenti v1.53.3
+
+- **Ragni Domex I–V**: aggiunta l'ombra a terra con la sagoma completa (corpo e zampe in movimento), come i Droni da Assalto.
+
+## Aggiornamenti v1.53.2
+
+- **Navi**: ombra grigia del gioco disattivata con l'impostazione corretta (`drawSoftShadow`), compatibile con la build 160.9.
+- **Suoni delle navi**: ripristinati gli spari di Nave Domex MK-III, MK-IV e MK-V e della Riparatrice MK-III (usavano nomi di suoni non più esistenti).
+
+## Aggiornamenti v1.53.1
+
+- **Robot da Difesa**: corretti i cingoli e il neon, che apparivano come cornici grigie ondeggianti sopra l'unità (finivano nel livello degli scudi animati del gioco).
+
+## Aggiornamenti v1.53.0
+
+- **Drago Domex MK-I…V** (nuova linea volante): vita 400/900/2200/5200/12000, raffiche di 3 **impulsi laser neon** contro terra e aria. Il MK-I esce dalla **Fabbrica Aerea Domex** (22 Domex, 40 rame, 30 piombo, 15 s), dal MK-II al MK-V si sale nei **Ricostruttori Domex** condivisi.
+- **Trasporto**: stiva da 60/120/250/500/1000 risorse e carico di blocchi interi fino a 2×2/2×2/3×3/4×4/5×5 (contenitori e depositi pieni compresi), con i comandi di carico, scarico e giro continuo del gioco.
+- **Esplosione neon** quando viene distrutto: danneggia unità ed edifici nemici vicini, mai gli alleati.
+
+## Aggiornamenti v1.52.0
+
+- **Robot da Difesa Domex MK-I…V** (nuova linea cingolata): vita 900/1600/3800/9000/22000, corazza 6/8/11/14/18, due cannoni contro **terra e aria**. Il MK-I esce dalla **Fabbrica Domex** (25 Domex, 60 rame, 40 piombo, 18 s), dal MK-II al MK-V si sale nei **Ricostruttori Domex** condivisi.
+- **Scudo ad arco neon arancione di 135°** davanti al volto: ferma i proiettili (non i laser continui), resistenza 400/800/1800/4000/9000, si ricarica da solo; se cede riparte dopo circa 8 secondi. Gira con la testa: fianchi e retro sono scoperti.
+- **Movimento**: cingoli animati in base alla strada fatta, tracce e polvere a terra; testa e scudo puntano il nemico anche mentre i cingoli vanno altrove. Occhi ciano che pulsano e ombra a terra.
+
+## Aggiornamenti v1.51.4
+
+- **Droni da Assalto**: aggiunta l'**ombra a terra** con la sagoma completa (corpo, armi e zampe in movimento) e gli **occhi che pulsano** lentamente e alternati: quando il grande si accende il piccolo si spegne (ciclo di 4 secondi).
+
+## Aggiornamenti v1.51.3
+
+- **Droni da Assalto**: zampe aperte a **X** (circa 45°). Tolto `legStraightness: 0.75`, che schiacciava i piedi in orizzontale.
+
+## Aggiornamenti v1.51.2
+
+- **Droni da Assalto**: zampe rifatte sul riferimento di Daniele, viste dall'alto: blocchi squadrati, giunti con pistoni a vista, piastra al ginocchio e pinza a due punte; posa quasi dritta in diagonale (`legStraightness: 0.75`).
+
+## Aggiornamenti v1.51.1
+
+- **Droni da Assalto**: la scarica EMP ora blocca per 5 secondi anche le **torrette nemiche** nel raggio (e parte anche se nel raggio c'è solo una torretta). Gli altri edifici non sono colpiti.
+
+## Aggiornamenti v1.51.0
+
+- **Droni da Assalto Domex MK-I…V** (nuova linea terrestre a 4 zampe): cannone a rotaia a destra e minigun a sinistra, colpiscono **terra e aria**. Il MK-I esce dalla **Fabbrica Domex** (18 Domex, 45 rame, 25 piombo, 14 s), dal MK-II al MK-V si sale nei **Ricostruttori Domex** condivisi.
+- **Scarica EMP**: quando un'unità nemica entra nel raggio (90/105/125/150/190 unità mondo per tier) il drone emette anelli concentrici azzurri che **paralizzano per 5 secondi** (ferma e senza sparare) tutte le unità nemiche nel raggio; ricarica **15 secondi**. Gli edifici non sono colpiti.
+- Statistiche per tier: vita 620/1050/2500/5800/15000, corazza 3/5/6/8/10 (vita poco sotto i Ragni). Corpo e armi dalla concept fornita da Daniele, zampe ridisegnate in vista dall'alto: `tools/genera_sprite_droni_assalto.py`.
+
+## Aggiornamenti v1.50.4
+
+- **Rimossi i 4 Ricostruttori Navali Domex**: le navi Domex (attacco e riparatrice) si aggiornano ora nei **Ricostruttori Domex terrestri** (MK-II, MK-III, MK-IV, MK-V), gli stessi di Camminatori, Ragni e Sfere, come nel gioco originale. Per far uscire la nave sull'acqua il ricostruttore va posato sulla terra o sull'acqua bassa con l'uscita rivolta verso l'acqua (non si posa sull'acqua profonda). Descrizioni delle navi aggiornate; tolti blocchi, sprite e testi dei ricostruttori navali.
+
+## Aggiornamenti v1.50.3
+
+- **Fabbrica Navale Domex**: rimosso il **rame** dai costi di produzione delle tre navi T1 (`nave-domex-t1`, `nave-riparatrice-domex-t1`, `nave-posamine-domex-t1`), così richiedono solo **Domex, piombo e metaglass**.
+
+## Aggiornamenti v1.50.4
+
+- **Rimossi i 4 Ricostruttori Navali Domex**: le navi Domex (attacco e riparatrice) si aggiornano ora nei **Ricostruttori Domex terrestri** (MK-II, MK-III, MK-IV, MK-V), gli stessi di Camminatori, Ragni e Sfere, come nel gioco originale. Per far uscire la nave sull'acqua il ricostruttore va posato sulla terra o sull'acqua bassa con l'uscita rivolta verso l'acqua (non si posa sull'acqua profonda). Descrizioni delle navi aggiornate; tolti blocchi, sprite e testi dei ricostruttori navali.
+
+## Aggiornamenti v1.50.3
+
+- **Fabbrica Navale Domex**: il costo di costruzione ora richiede solo **vetro metallico (120) e Domex (20)**, senza più rame e piombo.
 
 ## Aggiornamenti v1.50.2
 

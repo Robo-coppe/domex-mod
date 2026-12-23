@@ -1,6 +1,6 @@
 type: UnitFactory
 name: Fabbrica Domex
-description: Costruisce solo i tier 1: il Camminatore Domex MK-I, il Ragno Domex I e la Sfera Domex. Per i tier superiori usa i Ricostruttori Domex condivisi. Richiede energia.
+description: Costruisce solo i tier 1: il Camminatore Domex MK-I, il Ragno Domex I, la Sfera Domex, il Drone da Assalto Domex MK-I e il Robot da Difesa Domex MK-I. Per i tier superiori usa i Ricostruttori Domex condivisi. Richiede energia.
 
 size: 3
 health: 320
@@ -42,6 +42,24 @@ plans: [
       copper/20
     ]
     time: 600
+  }
+  {
+    unit: drone-assalto-domex-t1
+    requirements: [
+      domex-mod-domex/18
+      copper/45
+      lead/25
+    ]
+    time: 840
+  }
+  {
+    unit: robot-difesa-domex-t1
+    requirements: [
+      domex-mod-domex/25
+      copper/60
+      lead/40
+    ]
+    time: 1080
   }
 ]
 

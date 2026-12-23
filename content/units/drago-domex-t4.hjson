@@ -1,0 +1,70 @@
+type: payload
+flying: true
+lowAltitude: true
+alwaysUnlocked: true
+name: Drago Domex MK-IV
+description: Drago volante da assedio. Spara raffiche di impulsi laser neon contro bersagli a terra e in volo. Trasporta risorse nella stiva (500) e blocchi interi fino a 4x4, per esempio contenitori pieni. Quando viene distrutto esplode e danneggia i nemici intorno.
+
+health: 5200
+speed: 1.5
+accel: 0.07
+drag: 0.04
+armor: 8
+hitSize: 32
+outlines: false
+rotateSpeed: 3
+faceTarget: true
+# esplode subito in volo (vedi creaDrago in main.js), senza relitto che cade
+createWreck: false
+research: drago-domex-t3
+
+# trasporto: stiva per le risorse e blocchi interi (4x4), solo blocchi e non unita'
+itemCapacity: 500
+payloadCapacity: 1024
+pickupUnits: false
+
+engineSize: 0
+engineColor: ff7a2e
+engines: [
+  { x: 4.89, y: -13.92, radius: 2.31, rotation: -90 }
+  { x: -4.89, y: -13.92, radius: 2.31, rotation: -90 }
+]
+
+weapons: [
+  {
+    # cannoni laser sulle piastre ai lati del mento: raffica di 3 impulsi
+    x: 8.02
+    y: 10.19
+    mirror: true
+    alternate: true
+    rotate: false
+    reload: 34
+    shootCone: 20
+    shootSound: shootLaser
+    shoot: {
+      shots: 3
+      shotDelay: 4
+    }
+    bullet: {
+      type: LaserBoltBulletType
+      damage: 30
+      speed: 7
+      lifetime: 21.4
+      width: 3.8
+      height: 16.5
+      backColor: 19d8ff
+      frontColor: eaffff
+      hitColor: 19d8ff
+      trailColor: 19d8ff88
+      trailLength: 7
+      trailWidth: 2.05
+      lightColor: 19d8ff
+      lightRadius: 29
+      lightOpacity: 0.6
+      homingPower: 0.03
+      homingRange: 40
+      collidesAir: true
+      collidesGround: true
+    }
+  }
+]

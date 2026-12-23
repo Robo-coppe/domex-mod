@@ -1,6 +1,6 @@
 type: Reconstructor
 name: Ricostruttore Domex
-description: Ricostruttore condiviso Camminatori/Ragni/Sfere: Camminatore MK-I -> MK-II e Ragno Domex I -> II, consumando 150 Domex e 100 grafite.
+description: Ricostruttore condiviso Camminatori/Ragni/Sfere/Navi/Droni da Assalto/Robot da Difesa/Draghi: Camminatore MK-I -> MK-II e Ragno Domex I -> II, consumando 150 Domex e 100 grafite.
 
 size: 3
 health: 520
@@ -17,7 +17,12 @@ constructTime: 500
 upgrades: [
   [domex-t1, domex-t2],
   [ragno-domex-t1, ragno-domex-t2],
-  [sfera-domex, sfera-domex-t2]
+  [sfera-domex, sfera-domex-t2],
+  [nave-domex-t1, nave-domex-t2],
+  [nave-riparatrice-domex-t1, nave-riparatrice-domex-t2],
+  [drone-assalto-domex-t1, drone-assalto-domex-t2],
+  [robot-difesa-domex-t1, robot-difesa-domex-t2],
+  [drago-domex-t1, drago-domex-t2]
 ]
 
 consumes: {

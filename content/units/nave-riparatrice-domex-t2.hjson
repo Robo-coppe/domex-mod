@@ -1,13 +1,13 @@
 type: naval
 name: Nave Riparatrice Domex MK-II
-description: Evoluzione della Nave Riparatrice MK-I: raggio riparatore piu' potente e a portata maggiore, affiancato da due cannoncini verdi di difesa. Si ottiene nel Ricostruttore Navale Domex.
+description: Evoluzione della Nave Riparatrice MK-I: raggio riparatore piu' potente e a portata maggiore, affiancato da due cannoncini verdi di difesa. Si ottiene nel Ricostruttore Domex.
 
 health: 820
 speed: 0.96
 drag: 0.14
 accel: 0.36
 hitSize: 16
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 6
 rotateSpeed: 2.8

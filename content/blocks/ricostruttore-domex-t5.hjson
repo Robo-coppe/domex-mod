@@ -1,6 +1,6 @@
 type: Reconstructor
 name: Ricostruttore Domex MK-V
-description: Ricostruttore condiviso Camminatori/Ragni/Sfere: Camminatore MK-IV -> MK-V e Ragno Domex IV -> V, il tier finale, consumando 1000 Domex, 100 torio e acqua in lavorazione. Richiede prima il Ricostruttore Domex MK-IV.
+description: Ricostruttore condiviso Camminatori/Ragni/Sfere/Navi/Droni da Assalto/Robot da Difesa/Draghi: Camminatore MK-IV -> MK-V e Ragno Domex IV -> V, il tier finale, consumando 1000 Domex, 100 torio e acqua in lavorazione. Richiede prima il Ricostruttore Domex MK-IV.
 
 size: 7
 health: 2800
@@ -18,7 +18,12 @@ constructTime: 1200
 upgrades: [
   [domex-t4, domex-t5],
   [ragno-domex-t4, ragno-domex-t5],
-  [sfera-domex-t4, sfera-domex-t5]
+  [sfera-domex-t4, sfera-domex-t5],
+  [nave-domex-t4, nave-domex-t5],
+  [nave-riparatrice-domex-t4, nave-riparatrice-domex-t5],
+  [drone-assalto-domex-t4, drone-assalto-domex-t5],
+  [robot-difesa-domex-t4, robot-difesa-domex-t5],
+  [drago-domex-t4, drago-domex-t5]
 ]
 
 consumes: {

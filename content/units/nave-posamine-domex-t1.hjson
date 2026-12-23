@@ -8,7 +8,7 @@ speed: 1.0
 drag: 0.14
 accel: 0.4
 hitSize: 12
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 3
 rotateSpeed: 3.2

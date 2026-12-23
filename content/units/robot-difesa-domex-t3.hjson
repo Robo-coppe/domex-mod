@@ -1,0 +1,76 @@
+type: tank
+alwaysUnlocked: true
+name: Robot da Difesa Domex MK-III
+description: Robot da Difesa pesante. Cingolato lento e molto resistente, con due cannoni contro bersagli a terra e in volo. Lo scudo ad arco di 135 gradi davanti al volto ferma i proiettili nemici e gira con la testa: fianchi e retro restano scoperti.
+
+health: 3800
+speed: 0.48
+drag: 0.12
+armor: 11
+hitSize: 24
+outlines: false
+rotateSpeed: 1.8
+itemCapacity: 30
+omniMovement: false
+rotateMoveFirst: true
+faceTarget: false
+squareShape: false
+research: robot-difesa-domex-t2
+
+abilities: [
+  {
+    # scudo ad arco: gira con la testa, il neon e' disegnato in main.js
+    type: ShieldArcAbility
+    radius: 18.7
+    width: 4.4
+    angle: 135
+    max: 1800
+    regen: 1.2
+    cooldown: 480
+    whenShooting: false
+    drawArc: false
+    pushUnits: false
+  }
+]
+
+weapons: [
+  {
+    # testa girevole con i due cannoni ai lati del mento
+    name: robot-difesa-domex-t3-testa
+    x: 0
+    y: 0
+    mirror: false
+    alternate: false
+    rotate: true
+    rotateSpeed: 2.5
+    reload: 37
+    recoil: 1.1
+    shootY: 13.95
+    shootCone: 12
+    inaccuracy: 1.5
+    shootSound: shootSalvo
+    shoot: {
+      # canne [x, y, angolo]: convergono sul bersaglio
+      type: ShootBarrel
+      barrels: [5.68, 0, 4.3, -5.68, 0, -4.3]
+      shots: 2
+      shotDelay: 5
+    }
+    bullet: {
+      type: BasicBulletType
+      damage: 20
+      speed: 5
+      lifetime: 23
+      width: 9
+      height: 15
+      backColor: ff7a1a
+      frontColor: fff0d0
+      hitColor: ff9e30
+      trailColor: ff9e30
+      trailLength: 5
+      homingPower: 0.05
+      homingRange: 45
+      trailWidth: 1.5
+    }
+  }
+]

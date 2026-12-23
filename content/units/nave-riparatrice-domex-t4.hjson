@@ -1,13 +1,13 @@
 type: naval
 name: Nave Riparatrice Domex MK-IV
-description: Nave di supporto pesante Domex: doppi raggi riparatori potenti a lungo raggio e due laser verdi difensivi. Si ottiene nel Ricostruttore Navale Domex MK-IV.
+description: Nave di supporto pesante Domex: doppi raggi riparatori potenti a lungo raggio e due laser verdi difensivi. Si ottiene nel Ricostruttore Domex MK-IV.
 
 health: 3800
 speed: 0.74
 drag: 0.16
 accel: 0.28
 hitSize: 30
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 13
 rotateSpeed: 1.7

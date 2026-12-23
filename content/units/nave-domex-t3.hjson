@@ -1,13 +1,13 @@
 type: naval
 name: Nave Domex MK-III
-description: Incrociatore medio Domex: doppi cannoni pesanti esplosivi, corazza rinforzata e doppia batteria laser a lungo raggio. Si ottiene nel Ricostruttore Navale Domex MK-III.
+description: Incrociatore medio Domex: doppi cannoni pesanti esplosivi, corazza rinforzata e doppia batteria laser a lungo raggio. Si ottiene nel Ricostruttore Domex MK-III.
 
 health: 1800
 speed: 0.94
 drag: 0.15
 accel: 0.32
 hitSize: 22
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 8
 rotateSpeed: 2.2
@@ -25,7 +25,7 @@ weapons: [
     rotateSpeed: 26
     shootCone: 30
     alternate: false
-    shootSound: shootBig
+    shootSound: shootSpectre
     bullet: {
       type: BasicBulletType
       damage: 48

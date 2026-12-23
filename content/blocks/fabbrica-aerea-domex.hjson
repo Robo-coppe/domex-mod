@@ -1,6 +1,6 @@
 type: UnitFactory
 name: Fabbrica Aerea Domex
-description: Costruisce i Droni Domex: il Drone Riparatore cura le unita' danneggiate, i Droni Minatori scavano rispettivamente sabbia e carbone scaricandoli al core. Richiede energia.
+description: Costruisce i Droni Domex: il Drone Riparatore cura le unita' danneggiate, i Droni Minatori scavano rispettivamente sabbia e carbone scaricandoli al core. Costruisce anche il Drago Domex MK-I, da combattimento e trasporto. Richiede energia.
 
 size: 3
 health: 320
@@ -41,6 +41,15 @@ plans: [
       domex-mod-domex/20
       copper/35
       lead/20
+    ]
+    time: 900
+  }
+  {
+    unit: drago-domex-t1
+    requirements: [
+      domex-mod-domex/22
+      copper/40
+      lead/30
     ]
     time: 900
   }

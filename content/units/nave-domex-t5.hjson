@@ -1,13 +1,13 @@
 type: naval
 name: Nave Domex MK-V
-description: Ammiraglia Domex d'attacco: scafo colossale fortemente corazzato, doppi cannoni pesanti perforanti ed esplosivi piu' doppio fascio laser pesante a gittata estrema. Si ottiene nel Ricostruttore Navale Domex MK-V.
+description: Ammiraglia Domex d'attacco: scafo colossale fortemente corazzato, doppi cannoni pesanti perforanti ed esplosivi piu' doppio fascio laser pesante a gittata estrema. Si ottiene nel Ricostruttore Domex MK-V.
 
 health: 9500
 speed: 0.68
 drag: 0.18
 accel: 0.24
 hitSize: 40
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 16
 rotateSpeed: 1.25
@@ -25,7 +25,7 @@ weapons: [
     rotateSpeed: 22
     shootCone: 30
     alternate: false
-    shootSound: railgun
+    shootSound: shootOmura
     bullet: {
       type: BasicBulletType
       damage: 190

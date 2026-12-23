@@ -1,0 +1,75 @@
+type: legs
+alwaysUnlocked: true
+name: Drone da Assalto Domex MK-III
+description: Drone da Assalto pesante. Quattro zampe, cannone a rotaia e minigun, contro bersagli a terra e in volo. Quando un'unita' o una torretta nemica e' nel raggio emette una scarica EMP ad anelli che la paralizza per 5 secondi (ricarica 15 secondi).
+
+health: 2500
+speed: 0.68
+drag: 0.12
+armor: 6
+hitSize: 20
+outlines: false
+rotateSpeed: 2.6
+itemCapacity: 40
+hovering: true
+shadowElevation: 0.25
+research: drone-assalto-domex-t2
+
+legCount: 4
+legLength: 26
+legBaseOffset: 9.5
+legMoveSpace: 1.35
+legForwardScl: 0.62
+
+weapons: [
+  {
+    # cannone a rotaia (lato destro)
+    name: drone-assalto-domex-t3-rail
+    x: 14.21
+    y: 0
+    mirror: false
+    alternate: false
+    reload: 80
+    recoil: 2.5
+    shootY: 8.81
+    shootCone: 10
+    shootSound: shootLancer
+    bullet: {
+      type: RailBulletType
+      damage: 55
+      length: 175
+      pierceBuilding: true
+      pierceDamageFactor: 0.5
+      shootEffect: railShoot
+      pointEffect: railTrail
+      pointEffectSpace: 20
+      hitEffect: railHit
+      pierceEffect: railHit
+    }
+  }
+  {
+    # minigun (lato sinistro)
+    name: drone-assalto-domex-t3-minigun
+    x: -14.21
+    y: 0
+    mirror: false
+    alternate: false
+    reload: 8
+    recoil: 1
+    inaccuracy: 5
+    shootY: 8.81
+    shootCone: 20
+    shootSound: shootDuo
+    bullet: {
+      type: BasicBulletType
+      damage: 9
+      speed: 7
+      lifetime: 23
+      width: 6
+      height: 12
+      backColor: d9914d
+      frontColor: fff3b0
+      hitColor: ffd37f
+    }
+  }
+]

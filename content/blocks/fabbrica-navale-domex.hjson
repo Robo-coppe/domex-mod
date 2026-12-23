@@ -9,8 +9,6 @@ category: units
 research: naval-factory
 
 requirements: [
-  copper/150
-  lead/130
   metaglass/120
   domex-mod-domex/20
 ]
@@ -21,7 +19,6 @@ plans: [
     unit: nave-domex-t1
     requirements: [
       domex-mod-domex/15
-      copper/40
       lead/25
       metaglass/10
     ]
@@ -31,7 +28,6 @@ plans: [
     unit: nave-riparatrice-domex-t1
     requirements: [
       domex-mod-domex/12
-      copper/30
       lead/25
       metaglass/15
     ]
@@ -41,7 +37,6 @@ plans: [
     unit: nave-posamine-domex-t1
     requirements: [
       domex-mod-domex/14
-      copper/35
       lead/30
       metaglass/10
     ]

@@ -1,0 +1,70 @@
+type: payload
+flying: true
+lowAltitude: true
+alwaysUnlocked: true
+name: Drago Domex MK-V
+description: Drago volante supremo, il piu' grande della linea. Spara raffiche di impulsi laser neon contro bersagli a terra e in volo. Trasporta risorse nella stiva (1000) e blocchi interi fino a 5x5, per esempio contenitori pieni. Quando viene distrutto esplode e danneggia i nemici intorno.
+
+health: 12000
+speed: 1.2
+accel: 0.07
+drag: 0.04
+armor: 11
+hitSize: 46
+outlines: false
+rotateSpeed: 2.2
+faceTarget: true
+# esplode subito in volo (vedi creaDrago in main.js), senza relitto che cade
+createWreck: false
+research: drago-domex-t4
+
+# trasporto: stiva per le risorse e blocchi interi (5x5), solo blocchi e non unita'
+itemCapacity: 1000
+payloadCapacity: 1600
+pickupUnits: false
+
+engineSize: 0
+engineColor: ff7a2e
+engines: [
+  { x: 7.06, y: -20.11, radius: 3.34, rotation: -90 }
+  { x: -7.06, y: -20.11, radius: 3.34, rotation: -90 }
+]
+
+weapons: [
+  {
+    # cannoni laser sulle piastre ai lati del mento: raffica di 3 impulsi
+    x: 11.58
+    y: 14.72
+    mirror: true
+    alternate: true
+    rotate: false
+    reload: 34
+    shootCone: 20
+    shootSound: shootLaser
+    shoot: {
+      shots: 3
+      shotDelay: 4
+    }
+    bullet: {
+      type: LaserBoltBulletType
+      damage: 50
+      speed: 7
+      lifetime: 27.1
+      width: 4.4
+      height: 19.0
+      backColor: 19d8ff
+      frontColor: eaffff
+      hitColor: 19d8ff
+      trailColor: 19d8ff88
+      trailLength: 8
+      trailWidth: 2.4
+      lightColor: 19d8ff
+      lightRadius: 34
+      lightOpacity: 0.6
+      homingPower: 0.03
+      homingRange: 40
+      collidesAir: true
+      collidesGround: true
+    }
+  }
+]

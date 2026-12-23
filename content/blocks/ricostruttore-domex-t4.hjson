@@ -1,6 +1,6 @@
 type: Reconstructor
 name: Ricostruttore Domex MK-IV
-description: Ricostruttore condiviso Camminatori/Ragni/Sfere: Camminatore MK-III -> MK-IV e Ragno Domex III -> IV, consumando 600 Domex, 100 plastanio e acqua in lavorazione. Richiede prima il Ricostruttore Domex MK-III.
+description: Ricostruttore condiviso Camminatori/Ragni/Sfere/Navi/Droni da Assalto/Robot da Difesa/Draghi: Camminatore MK-III -> MK-IV e Ragno Domex III -> IV, consumando 600 Domex, 100 plastanio e acqua in lavorazione. Richiede prima il Ricostruttore Domex MK-III.
 
 size: 5
 health: 1600
@@ -18,7 +18,12 @@ constructTime: 900
 upgrades: [
   [domex-t3, domex-t4],
   [ragno-domex-t3, ragno-domex-t4],
-  [sfera-domex-t3, sfera-domex-t4]
+  [sfera-domex-t3, sfera-domex-t4],
+  [nave-domex-t3, nave-domex-t4],
+  [nave-riparatrice-domex-t3, nave-riparatrice-domex-t4],
+  [drone-assalto-domex-t3, drone-assalto-domex-t4],
+  [robot-difesa-domex-t3, robot-difesa-domex-t4],
+  [drago-domex-t3, drago-domex-t4]
 ]
 
 consumes: {

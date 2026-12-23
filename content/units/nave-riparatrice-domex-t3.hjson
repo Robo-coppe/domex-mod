@@ -1,13 +1,13 @@
 type: naval
 name: Nave Riparatrice Domex MK-III
-description: Nave di supporto media Domex: doppi raggi riparatori ad alta potenza con gittata estesa e due cannoni verdi di difesa. Si ottiene nel Ricostruttore Navale Domex MK-III.
+description: Nave di supporto media Domex: doppi raggi riparatori ad alta potenza con gittata estesa e due cannoni verdi di difesa. Si ottiene nel Ricostruttore Domex MK-III.
 
 health: 1700
 speed: 0.86
 drag: 0.15
 accel: 0.32
 hitSize: 22
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 9
 rotateSpeed: 2.2
@@ -45,7 +45,7 @@ weapons: [
     rotateSpeed: 26
     shootCone: 30
     alternate: false
-    shootSound: shootBig
+    shootSound: shootSpectre
     bullet: {
       type: BasicBulletType
       damage: 24

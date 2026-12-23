@@ -1,13 +1,13 @@
 type: naval
 name: Nave Riparatrice Domex MK-V
-description: Ammiraglia di supporto Domex: tre raggi riparatori ad altissima potenza e doppia batteria laser verde difensiva. Si ottiene nel Ricostruttore Navale Domex MK-V.
+description: Ammiraglia di supporto Domex: tre raggi riparatori ad altissima potenza e doppia batteria laser verde difensiva. Si ottiene nel Ricostruttore Domex MK-V.
 
 health: 8600
 speed: 0.64
 drag: 0.18
 accel: 0.24
 hitSize: 40
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 17
 rotateSpeed: 1.25

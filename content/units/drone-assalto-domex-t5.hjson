@@ -1,0 +1,75 @@
+type: legs
+alwaysUnlocked: true
+name: Drone da Assalto Domex MK-V
+description: Drone da Assalto d'assalto finale, il piu' grande della linea. Quattro zampe, cannone a rotaia e minigun, contro bersagli a terra e in volo. Quando un'unita' o una torretta nemica e' nel raggio emette una scarica EMP ad anelli che la paralizza per 5 secondi (ricarica 15 secondi).
+
+health: 15000
+speed: 0.62
+drag: 0.12
+armor: 10
+hitSize: 42
+outlines: false
+rotateSpeed: 1.8
+itemCapacity: 60
+hovering: true
+shadowElevation: 0.25
+research: drone-assalto-domex-t4
+
+legCount: 4
+legLength: 52
+legBaseOffset: 19
+legMoveSpace: 1.35
+legForwardScl: 0.62
+
+weapons: [
+  {
+    # cannone a rotaia (lato destro)
+    name: drone-assalto-domex-t5-rail
+    x: 28.7
+    y: 0
+    mirror: false
+    alternate: false
+    reload: 70
+    recoil: 3.5
+    shootY: 17.8
+    shootCone: 10
+    shootSound: shootLancer
+    bullet: {
+      type: RailBulletType
+      damage: 150
+      length: 260
+      pierceBuilding: true
+      pierceDamageFactor: 0.5
+      shootEffect: railShoot
+      pointEffect: railTrail
+      pointEffectSpace: 20
+      hitEffect: railHit
+      pierceEffect: railHit
+    }
+  }
+  {
+    # minigun (lato sinistro)
+    name: drone-assalto-domex-t5-minigun
+    x: -28.7
+    y: 0
+    mirror: false
+    alternate: false
+    reload: 6
+    recoil: 1
+    inaccuracy: 5
+    shootY: 17.8
+    shootCone: 20
+    shootSound: shootDuo
+    bullet: {
+      type: BasicBulletType
+      damage: 13
+      speed: 7
+      lifetime: 34
+      width: 8
+      height: 16
+      backColor: d9914d
+      frontColor: fff3b0
+      hitColor: ffd37f
+    }
+  }
+]

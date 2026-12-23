@@ -136,7 +136,7 @@ function drawFabbricaBeacon() {
       const nm = String(build.block.name);
       kind = 0;
       if (nm == "domex-mod-fabbrica-domex" || nm == "domex-mod-fabbrica-aerea-domex" || nm == "domex-mod-fabbrica-navale-domex") kind = 1;
-      else if (nm.indexOf("domex-mod-ricostruttore-domex") == 0 || nm.indexOf("domex-mod-ricostruttore-navale-domex") == 0) kind = 2;
+      else if (nm.indexOf("domex-mod-ricostruttore-domex") == 0) kind = 2;
       // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro
       else if (nm.indexOf("domex-mod-") == 0 && nm.indexOf("-domex-avanzat") > 0) kind = 3;
       beaconKind[build.block.id] = kind;
@@ -920,7 +920,7 @@ function patchDeviatore() {
 // attive per squadra; oltre, la piu' vecchia viene rimossa (senza esplodere)
 // per non appesantire il gioco.
 // --- Ombra scura sull'acqua per le navi Domex T1 -------------------------------
-// L'ombra vanilla (grigia, chiara) e' disattivata con drawShadow:false nei file
+// L'ombra vanilla (grigia, chiara) e' disattivata con drawSoftShadow:false nei file
 // hjson delle navi; qui ne disegniamo una piu' scura e blu-notte, sotto lo scafo.
 let ombraNaviPatched = false;
 function patchOmbraNavi() {
@@ -1055,8 +1055,442 @@ function patchPosamine() {
     t.abilities.add(ability);
   } catch (e) { logErr("posamine.init", e); }
 }
-Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); });
-Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); });
+// --- Droni da Assalto Domex: scarica EMP ad anelli concentrici ------------------
+// Quando un'unita' nemica (di terra o in volo) entra nel raggio, il drone emette
+// una scarica: tutte le unita' nemiche nel raggio restano paralizzate (ferme e
+// senza sparare) per 5 secondi, e le torrette nemiche si fermano per lo stesso
+// tempo. Ricarica 15 secondi. Gli altri edifici non sono colpiti.
+let dronAssaltoPatched = false;
+const EMP_RAGGI = [90, 105, 125, 150, 190]; // per tier, in unita' mondo (8 = 1 blocco)
+const EMP_PARALISI = 300, EMP_RICARICA = 900, EMP_ANELLO = 45;
+let empStato = {}; // id unita' -> { cd: tick alla prossima scarica, anello: eta' dell'onda (-1 = spenta) }
+const eTorretta = b => b.block instanceof Turret;
+// Ombra e occhi. Misure ricavate da tools/genera_sprite_droni_assalto.py:
+// sprite largo DRONE_PX pixel, occhi sull'asse a 81 (grande) e 56 (piccolo)
+// pixel su 236 dal bordo anteriore, 1 pixel = 1/4 di unita' mondo.
+const DRONE_PX = [56, 76, 104, 146, 210];
+const OCCHI_PERIODO = 240; // tick di un ciclo completo (4 secondi)
+const occhioA = new Color(), occhioB = new Color();
+const ombraAnca = new Vec2();
+function occhiDrone(tier) {
+  const k = DRONE_PX[tier] / 236, meta = (DRONE_PX[tier] + 2) / 2;
+  return [
+    { avanti: (meta - (81 * k + 1.5)) / 4, raggio: 7 * k / 4 },
+    { avanti: (meta - (56 * k + 1.5)) / 4, raggio: 5 * k / 4 }
+  ];
+}
+// intensita' 0..1: quando l'occhio grande e' al massimo il piccolo e' al minimo
+function pulsoOcchio(unit, quale) {
+  const s = Math.sin((Time.time + unit.id * 37) / OCCHI_PERIODO * Math.PI * 2);
+  return 0.5 + (quale == 0 ? 0.5 : -0.5) * s;
+}
+function ombraDrone(unit, dx, dy) {
+  const t = unit.type, x = unit.x + dx, y = unit.y + dy;
+  // zampe: dal bordo del corpo in fuori, per non scurire due volte l'anca
+  const legs = unit.legs;
+  for (let i = 0; i < legs.length; i++) {
+    let l = legs[i], o = unit.legOffset(ombraAnca, i);
+    let ax = unit.x + o.x, ay = unit.y + o.y;
+    ax += (l.joint.x - ax) * 0.35; ay += (l.joint.y - ay) * 0.35;
+    Lines.stroke(t.legRegion.height / 4);
+    Lines.line(t.legRegion, ax + dx, ay + dy, l.joint.x + dx, l.joint.y + dy, false);
+    Lines.stroke(t.legBaseRegion.height / 4);
+    Lines.line(t.legBaseRegion, l.joint.x + dx, l.joint.y + dy, l.base.x + dx, l.base.y + dy, false);
+    if (t.footRegion != null && t.footRegion.found()) Draw.rect(t.footRegion, l.base.x + dx, l.base.y + dy, Angles.angle(l.joint.x, l.joint.y, l.base.x, l.base.y));
+  }
+  Draw.rect(t.region, x, y, unit.rotation - 90);
+  const mounts = unit.mounts;
+  for (let i = 0; i < mounts.length; i++) {
+    let m = mounts[i], w = m.weapon, r = unit.rotation - 90;
+    if (w.region == null || !w.region.found()) continue; // armi senza sprite
+    Draw.rect(w.region, x + Angles.trnsx(r, w.x, w.y), y + Angles.trnsy(r, w.x, w.y), r + (w.rotate ? m.rotation : 0));
+  }
+}
+function decoraDrone(unit, tier, occhi) {
+  const z0 = Draw.z();
+  try {
+    // ombra a terra, sotto l'unita', in due passate per sfumare il bordo
+    const d = 1.6 + tier * 0.7;
+    Draw.z(z0 - 1);
+    Draw.color(0.05, 0.03, 0.03, 0.26);
+    ombraDrone(unit, -d, -d * 1.25);
+    Draw.color(0.05, 0.03, 0.03, 0.18);
+    ombraDrone(unit, -d * 1.6, -d * 2);
+    // occhi che pulsano lenti e alternati
+    Draw.z(z0);
+    for (let i = 0; i < 2; i++) {
+      let o = occhi[i], p = pulsoOcchio(unit, i);
+      let ex = unit.x + Angles.trnsx(unit.rotation, o.avanti), ey = unit.y + Angles.trnsy(unit.rotation, o.avanti);
+      Draw.color(0.03, 0.16, 0.18, (1 - p) * 0.72);
+      Fill.circle(ex, ey, o.raggio * 1.05);
+      Draw.color(0.80, 1, 0.96, p * 0.85);
+      Fill.circle(ex, ey, o.raggio * 0.55);
+      Draw.color();
+      Draw.blend(Blending.additive);
+      occhioA.set(0.25, 0.95, 0.85, p * 0.65);
+      occhioB.set(0.25, 0.95, 0.85, 0);
+      Fill.light(ex, ey, 16, o.raggio * 2.8, occhioA, occhioB);
+      Draw.blend();
+    }
+  } catch (e) { Draw.blend(); logErr("drone.decora", e); }
+  Draw.reset();
+  Draw.z(z0);
+}
+function creaScaricaEmp(raggio, tier) {
+  const occhi = occhiDrone(tier);
+  return extend(Ability, {
+    localized() { return Core.bundle.get("ability.domex-scarica-emp"); },
+    update(unit) {
+      try {
+        let st = empStato[unit.id];
+        if (st == null) { st = { cd: 0, anello: -1, attesa: 0 }; empStato[unit.id] = st; }
+        if (st.anello >= 0) { st.anello += Time.delta; if (st.anello > EMP_ANELLO) st.anello = -1; }
+        if (st.cd > 0) { st.cd -= Time.delta; return; }
+        // ricerca ogni 10 tick, non a ogni fotogramma
+        st.attesa -= Time.delta;
+        if (st.attesa > 0) return;
+        st.attesa = 10;
+        if (Units.closestEnemy(unit.team, unit.x, unit.y, raggio, e => !e.dead) == null
+            && Vars.indexer.findEnemyTile(unit.team, unit.x, unit.y, raggio, eTorretta) == null) return;
+        st.cd = EMP_RICARICA;
+        st.anello = 0;
+        Units.nearbyEnemies(unit.team, unit.x - raggio, unit.y - raggio, raggio * 2, raggio * 2, e => {
+          if (e.dead || !e.within(unit.x, unit.y, raggio + e.hitSize / 2)) return;
+          e.apply(StatusEffects.unmoving, EMP_PARALISI);
+          e.apply(StatusEffects.disarmed, EMP_PARALISI);
+          Fx.hitEmpSpark.at(e.x, e.y);
+        });
+        Vars.indexer.allBuildings(unit.x, unit.y, raggio, b => {
+          if (b.team == unit.team || b.team == Team.derelict || !eTorretta(b)) return;
+          b.applySlowdown(0, EMP_PARALISI);
+          Fx.hitEmpSpark.at(b.x, b.y);
+        });
+        Sounds.shockwaveTower.at(unit.x, unit.y);
+      } catch (e) { logErr("emp.update", e); }
+    },
+    draw(unit) {
+      decoraDrone(unit, tier, occhi);
+      const st = empStato[unit.id];
+      if (st == null || st.anello < 0) return;
+      const z0 = Draw.z();
+      try {
+        Draw.z(Layer.effect);
+        for (let i = 0; i < 3; i++) {
+          let f = (st.anello - i * 7) / (EMP_ANELLO - 14);
+          if (f <= 0 || f >= 1) continue;
+          Lines.stroke((1 - f) * 3.5 + 0.5);
+          Draw.color(0.45, 0.88, 1, 1 - f * 0.8);
+          Lines.circle(unit.x, unit.y, raggio * f);
+        }
+      } catch (e) { logErr("emp.draw", e); }
+      Draw.reset();
+      Draw.z(z0);
+    }
+  });
+}
+function patchDroniAssalto() {
+  if (dronAssaltoPatched) return;
+  try {
+    const tipi = [];
+    for (let i = 1; i <= 5; i++) {
+      let t = Vars.content.getByName(ContentType.unit, "domex-mod-drone-assalto-domex-t" + i);
+      if (t == null) return;
+      tipi.push(t);
+    }
+    dronAssaltoPatched = true;
+    for (let i = 0; i < 5; i++) tipi[i].abilities.add(creaScaricaEmp(EMP_RAGGI[i], i));
+  } catch (e) { logErr("emp.init", e); }
+}
+// --- Robot da Difesa Domex: cingoli animati, testa girevole, scudo ad arco neon ----
+// La testa e' l'arma girevole dell'unita'; lo scudo e' il ShieldArcAbility del gioco
+// (definito nei file hjson) a cui qui si passa la rotazione della testa. Misure da
+// tools/genera_sprite_robot_difesa.py: tela di 481 pixel, 1 pixel di sprite = 1/4 di mondo.
+let robotDifesaPatched = false;
+const ROBOT_PX = [56, 76, 104, 146, 210];
+const ROBOT_FRAME = 8, ROBOT_SPICCHI = 24;
+let robotStato = {}; // id unita' -> { x, y, strada, segno, scudo, lampo }
+const robotCol = new Color();
+function neonBits(r, g, b, a) { robotCol.set(r, g, b, a); return robotCol.toFloatBits(); }
+function creaTracce(k) {
+  // due strisce di battistrada che svaniscono, sotto le unita'
+  const fx = new Effect(170, 80, e => {
+    Draw.color(0.12, 0.08, 0.05, 0.30 * e.fout());
+    for (let s = -1; s <= 1; s += 2) {
+      Fill.rect(e.x + Angles.trnsx(e.rotation, 0, s * 154 * k), e.y + Angles.trnsy(e.rotation, 0, s * 154 * k), 9 * k + 0.4, 108 * k, e.rotation);
+    }
+    Draw.color();
+  });
+  fx.layer = Layer.debris; // campo, non metodo: in Rhino .layer() non e' chiamabile
+  return fx;
+}
+function creaPolvere(k) {
+  const fx = new Effect(40, 80, e => {
+    Draw.color(e.color, 0.35 * e.fout());
+    for (let s = -1; s <= 1; s += 2) {
+      let ind = -(190 + 90 * e.fin()) * k;
+      Fill.circle(e.x + Angles.trnsx(e.rotation, ind, s * 154 * k), e.y + Angles.trnsy(e.rotation, ind, s * 154 * k), (22 + 40 * e.fin()) * k);
+    }
+    Draw.color();
+  });
+  fx.layer = Layer.debris + 0.01;
+  return fx;
+}
+// arco sfumato: bordo esterno chiaro e netto, arancio che si allarga verso il robot
+function disegnaNeon(x, y, raggio, dir, k, forza, lampo) {
+  const fasce = [ // [distanza dal bordo (pixel sorgente), r, g, b, opacita']
+    [26, 1, 0.38, 0.02, 0], [9, 1, 0.52, 0.10, 0.45], [2, 1, 0.92, 0.78, 0.95], [-5, 1, 0.80, 0.50, 0.95],
+    [-16, 1, 0.55, 0.12, 0.80], [-45, 1, 0.43, 0.05, 0.42], [-95, 1, 0.36, 0.02, 0]
+  ];
+  const passo = 135 / ROBOT_SPICCHI;
+  for (let i = 0; i < ROBOT_SPICCHI; i++) {
+    let a0 = dir - 67.5 + i * passo, a1 = a0 + passo;
+    // le punte dell'arco sfumano
+    let f0 = Math.min(1, Math.min(i, ROBOT_SPICCHI - i) / 2.5) * forza;
+    let f1 = Math.min(1, Math.min(i + 1, ROBOT_SPICCHI - i - 1) / 2.5) * forza;
+    let c0 = Mathf.cosDeg(a0), s0 = Mathf.sinDeg(a0), c1 = Mathf.cosDeg(a1), s1 = Mathf.sinDeg(a1);
+    for (let j = 0; j < fasce.length - 1; j++) {
+      let p = fasce[j], q = fasce[j + 1];
+      let rp = raggio + p[0] * k, rq = raggio + q[0] * k;
+      let gp = Math.min(1, p[2] + lampo * 0.3), gq = Math.min(1, q[2] + lampo * 0.3);
+      Fill.quad(
+        x + c0 * rp, y + s0 * rp, neonBits(p[1], gp, p[3], p[4] * f0),
+        x + c1 * rp, y + s1 * rp, neonBits(p[1], gp, p[3], p[4] * f1),
+        x + c1 * rq, y + s1 * rq, neonBits(q[1], gq, q[3], q[4] * f1),
+        x + c0 * rq, y + s0 * rq, neonBits(q[1], gq, q[3], q[4] * f0));
+    }
+  }
+}
+function arcoRobot(unit) {
+  const ab = unit.abilities;
+  for (let i = 0; i < ab.length; i++) if (ab[i] instanceof ShieldArcAbility) return ab[i];
+  return null;
+}
+function creaRobotDifesa(tier) {
+  const k = ROBOT_PX[tier] / 481 / 4; // pixel sorgente -> unita' mondo
+  const nome = "domex-mod-robot-difesa-domex-t" + (tier + 1);
+  const passoMaglia = 24 * k * 3 / ROBOT_FRAME; // strada per avanzare di un fotogramma
+  const passoSegno = Math.max(1.6, 30 * k);
+  let tracce = null, polvere = null, cingoli = null, ombra = null;
+  const ab = extend(Ability, {
+    update(unit) {
+      try {
+        let st = robotStato[unit.id];
+        if (st == null) { st = { x: unit.x, y: unit.y, strada: 0, segno: 0, segni: 0, scudo: -1, lampo: 0 }; robotStato[unit.id] = st; }
+        const m = unit.mounts[0];
+        // senza bersaglio la testa torna a guardare avanti
+        if (!m.rotate && !m.shoot) m.rotation = Angles.moveToward(m.rotation, 0, m.weapon.rotateSpeed * 0.6 * Time.delta);
+        const arco = arcoRobot(unit);
+        if (arco != null) {
+          arco.angleOffset = m.rotation;
+          if (st.scudo >= 0 && arco.data < st.scudo - 0.01) st.lampo = 1;
+          st.scudo = Math.max(0, arco.data);
+        }
+        st.lampo = Math.max(0, st.lampo - Time.delta / 14);
+        const d = Mathf.dst(st.x, st.y, unit.x, unit.y);
+        st.x = unit.x; st.y = unit.y;
+        if (d > 40) return; // teletrasporto o uscita da una fabbrica
+        st.strada += d; st.segno += d;
+        if (st.segno >= passoSegno) {
+          st.segno = 0; st.segni++;
+          if (Vars.headless) return;
+          const suolo = unit.floorOn();
+          if (suolo == null || suolo.isLiquid) return;
+          if (tracce == null) { tracce = creaTracce(k); polvere = creaPolvere(k); }
+          tracce.at(unit.x, unit.y, unit.rotation);
+          if (st.segni % 4 == 0) polvere.at(unit.x, unit.y, unit.rotation, suolo.mapColor);
+        }
+      } catch (e) { logErr("robot.update", e); }
+    },
+    draw(unit) {
+      const z0 = Draw.z();
+      try {
+        if (cingoli == null) {
+          cingoli = [];
+          for (let i = 0; i < ROBOT_FRAME; i++) cingoli.push(Core.atlas.find(nome + "-cing" + i));
+          ombra = Core.atlas.find(nome + "-ombra");
+        }
+        const st = robotStato[unit.id], m = unit.mounts[0];
+        const r = unit.rotation - 90, dir = unit.rotation + m.rotation;
+        // ombra a terra di scafo e testa
+        const d = 1.6 + tier * 0.7;
+        Draw.z(z0 - 1);
+        for (let i = 0; i < 2; i++) {
+          let q = i == 0 ? 1 : 1.6;
+          Draw.color(0.05, 0.03, 0.03, i == 0 ? 0.26 : 0.18);
+          Draw.rect(ombra, unit.x - d * q, unit.y - d * 1.25 * q, r);
+          Draw.rect(m.weapon.region, unit.x - d * q, unit.y - d * 1.25 * q, dir - 90);
+        }
+        Draw.color();
+        // battistrada, appena sotto lo scafo
+        Draw.z(z0 - 0.001);
+        Draw.rect(cingoli[st == null ? 0 : Math.floor(st.strada / passoMaglia) % ROBOT_FRAME], unit.x, unit.y, r);
+        // occhi ciano che pulsano
+        Draw.z(z0 + 0.001);
+        const p = 0.5 + 0.5 * Math.sin((Time.time + unit.id * 37) / OCCHI_PERIODO * Math.PI * 2);
+        Draw.blend(Blending.additive);
+        occhioA.set(0.25, 0.95, 0.85, 0.15 + p * 0.6);
+        occhioB.set(0.25, 0.95, 0.85, 0);
+        for (let s = -1; s <= 1; s += 2) {
+          Fill.light(unit.x + Angles.trnsx(dir, -15 * k, s * 36 * k), unit.y + Angles.trnsy(dir, -15 * k, s * 36 * k), 14, 34 * k, occhioA, occhioB);
+        }
+        Draw.blend();
+        // scudo: piu' e' consumato piu' il neon si affievolisce, lampo quando para
+        const arco = arcoRobot(unit);
+        if (arco != null && arco.data > 0) {
+          const lampo = st == null ? 0 : st.lampo;
+          const forza = Math.min(1, 0.35 + 0.65 * arco.data / arco.max + lampo * 0.35);
+          Draw.z(z0 + 0.02);
+          disegnaNeon(unit.x, unit.y, arco.radius, dir, k, forza, lampo);
+        }
+      } catch (e) { Draw.blend(); logErr("robot.draw", e); }
+      Draw.reset();
+      Draw.z(z0);
+    }
+  });
+  ab.display = false;
+  return ab;
+}
+// --- Ragni e Camminatori Domex: ombra a terra con la sagoma completa, come i Droni da Assalto ----
+let ombraZampePatched = false;
+function creaOmbraZampe(d) {
+  const ab = extend(Ability, {
+    draw(unit) {
+      const z0 = Draw.z();
+      try {
+        Draw.z(z0 - 1);
+        Draw.color(0.05, 0.03, 0.03, 0.26);
+        ombraDrone(unit, -d, -d * 1.25);
+        Draw.color(0.05, 0.03, 0.03, 0.18);
+        ombraDrone(unit, -d * 1.6, -d * 2);
+      } catch (e) { logErr("ombraZampe.draw", e); }
+      Draw.reset();
+      Draw.z(z0);
+    }
+  });
+  ab.display = false;
+  return ab;
+}
+function patchOmbraZampe() {
+  if (ombraZampePatched) return;
+  const tipi = [];
+  for (let i = 0; i < 10; i++) {
+    let t = Vars.content.getByName(ContentType.unit, "domex-mod-" + (i < 5 ? "ragno-domex-t" : "domex-t") + (i % 5 + 1));
+    if (t == null) return;
+    tipi.push(t);
+  }
+  ombraZampePatched = true;
+  for (let i = 0; i < 10; i++) tipi[i].abilities.add(creaOmbraZampe(1.6 + (i % 5) * 0.7));
+}
+function patchRobotDifesa() {
+  if (!robotDifesaPatched) {
+    try {
+      const tipi = [];
+      for (let i = 1; i <= 5; i++) {
+        let t = Vars.content.getByName(ContentType.unit, "domex-mod-robot-difesa-domex-t" + i);
+        if (t == null) return;
+        tipi.push(t);
+      }
+      robotDifesaPatched = true;
+      // PRIMA dello scudo: ShieldArcAbility lascia Draw.z() sul livello degli scudi
+      // animati, e cingoli e neon diventerebbero cornici ondeggianti trasparenti
+      for (let i = 0; i < 5; i++) tipi[i].abilities.insert(0, creaRobotDifesa(i));
+    } catch (e) { logErr("robot.init", e); }
+  }
+}
+// --- Drago Domex: esplosione neon alla distruzione e occhi che pulsano ------------
+// Laser, stiva e trasporto dei blocchi sono nei file hjson. Misure degli occhi da
+// tools/genera_sprite_drago.py (tela di 530 pixel, 1 pixel di sprite = 1/4 di mondo).
+let dragoPatched = false;
+const DRAGO_PX = [52, 72, 100, 144, 208];
+const DRAGO_RAGGIO = [40, 52, 70, 95, 130], DRAGO_DANNO = [60, 120, 280, 650, 1600];
+const dragoA = new Color(), dragoB = new Color();
+function creaBotto(raggio) {
+  const fx = new Effect(55, raggio * 3, e => {
+    // lampo
+    dragoA.set(0.75, 1, 1, e.fout() * 0.8); dragoB.set(0.1, 0.85, 1, 0);
+    Fill.light(e.x, e.y, 28, raggio * (0.5 + 0.6 * e.finpow()), dragoA, dragoB);
+    // onde d'urto: il bordo esterno arriva al raggio vero del danno
+    for (let i = 0; i < 2; i++) {
+      let f = Math.min(1, e.finpow() * (1 - i * 0.3));
+      Draw.color(i == 0 ? 0.10 : 1, i == 0 ? 0.85 : 0.42, i == 0 ? 1 : 0.10, e.fout());
+      Lines.stroke(e.fout() * raggio * 0.09 + 0.3);
+      Lines.circle(e.x, e.y, raggio * f);
+    }
+    // schegge
+    for (let i = 0; i < 14; i++) {
+      let a = i * 360 / 14 + (e.id * 47) % 26, d = raggio * e.finpow() * (0.55 + 0.45 * ((i * 7) % 5) / 4);
+      Draw.color(0.75, 1, 1, e.fout());
+      Lines.stroke(e.fout() * raggio * 0.045 + 0.2);
+      Lines.lineAngle(e.x + Angles.trnsx(a, d), e.y + Angles.trnsy(a, d), a, e.fout() * raggio * 0.22);
+    }
+    Draw.color();
+  });
+  fx.layer = Layer.effect;
+  return fx;
+}
+function creaDrago(tier) {
+  const k = DRAGO_PX[tier] / 530 / 4, raggio = DRAGO_RAGGIO[tier], danno = DRAGO_DANNO[tier];
+  let botto = null;
+  return extend(Ability, {
+    localized() { return Core.bundle.get("ability.domex-esplosione-neon"); },
+    death(unit) {
+      try {
+        // solo i nemici: la squadra del drago non subisce danni
+        if (!Vars.net.client()) Damage.damage(unit.team, unit.x, unit.y, raggio, danno);
+        if (Vars.headless) return;
+        if (botto == null) botto = creaBotto(raggio);
+        botto.at(unit.x, unit.y);
+        Sounds.explosionPlasmaSmall.at(unit.x, unit.y);
+        Effect.shake(1.5 + tier * 1.5, 10 + tier * 5, unit.x, unit.y);
+      } catch (e) { logErr("drago.death", e); }
+    },
+    draw(unit) {
+      const z0 = Draw.z();
+      try {
+        const p = 0.5 + 0.5 * Math.sin((Time.time + unit.id * 37) / OCCHI_PERIODO * Math.PI * 2);
+        Draw.blend(Blending.additive);
+        dragoA.set(0.15, 0.85, 1, 0.2 + p * 0.6); dragoB.set(0.15, 0.85, 1, 0);
+        for (let s = -1; s <= 1; s += 2) {
+          Fill.light(unit.x + Angles.trnsx(unit.rotation, -75 * k, s * 56 * k), unit.y + Angles.trnsy(unit.rotation, -75 * k, s * 56 * k), 14, 36 * k, dragoA, dragoB);
+        }
+        Draw.blend();
+      } catch (e) { Draw.blend(); logErr("drago.draw", e); }
+      Draw.reset();
+      Draw.z(z0);
+    }
+  });
+}
+function patchDrago() {
+  if (dragoPatched) return;
+  try {
+    const tipi = [];
+    for (let i = 1; i <= 5; i++) {
+      let t = Vars.content.getByName(ContentType.unit, "domex-mod-drago-domex-t" + i);
+      if (t == null) return;
+      tipi.push(t);
+    }
+    dragoPatched = true;
+    for (let i = 0; i < 5; i++) {
+      tipi[i].abilities.add(creaDrago(i));
+      // porta solo blocchi: il comando "carica unita'" non farebbe nulla
+      tipi[i].commands.remove(UnitCommand.loadUnitsCommand);
+    }
+  } catch (e) { logErr("drago.init", e); }
+}
+// nei menu il volto e' mostrato dritto
+Events.on(ClientLoadEvent, event => {
+  if (Vars.headless) return;
+  for (let i = 0; i < 10; i++) {
+    let nome = "domex-mod-" + (i < 5 ? "robot-difesa" : "drago") + "-domex-t" + (i % 5 + 1);
+    let t = Vars.content.getByName(ContentType.unit, nome);
+    let reg = Core.atlas.find(nome + "-ui");
+    if (t != null && reg.found()) t.uiIcon = reg;
+  }
+});
+Events.on(WorldLoadEvent, event => { empStato = {}; robotStato = {}; });
+
+Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); patchDroniAssalto(); patchRobotDifesa(); patchDrago(); patchOmbraZampe(); });
+Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); patchDroniAssalto(); patchRobotDifesa(); patchDrago(); patchOmbraZampe(); });
 
 
 

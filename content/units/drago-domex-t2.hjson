@@ -1,0 +1,70 @@
+type: payload
+flying: true
+lowAltitude: true
+alwaysUnlocked: true
+name: Drago Domex MK-II
+description: Drago volante medio. Spara raffiche di impulsi laser neon contro bersagli a terra e in volo. Trasporta risorse nella stiva (120) e blocchi interi fino a 2x2, per esempio contenitori pieni. Quando viene distrutto esplode e danneggia i nemici intorno.
+
+health: 900
+speed: 2.3
+accel: 0.07
+drag: 0.04
+armor: 4
+hitSize: 16
+outlines: false
+rotateSpeed: 5
+faceTarget: true
+# esplode subito in volo (vedi creaDrago in main.js), senza relitto che cade
+createWreck: false
+research: drago-domex-t1
+
+# trasporto: stiva per le risorse e blocchi interi (2x2), solo blocchi e non unita'
+itemCapacity: 120
+payloadCapacity: 256
+pickupUnits: false
+
+engineSize: 0
+engineColor: ff7a2e
+engines: [
+  { x: 2.45, y: -6.96, radius: 1.15, rotation: -90 }
+  { x: -2.45, y: -6.96, radius: 1.15, rotation: -90 }
+]
+
+weapons: [
+  {
+    # cannoni laser sulle piastre ai lati del mento: raffica di 3 impulsi
+    x: 4.01
+    y: 5.09
+    mirror: true
+    alternate: true
+    rotate: false
+    reload: 38
+    shootCone: 20
+    shootSound: shootLaser
+    shoot: {
+      shots: 3
+      shotDelay: 4
+    }
+    bullet: {
+      type: LaserBoltBulletType
+      damage: 13
+      speed: 7
+      lifetime: 15.0
+      width: 2.6
+      height: 11.5
+      backColor: 19d8ff
+      frontColor: eaffff
+      hitColor: 19d8ff
+      trailColor: 19d8ff88
+      trailLength: 5
+      trailWidth: 1.35
+      lightColor: 19d8ff
+      lightRadius: 19
+      lightOpacity: 0.6
+      homingPower: 0.03
+      homingRange: 40
+      collidesAir: true
+      collidesGround: true
+    }
+  }
+]

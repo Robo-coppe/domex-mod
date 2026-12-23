@@ -1,13 +1,13 @@
 type: naval
 name: Nave Domex MK-IV
-description: Incrociatore pesante Domex: artiglieria navale ad alto impatto con doppia torretta esplosiva e doppio laser pesante a lunga gittata. Si ottiene nel Ricostruttore Navale Domex MK-IV.
+description: Incrociatore pesante Domex: artiglieria navale ad alto impatto con doppia torretta esplosiva e doppio laser pesante a lunga gittata. Si ottiene nel Ricostruttore Domex MK-IV.
 
 health: 4200
 speed: 0.80
 drag: 0.16
 accel: 0.28
 hitSize: 30
-drawShadow: false
+drawSoftShadow: false
 outlines: false
 armor: 12
 rotateSpeed: 1.7
@@ -25,7 +25,7 @@ weapons: [
     rotateSpeed: 24
     shootCone: 30
     alternate: false
-    shootSound: artillery
+    shootSound: shootArtillery
     bullet: {
       type: BasicBulletType
       damage: 85
