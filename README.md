@@ -60,6 +60,18 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
 
+## Aggiornamenti v1.54.2
+
+- **Robot da Difesa**: tolte del tutto le orbite dei vecchi occhi, chiuse da due piastre del casco. Resta solo l'occhio ciano in fronte.
+
+## Aggiornamenti v1.54.1
+
+- **Robot da Difesa**: spenti i due occhi del volto, ora ha un **occhio unico ciano in fronte** che pulsa lentamente come quelli dei Droni da Assalto.
+
+## Aggiornamenti v1.54.0
+
+- **Robot da Difesa e Draghi Domex MK-I…V**: nuovo aspetto in **bronzo e sabbia**, coerente con le altre unità Domex. Statistiche, armi, scudo, trasporto ed esplosione invariati.
+
 ## Aggiornamenti v1.53.4
 
 - **Camminatori Domex MK-I…V**: aggiunta l'ombra a terra con la sagoma completa, come Ragni e Droni da Assalto.

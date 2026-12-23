@@ -1324,15 +1324,20 @@ function creaRobotDifesa(tier) {
         // battistrada, appena sotto lo scafo
         Draw.z(z0 - 0.001);
         Draw.rect(cingoli[st == null ? 0 : Math.floor(st.strada / passoMaglia) % ROBOT_FRAME], unit.x, unit.y, r);
-        // occhi ciano che pulsano
+        // occhio unico ciano sulla fronte: pulsa come quelli dei Droni da Assalto
         Draw.z(z0 + 0.001);
-        const p = 0.5 + 0.5 * Math.sin((Time.time + unit.id * 37) / OCCHI_PERIODO * Math.PI * 2);
+        const p = pulsoOcchio(unit, 0);
+        const rinculo = m.weapon.recoil * m.recoil; // l'occhio segue la testa quando spara
+        const ex = unit.x + Angles.trnsx(dir, -134.5 * k - rinculo), ey = unit.y + Angles.trnsy(dir, -134.5 * k - rinculo);
+        Draw.color(0.03, 0.16, 0.18, (1 - p) * 0.72);
+        Fill.circle(ex, ey, 19 * k);
+        Draw.color(0.80, 1, 0.96, p * 0.85);
+        Fill.circle(ex, ey, 10 * k);
+        Draw.color();
         Draw.blend(Blending.additive);
-        occhioA.set(0.25, 0.95, 0.85, 0.15 + p * 0.6);
+        occhioA.set(0.25, 0.95, 0.85, p * 0.65);
         occhioB.set(0.25, 0.95, 0.85, 0);
-        for (let s = -1; s <= 1; s += 2) {
-          Fill.light(unit.x + Angles.trnsx(dir, -15 * k, s * 36 * k), unit.y + Angles.trnsy(dir, -15 * k, s * 36 * k), 14, 34 * k, occhioA, occhioB);
-        }
+        Fill.light(ex, ey, 16, 52 * k, occhioA, occhioB);
         Draw.blend();
         // scudo: piu' e' consumato piu' il neon si affievolisce, lampo quando para
         const arco = arcoRobot(unit);
@@ -1451,7 +1456,7 @@ function creaDrago(tier) {
         Draw.blend(Blending.additive);
         dragoA.set(0.15, 0.85, 1, 0.2 + p * 0.6); dragoB.set(0.15, 0.85, 1, 0);
         for (let s = -1; s <= 1; s += 2) {
-          Fill.light(unit.x + Angles.trnsx(unit.rotation, -75 * k, s * 56 * k), unit.y + Angles.trnsy(unit.rotation, -75 * k, s * 56 * k), 14, 36 * k, dragoA, dragoB);
+          Fill.light(unit.x + Angles.trnsx(unit.rotation, -69 * k, s * 53 * k), unit.y + Angles.trnsy(unit.rotation, -69 * k, s * 53 * k), 14, 36 * k, dragoA, dragoB);
         }
         Draw.blend();
       } catch (e) { Draw.blend(); logErr("drago.draw", e); }
