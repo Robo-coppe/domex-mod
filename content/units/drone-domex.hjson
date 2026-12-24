@@ -2,7 +2,7 @@ type: flying
 flying: true
 lowAltitude: true
 name: Drone Domex
-description: Drone volante di supporto: non spara, ripara con il raggio verde le unita' amiche e le strutture danneggiate vicine (anche spostato a comando).
+description: Drone volante di supporto: non spara. Segue il giocatore e lo aiuta a costruire, e intanto ripara con il raggio verde le unita' amiche e le strutture danneggiate vicine. A comando puo' anche ricostruire i blocchi distrutti o dedicarsi solo alle riparazioni.
 
 health: 170
 speed: 2.4
@@ -17,7 +17,12 @@ range: 100
 itemCapacity: 0
 mineTier: 0
 mineSpeed: 0
-buildSpeed: 0
+# costruisce come un Poly; di base segue il giocatore e lo aiuta (comando Assisti)
+buildSpeed: 0.5
+# corto apposta: lavora vicino al cantiere, a portata del raggio verde (115)
+buildRange: 115
+canHeal: true
+defaultCommand: assist
 research: fabbrica-aerea-domex
 
 weapons: [

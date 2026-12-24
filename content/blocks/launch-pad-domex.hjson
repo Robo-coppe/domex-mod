@@ -1,0 +1,24 @@
+type: LaunchPad
+name: Launch Pad Domex
+description: Launch pad come nella versione 7: spedisce 100 risorse, anche miste, ogni 20 secondi direttamente nel nucleo del settore scelto. Non serve la piattaforma di atterraggio.
+
+size: 3
+itemCapacity: 100
+launchTime: 1200
+acceptMultipleItems: true
+hasPower: true
+category: effect
+buildVisibility: campaignOnly
+research: fornace-domex
+
+consumes: {
+  power: 4
+}
+
+requirements: [
+  copper/200
+  lead/200
+  silicon/140
+  titanium/100
+  domex-mod-domex/100
+]

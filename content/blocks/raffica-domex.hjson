@@ -1,0 +1,586 @@
+# File generato da tools/genera_torrette_neon.py: modificare li'
+type: ItemTurret
+name: Raffica Domex
+description: Torretta a raffica a lungo raggio. Spara quadrati fluo rotanti che a meta' gittata esplodono a grappolo in un ventaglio di schegge. Accetta rame, piombo, metaglass, titanio, Domex, piratite e composto esplosivo: ogni risorsa ha il suo colore e il suo effetto.
+
+size: 2
+health: 1100
+category: turret
+research: cannone-domex
+
+requirements: [
+  copper/200
+  graphite/100
+  titanium/80
+  domex-mod-domex/120
+]
+
+range: 320
+reload: 80
+inaccuracy: 4
+rotateSpeed: 4
+shootCone: 12
+recoil: 1.5
+shake: 1
+maxAmmo: 60
+ammoPerShot: 1
+consumeAmmoOnce: false
+targetAir: true
+targetGround: true
+shootSound: shootCyclone
+shootY: 8
+
+# raffica di 8 colpi, dalle due canne a turno
+shoot: {
+  type: ShootBarrel
+  barrels: [-2.2, 0, 0, 2.2, 0, 0]
+  shots: 8
+  shotDelay: 4
+}
+
+# finestra e bocche delle canne si accendono quando spara
+heatColor: ffb02e
+cooldownTime: 45
+
+ammoTypes: {
+  copper: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 9
+    ammoMultiplier: 2
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: ff6a1f
+    hitColor: ff6a1f
+    lightColor: ff6a1f
+    lightRadius: 30
+    trailColor: ff6a1f
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff6a1f}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff6a1f}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff6a1f}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 4
+    fragSpread: 10.0
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 6
+      splashDamage: 8
+      splashDamageRadius: 14
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: ff6a1f
+      hitColor: ff6a1f
+      lightColor: ff6a1f
+      lightRadius: 18
+      trailColor: ff6a1f
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 14.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+        {type: ParticleEffect, particles: 4, length: 14.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff6a1f}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 14.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff6a1f}
+        {type: ParticleEffect, particles: 4, length: 14.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff6a1f}
+      ]
+    }
+  }
+  lead: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 10
+    ammoMultiplier: 2
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: a566ff
+    hitColor: a566ff
+    lightColor: a566ff
+    lightRadius: 30
+    trailColor: a566ff
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: a566ff}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: a566ff}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: a566ff}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 4
+    fragSpread: 10.0
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 6
+      splashDamage: 10
+      splashDamageRadius: 15
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: a566ff
+      hitColor: a566ff
+      lightColor: a566ff
+      lightRadius: 18
+      trailColor: a566ff
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 15.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+        {type: ParticleEffect, particles: 4, length: 15.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: a566ff}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 15.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: a566ff}
+        {type: ParticleEffect, particles: 4, length: 15.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: a566ff}
+      ]
+    }
+  }
+  metaglass: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 9
+    ammoMultiplier: 3
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: 9dfff0
+    hitColor: 9dfff0
+    lightColor: 9dfff0
+    lightRadius: 30
+    trailColor: 9dfff0
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 9dfff0}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 9dfff0}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 9dfff0}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 8
+    fragSpread: 4.3
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 7
+      splashDamage: 6
+      splashDamageRadius: 12
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: 9dfff0
+      hitColor: 9dfff0
+      lightColor: 9dfff0
+      lightRadius: 18
+      trailColor: 9dfff0
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 12.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+        {type: ParticleEffect, particles: 4, length: 12.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 9dfff0}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 12.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 9dfff0}
+        {type: ParticleEffect, particles: 4, length: 12.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 9dfff0}
+      ]
+    }
+  }
+  titanium: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 16
+    ammoMultiplier: 3
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: 2f86ff
+    hitColor: 2f86ff
+    lightColor: 2f86ff
+    lightRadius: 30
+    trailColor: 2f86ff
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 2f86ff}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 2f86ff}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 2f86ff}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 5
+    fragSpread: 7.5
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 12
+      splashDamage: 9
+      splashDamageRadius: 15
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: 2f86ff
+      hitColor: 2f86ff
+      lightColor: 2f86ff
+      lightRadius: 18
+      trailColor: 2f86ff
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+      pierce: true
+      pierceCap: 2
+      pierceBuilding: true
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 15.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+        {type: ParticleEffect, particles: 4, length: 15.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 2f86ff}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 15.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: 2f86ff}
+        {type: ParticleEffect, particles: 4, length: 15.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: 2f86ff}
+      ]
+    }
+  }
+  domex-mod-domex: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 15
+    ammoMultiplier: 4
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: ffc02e
+    hitColor: ffc02e
+    lightColor: ffc02e
+    lightRadius: 30
+    trailColor: ffc02e
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ffc02e}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ffc02e}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ffc02e}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 6
+    fragSpread: 6.0
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 7
+      splashDamage: 10
+      splashDamageRadius: 18
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: ffc02e
+      hitColor: ffc02e
+      lightColor: ffc02e
+      lightRadius: 18
+      trailColor: ffc02e
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+      homingPower: 0.045
+      homingRange: 60
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+        {type: ParticleEffect, particles: 4, length: 18.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ffc02e}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ffc02e}
+        {type: ParticleEffect, particles: 4, length: 18.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ffc02e}
+      ]
+    }
+  }
+  pyratite: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 12
+    ammoMultiplier: 4
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: ff2440
+    hitColor: ff2440
+    lightColor: ff2440
+    lightRadius: 30
+    trailColor: ff2440
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff2440}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff2440}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff2440}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 5
+    fragSpread: 7.5
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 8
+      splashDamage: 12
+      splashDamageRadius: 20
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: ff2440
+      hitColor: ff2440
+      lightColor: ff2440
+      lightRadius: 18
+      trailColor: ff2440
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+      status: burning
+      statusDuration: 300
+      makeFire: true
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 20.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+        {type: ParticleEffect, particles: 4, length: 20.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff2440}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 20.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff2440}
+        {type: ParticleEffect, particles: 4, length: 20.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff2440}
+      ]
+    }
+  }
+  blast-compound: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 8
+    lifetime: 20.0
+    damage: 12
+    ammoMultiplier: 4
+    width: 11.0
+    height: 11.0
+    shrinkY: 0
+    spin: 11
+    hitSize: 6
+    frontColor: ffffff
+    backColor: ff3df2
+    hitColor: ff3df2
+    lightColor: ff3df2
+    lightRadius: 30
+    trailColor: ff3df2
+    trailLength: 9
+    trailWidth: 1.50
+    shootEffect: [
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 12, sizeFrom: 2.0, sizeTo: 11.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+      {type: ParticleEffect, particles: 4, length: 16.0, cone: 25, lifetime: 16, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.60, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff3df2}
+    ]
+    smokeEffect: none
+    hitEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff3df2}
+    ]
+    despawnEffect: [
+      {type: WaveEffect, sides: 4, rotation: 0, lifetime: 22, sizeFrom: 3.0, sizeTo: 26.0, strokeFrom: 3.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+      {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 28, sizeFrom: 2.0, sizeTo: 18.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+      {type: ParticleEffect, particles: 9, length: 30.0, cone: 180, lifetime: 30, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2.20, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff3df2}
+    ]
+    # grappolo: ventaglio di schegge in avanti per la seconda meta' della gittata
+    fragBullets: 5
+    fragSpread: 7.5
+    fragRandomSpread: 5
+    fragVelocityMin: 0.88
+    fragVelocityMax: 1.04
+    fragBullet: {
+      type: BasicBulletType
+      sprite: domex-mod-quadrato-neon
+      speed: 7
+      lifetime: 22.9
+      damage: 8
+      splashDamage: 20
+      splashDamageRadius: 28
+      width: 9.0
+      height: 9.0
+      shrinkY: 0
+      spin: 14
+      hitSize: 5
+      frontColor: ffffff
+      backColor: ff3df2
+      hitColor: ff3df2
+      lightColor: ff3df2
+      lightRadius: 18
+      trailColor: ff3df2
+      trailLength: 5
+      trailWidth: 1.10
+      hitSound: none
+      despawnSound: none
+      status: blasted
+      statusDuration: 60
+      knockback: 1.2
+      hitEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 28.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+        {type: ParticleEffect, particles: 4, length: 28.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff3df2}
+      ]
+      despawnEffect: [
+        {type: WaveEffect, sides: 4, rotation: 45.0, lifetime: 16, sizeFrom: 1.0, sizeTo: 28.0, strokeFrom: 2.0, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff3df2}
+        {type: ParticleEffect, particles: 4, length: 28.0, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.50, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff3df2}
+      ]
+    }
+  }
+}
+
+# Raffreddamento: stessa formula delle altre torrette Domex
+coolantMultiplier: 10
+consumes: {
+  coolant: {
+    amount: 0.25
+  }
+}

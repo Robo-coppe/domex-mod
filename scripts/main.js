@@ -137,8 +137,8 @@ function drawFabbricaBeacon() {
       kind = 0;
       if (nm == "domex-mod-fabbrica-domex" || nm == "domex-mod-fabbrica-aerea-domex" || nm == "domex-mod-fabbrica-navale-domex") kind = 1;
       else if (nm.indexOf("domex-mod-ricostruttore-domex") == 0) kind = 2;
-      // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro
-      else if (nm.indexOf("domex-mod-") == 0 && nm.indexOf("-domex-avanzat") > 0) kind = 3;
+      // ogni blocco Domex avanzato (nome "...-domex-avanzato/a"), anche futuro; mai le torrette
+      else if (nm.indexOf("domex-mod-") == 0 && nm.indexOf("-domex-avanzat") > 0 && String(build.block.category) != "turret") kind = 3;
       beaconKind[build.block.id] = kind;
     }
     if (kind == 0) return;
@@ -151,9 +151,7 @@ function drawFabbricaBeacon() {
         active = build.currentPlan != -1 && build.efficiency > 0;
       } else if (isAdvanced) {
         // blocchi avanzati: in produzione (warmup > 0, come la pulsazione centrale)
-        // torrette avanzate: accesa mentre spara (ha un bersaglio)
-        if (String(build.block.category) == "turret") active = build.isShooting();
-        else active = buildWarmup(build) > 0.01;
+        active = buildWarmup(build) > 0.01;
       } else {
         // ricostruttore: payload presente, alimentato e in lavorazione
         active = build.payload != null && build.efficiency > 0 && build.progress > 0;
@@ -1497,8 +1495,178 @@ Events.on(ClientLoadEvent, event => {
 });
 Events.on(WorldLoadEvent, event => { empStato = {}; robotStato = {}; });
 
-Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); patchDroniAssalto(); patchRobotDifesa(); patchDrago(); patchOmbraZampe(); });
-Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); patchDroniAssalto(); patchRobotDifesa(); patchDrago(); patchOmbraZampe(); });
+// --- Launch Pad Domex: consegna diretta come nella v7 -----------------------------
+// Nella v8 le risorse lanciate arrivano solo tramite una piattaforma di atterraggio,
+// salvo la regola di pianeta legacyLaunchPads. Qui il lancio versa subito il carico nel
+// settore scelto e NON passa dalle statistiche di export: una piattaforma di
+// atterraggio nello stesso settore non lo conta una seconda volta. Con la regola
+// attiva (Serpulo) resta tutto al codice del gioco.
+// Settore non aperto: come nella v7 le spedizioni proseguono al ritmo medio misurato
+// nell'ultimo minuto, salvato nelle impostazioni ("domex-lanci-<pianeta>-<settore>").
+let launchPadPatched = false;
+const LANCI_FINESTRA = 3600; // tick su cui si misura il ritmo
+let lanci = null; // { sec, inizio, base: {risorsa: al secondo}, fatti: [{t, i, n}], salva }
+const lanciChiave = s => "domex-lanci-" + s.planet.name + "-" + s.id;
+function lanciLeggi(sec) {
+  const r = {}, parti = String(Core.settings.getString(lanciChiave(sec), "")).split(";");
+  for (let i = 0; i < parti.length; i++) {
+    let p = parti[i].split(":"), v = parseFloat(p[1]);
+    if (p.length == 2 && v > 0) r[p[0]] = v;
+  }
+  return r;
+}
+function lanciStato(sec) {
+  if (lanci == null || lanci.sec != sec) lanci = { sec: sec, inizio: Vars.state.tick, base: lanciLeggi(sec), fatti: [], salva: Vars.state.tick };
+  return lanci;
+}
+function lanciRitmo(st) {
+  // finche' il minuto non e' completo, la parte mancante usa il ritmo salvato
+  const ora = Vars.state.tick, resto = Math.max(0, 1 - (ora - st.inizio) / LANCI_FINESTRA), r = {};
+  for (let k in st.base) if (resto > 0) r[k] = st.base[k] * resto;
+  st.fatti = st.fatti.filter(f => ora - f.t < LANCI_FINESTRA);
+  for (let i = 0; i < st.fatti.length; i++) { let f = st.fatti[i]; r[f.i] = (r[f.i] || 0) + f.n * 60 / LANCI_FINESTRA; }
+  return r;
+}
+function lanciSalva(st) {
+  const r = lanciRitmo(st), out = [];
+  for (let k in r) if (r[k] > 0.001) out.push(k + ":" + r[k].toFixed(4));
+  const testo = out.join(";"), chiave = lanciChiave(st.sec);
+  if (testo != String(Core.settings.getString(chiave, ""))) Core.settings.put(chiave, new java.lang.String(testo));
+}
+// destinazione valida del settore, oppure null
+function lanciMeta(sec) {
+  const d = sec.info.destination;
+  return d != null && d != sec && d.planet == sec.planet && d.hasBase() ? d : null;
+}
+// ritmo reale di un settore non aperto (risorsa: al secondo)
+function lanciFermo(s) {
+  const r = lanciLeggi(s), out = {};
+  for (let k in r) {
+    let it = Vars.content.item(k);
+    if (it == null) continue;
+    // risorse prese dal nucleo: quando finiscono resta solo cio' che si produce
+    let prod = s.info.production.get(it), grezza = s.info.rawProduction.get(it), ritmo = r[k];
+    if (prod != null && prod.mean < 0 && s.info.items.get(it) <= 0) ritmo = Math.min(ritmo, grezza == null ? 0 : grezza.mean);
+    out[k] = ritmo;
+  }
+  return out;
+}
+// spedizioni in corso da un settore, oppure null (stesse condizioni della consegna)
+function lanciInCorso(s) {
+  if (s.planet.campaignRules.legacyLaunchPads || !s.hasBase() || lanciMeta(s) == null) return null;
+  if (s.isBeingPlayed()) return lanci != null && lanci.sec == s ? lanciRitmo(lanci) : lanciLeggi(s);
+  return !Core.settings.has(lanciChiave(s)) || s.isAttacked() ? null : lanciFermo(s);
+}
+// Statistiche del settore: il gioco non conosce queste consegne, quindi le righe si
+// aggiungono alla sua finestra. Solo da leggere: nessun conteggio del gioco cambia.
+function lanciRiga(t, titolo, settori, ritmi) {
+  const nomi = [], voci = [];
+  for (let i = 0; i < settori.length; i++) nomi.push("> " + settori[i].name());
+  const items = Vars.content.items();
+  for (let i = 0; i < items.size; i++) {
+    let it = items.get(i), n = Math.round((ritmi[it.name] || 0) * 60);
+    if (n > 0) voci.push([it, n]);
+  }
+  if (voci.length == 0) return;
+  const pad = Vars.content.getByName(ContentType.block, "domex-mod-launch-pad-domex");
+  t.add(Core.bundle.get(titolo) + " [accent](" + pad.localizedName + ")").left().row();
+  t.add(nomi.join("  ")).left().padLeft(10).row();
+  const g = new Table();
+  for (let i = 0; i < voci.length; i++) {
+    g.image(voci[i][0].uiIcon).size(24).padRight(3);
+    g.add(voci[i][1] + " " + Core.bundle.get("unit.perminute")).color(Color.lightGray).padRight(6);
+    if (i % 3 == 2) g.row();
+  }
+  t.add(g).left().padLeft(10).padBottom(5).row();
+}
+function lanciStatistiche() {
+  const pd = Vars.ui.planet;
+  if (pd == null || !pd.isShown() || pd.selected == null) return;
+  const d = Core.scene.getDialog(), s = pd.selected;
+  if (d == null || d == pd || d.cont == null || String(d.title.getText()) != String(s.name())) return;
+  if (d.cont.find("domex-lanci") != null) return;
+  const t = new Table();
+  t.name = "domex-lanci";
+  const via = lanciInCorso(s);
+  if (via != null) lanciRiga(t, "sectors.export", [lanciMeta(s)], via);
+  const da = [], somma = {};
+  for (let j = 0; j < s.planet.sectors.size; j++) {
+    let o = s.planet.sectors.get(j);
+    if (o == s || o.info.destination != s) continue;
+    let r = lanciInCorso(o), c = false;
+    if (r != null) for (let k in r) { somma[k] = (somma[k] || 0) + r[k]; c = true; }
+    if (c) da.push(o);
+  }
+  if (da.length > 0) lanciRiga(t, "sectors.import", da, somma);
+  d.cont.row();
+  d.cont.add(t).left().padTop(8);
+}
+function lanciTurno() {
+  const qui = Vars.state.getPlanet();
+  const pianeti = Vars.content.planets();
+  for (let i = 0; i < pianeti.size; i++) {
+    let pl = pianeti.get(i);
+    if (pl.campaignRules.legacyLaunchPads) continue;
+    if (qui != null && qui != pl && !qui.updateGroup.contains(pl) && !pl.updateGroup.contains(qui)) continue;
+    for (let j = 0; j < pl.sectors.size; j++) {
+      let s = pl.sectors.get(j);
+      if (!Core.settings.has(lanciChiave(s)) || !s.hasBase() || s.isBeingPlayed() || s.isAttacked()) continue;
+      let meta = lanciMeta(s);
+      if (meta == null) continue;
+      let r = lanciFermo(s), carico = new ItemSeq(), sec = Vars.turnDuration / 60;
+      for (let k in r) if (Math.floor(r[k] * sec) > 0) carico.add(Vars.content.item(k), Math.floor(r[k] * sec));
+      if (carico.total > 0) meta.addItems(carico);
+    }
+  }
+}
+function patchLaunchPad() {
+  if (launchPadPatched) return;
+  const b = Vars.content.getByName(ContentType.block, "domex-mod-launch-pad-domex");
+  if (b == null) return;
+  launchPadPatched = true;
+  b.buildType = () => extend(LaunchPad.LaunchPadBuild, b, {
+    updateTile() {
+      const sec = Vars.state.rules.sector;
+      if (sec == null || sec.planet.campaignRules.legacyLaunchPads) { this.super$updateTile(); return; }
+      this.launchCounter += this.edelta();
+      if (this.launchCounter < b.launchTime || this.items.total() < b.itemCapacity) return;
+      const meta = lanciMeta(sec);
+      if (meta == null) return; // senza destinazione aspetta, non butta via il carico
+      const carico = new ItemSeq(), st = lanciStato(sec);
+      this.items.each((item, n) => {
+        carico.add(item, n);
+        if (this.team == Vars.state.rules.defaultTeam) st.fatti.push({ t: Vars.state.tick, i: String(item.name), n: n });
+      });
+      this.consume();
+      b.launchSound.at(this.x, this.y, 1 + Mathf.range(b.launchSoundPitchRand));
+      // capsula solo da vedere: vuota, la consegna e' qui sotto
+      const capsula = LaunchPayload.create();
+      capsula.set(this);
+      capsula.lifetime = 120;
+      capsula.team = this.team;
+      capsula.add();
+      Fx.launchPod.at(this);
+      Effect.shake(3, 3, this);
+      this.items.clear();
+      this.launchCounter = 0;
+      if (this.team == Vars.state.rules.defaultTeam && !Vars.net.client()) { meta.addItems(carico); lanciSalva(st); }
+    }
+  });
+  Events.on(TurnEvent, e => { try { lanciTurno(); } catch (x) { logErr("lanci.turno", x); } });
+  Events.on(WorldLoadEvent, e => { lanci = null; });
+  if (!Vars.headless) Events.run(Trigger.update, () => { try { lanciStatistiche(); } catch (x) { logErr("lanci.statistiche", x); } });
+  Events.run(Trigger.update, () => {
+    try {
+      const sec = Vars.state.rules.sector;
+      if (sec == null || !Vars.state.isPlaying() || Vars.net.client()) return;
+      if (lanci == null && !Core.settings.has(lanciChiave(sec))) return;
+      const st = lanciStato(sec);
+      if (Vars.state.tick - st.salva > 600) { st.salva = Vars.state.tick; lanciSalva(st); }
+    } catch (x) { logErr("lanci.update", x); }
+  });
+}
+Events.on(ClientLoadEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); patchDroniAssalto(); patchRobotDifesa(); patchDrago(); patchOmbraZampe(); patchLaunchPad(); });
+Events.on(ContentInitEvent, event => { patchFornace(); patchDomexPlanet(); patchFrantoio(); patchSfera(); patchMinersFlee(); patchSwarmerDomex(); patchDeviatore(); patchPosamine(); patchOmbraNavi(); patchDroniAssalto(); patchRobotDifesa(); patchDrago(); patchOmbraZampe(); patchLaunchPad(); });
 
 
 

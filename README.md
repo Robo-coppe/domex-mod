@@ -23,16 +23,20 @@ Una sola risorsa nuova, **Domex**, con la sua catena di produzione, difesa e uni
 | **Muro Domex** | muro 1×1 | Costo 6 Domex · **vita 440 = muro in titanio** |
 | **Muro Domex Grande** | muro 2×2 | Costo 24 Domex · **vita 1760 = grande muro in titanio** |
 | **Caveau Domex** | deposito 3×3 | Capienza doppia del Vault vanilla: **2000 per risorsa**. Costo: 250 Domex + 125 torio. |
+| **Launch Pad Domex** | trasporto tra settori 3×3 | **Come nella v7**: spedisce 100 risorse (anche miste) ogni 20 s direttamente nel nucleo del settore scelto, **senza piattaforma di atterraggio**; continua anche quando giochi in un altro settore. Senza destinazione aspetta e non perde il carico. Energia 4/tick. Costo: 200 rame, 200 piombo, 140 silicio, 100 titanio, 100 Domex. Sblocco: dopo la Fornace Domex. |
 | **Cannone Domex** | torretta **terrestre** | Solo bersagli di terra (`targetAir: false`), lungo raggio (300), proiettili Basic al Domex da 110 danni. Design ispirato al **Longsword** di *Unlimited Armament Works*. |
 | **Flak Domex** | torretta **antiaerea** | Solo bersagli in volo (`targetGround: false`), proiettili Flak al Domex che esplodono in schegge. Design ispirato alle torrette missilistiche di *Unlimited Armament Works*. |
-| **Swarmer Domex Avanzato** | torretta **a terra e in aria** | Swarmer con **gittata +30%** (312 contro 240), stessa raffica a 4 canne, stessa vita e stessa cadenza. Munizioni: quelle dello Swarmer vanilla (composto esplosivo, piratite, lega di sovratensione) **più il Domex**. Costo: 50 grafite, 40 titanio, 40 silicio, 50 Domex. Sirena rotante come gli altri blocchi avanzati (accesa mentre spara). |
+| **Swarmer Domex Avanzato** | torretta **a terra e in aria** | Swarmer con **gittata +30%** (312 contro 240), stessa raffica a 4 canne, stessa vita e stessa cadenza. Munizioni: quelle dello Swarmer vanilla (composto esplosivo, piratite, lega di sovratensione) **più il Domex**. Costo: 50 grafite, 40 titanio, 40 silicio, 50 Domex. |
 | **Artiglieria Domex** | torretta di artiglieria | Proiettili Domex esplosivi a caduta (140 + schegge 90), gittata ~340, solo terra; raffica da 4 colpi rapidi imprecisi che cadono a grappolo. Sprite da Hail ricolorata. |
+| **Torretta Laser Domex** | torretta 3×3 **a terra e in aria** | **Raggio continuo** che trapassa tutti i nemici in linea, gittata 230: 2,5 secondi di fuoco e 1,25 di ricarica. Solo energia (540 al secondo), niente munizioni né acqua. Costo: 300 rame, 150 grafite, 200 silicio, 150 titanio, 200 Domex. Sblocco: dopo la Raffica Domex. |
+| **Raffica Domex** | torretta 2×2 **a terra e in aria** | Raffiche di 8 **quadrati fluo rotanti**, gittata 320: a metà strada **esplodono a grappolo** in un ventaglio di schegge. 7 munizioni, ognuna col suo colore: rame, piombo, metaglass (8 schegge), titanio (perfora), Domex (insegue), piratite (incendia), composto esplosivo (area più larga). Costo: 200 rame, 100 grafite, 80 titanio, 120 Domex. Sblocco: dopo il Cannone Domex. |
+| **Duo Domex** | torretta 1×1 **a terra e in aria** | **Triangoli fluo rotanti** che esplodono a grappolo a metà strada, gittata 220 (il doppio della Duo). Munizioni: rame, piombo, Domex. Costo: 35 rame, 15 piombo, 12 Domex. Sblocco: dopo la Duo. |
 | **Trivella Domex** | trivella 2×2 | `drillTime` 200: **100% più veloce** della trivella pneumatica (400), tier 3 come la pneumatica. Boost con acqua **+60%** (0,0583/frame, come la pneumatica). |
 | **Fabbrica Domex** | fabbrica unità 3×3 | Produce solo i tier 1: Camminatore MK-I, Ragno Domex I, Sfera Domex, Drone da Assalto MK-I e Robot da Difesa MK-I. I tier superiori si ottengono con i Ricostruttori Domex condivisi. Sirena rotante (nero/giallo, coni di luce lunghi che si dissolvono) sull'angolo di uscita, accesa solo in produzione. |
 | **Ragni Domex I–V** | unità terrestri `legs` | Cloni di Merui/Cleroi/Anthicus/Tecta/Collaris: statistiche vanilla, sprite ricolorati marrone per tier con occhi rossi frontali. Il I dalla fabbrica, II–V dai Ricostruttori Domex condivisi. Il V è 1,5× la taglia vanilla. |
 | **Fabbrica Navale Domex** | fabbrica navale 3×3 | Costruisce le navi Domex di tier 1 (si costruisce anche sull'acqua; richiede energia): **Nave Domex MK-I** (attacco: 420 vita, 2 cannoni + laser dei Ragni, velocità 1,2), **Nave Riparatrice Domex MK-I** (supporto: raggio riparatore + piccolo cannone di difesa) e **Nave Posamine Domex MK-I** (cannoncino di difesa; rilascia mine esplosive mentre si muove). Tutte con statistiche sopra le vanilla (Risso/Retusa). Sirena sulla fabbrica. |
 | **Fabbrica Aerea Domex** | fabbrica aerea 3×3 | Costruisce il Drone Domex riparatore (12 Domex + rame/piombo, 12 s), richiede energia. Sirena rotante sull'angolo di uscita, accesa solo in produzione. |
-| **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: cura unità amiche e strutture danneggiate col raggio verde (`RepairBeamWeapon`) |
+| **Drone Domex** | unità volante di supporto | Tipo Flare ma non spara: **segue il giocatore e lo aiuta a costruire** (come un Poly), e intanto cura unità amiche e strutture danneggiate col raggio verde (`RepairBeamWeapon`) |
 | **Drone Minatore Domex** | drone minatore volante | Tipo Mono specializzato: scava solo sabbia (`mineItems: [sand]`) e la scarica al core; in idle ripara le strutture vicine |
 | **Drone Carbone Domex MK-II** | drone minatore volante tier 2 | Aspetto da Poly vanilla in colori Domex (centro/punte verdi, coda nera); solo carbone, `mineSpeed` 3,5, stiva 20; in idle ripara le strutture vicine. Prodotto direttamente dalla Fabbrica Aerea |
 | **Ricostruttori Domex** | ricostruttori 3×3/4×4/5×5/7×7 | Condivisi Camminatori/Ragni/Sfere/**Navi** (attacco e riparatrice)/**Droni da Assalto**/**Robot da Difesa**/**Draghi**, uno per tier: costi secondari per tier (grafite, titanio, plastanio+acqua, torio+acqua) oltre al Domex (150/300/600/1000). Sirena rotante sull'angolo di uscita, accesa solo in lavorazione. |
@@ -59,6 +63,33 @@ Albero tecnologico: i contenuti Domex si innestano sui rami esistenti
    e collegala alla rete elettrica → il Domex deve arrivare nel core.
    Poi muri, torrette (prova rispettivamente su unità di terra e di volo),
    Fabbrica → MK-I → Ricostruttore per salire di tier.
+
+## Aggiornamenti v1.60.1
+
+- **Statistiche dei settori: ora mostrano i Launch Pad Domex** — nella finestra delle statistiche compaiono le risorse spedite e ricevute al minuto, con il settore di destinazione o di partenza.
+- **Niente sirena sulle torrette** — tolta dallo Swarmer Domex Avanzato (dava anche un errore nel registro); resta su fabbriche, ricostruttori e blocchi avanzati di produzione.
+
+## Aggiornamenti v1.60.0
+
+- **Nuova: Torretta Laser Domex** — 3×3, raggio continuo arancione che perfora tutto sulla linea e quadratini di plasma dalla bocca; nucleo, canna e cavi si accendono mentre spara. Funziona solo a energia.
+
+## Aggiornamenti v1.59.0
+
+- **Raffica Domex: ora 2×2 e con un nuovo aspetto** — base corazzata, due canne con nastri di munizioni, finestra e bocche che si accendono sparando. Vita 1100 (era 1500); gittata, danni e costo invariati. Le Raffiche 3×3 già costruite vanno ripiazzate.
+- **Duo Domex: stesso stile**, con base e doppia canna dedicate.
+
+## Aggiornamenti v1.58.0
+
+- **Drone Domex: ora aiuta a costruire** — segue il giocatore e costruisce con lui mentre ripara ciò che è danneggiato lì vicino. Nuovi comandi: Assisti (di base), Ricostruisci, Ripara.
+
+## Aggiornamenti v1.57.0
+
+- **Nuova: Raffica Domex** — torretta 3×3 a lungo raggio con raffiche di quadrati fluo rotanti che esplodono a grappolo a metà gittata; 7 munizioni con colori ed effetti diversi.
+- **Nuova: Duo Domex** — torretta 1×1 a lungo raggio con triangoli fluo rotanti, anche loro a grappolo; spara rame, piombo e Domex.
+
+## Aggiornamenti v1.56.0
+
+- **Nuovo: Launch Pad Domex** — trasporto di risorse tra settori con le regole della versione 7: consegna diretta nel nucleo, niente piattaforma di atterraggio, risorse miste. Le piattaforme vanilla non cambiano.
 
 ## Aggiornamenti v1.55.1
 

@@ -1,0 +1,87 @@
+type: LaserTurret
+name: Torretta Laser Domex
+description: Torretta laser pesante. Va solo a energia: tiene acceso un raggio continuo che trapassa tutti i nemici sulla linea, a terra e in aria, e intanto sputa quadratini di plasma. Poi si ricarica. Non richiede munizioni ne' acqua.
+
+size: 3
+health: 2200
+category: turret
+research: raffica-domex
+
+requirements: [
+  copper/300
+  graphite/150
+  silicon/200
+  titanium/150
+  domex-mod-domex/200
+]
+
+range: 230
+reload: 75
+# 2,5 secondi di raggio, poi 1,25 di ricarica
+shootDuration: 150
+firingMoveFract: 0.5
+rotateSpeed: 2.5
+shootCone: 20
+recoil: 2.5
+shake: 1.5
+shootY: 11
+targetAir: true
+targetGround: true
+shootSound: shootMeltdown
+loopSound: beamMeltdown
+loopSoundVolume: 1.2
+
+# nucleo, canna e cavi si accendono mentre spara
+heatColor: ffb02e
+cooldownTime: 70
+
+consumes: {
+  power: 9
+}
+
+shootType: {
+  type: ContinuousLaserBulletType
+  damage: 36
+  length: 240
+  width: 3.8
+  oscMag: 0.8
+  strokeTo: 0.35
+  backLength: 2
+  timescaleDamage: true
+  colors: [ff5a1f55, ff7a1faa, ffb347, ffffff]
+  hitColor: ff9c3a
+  lightColor: ff9c3a
+  incendChance: 0.15
+  incendSpread: 5
+  incendAmount: 1
+  shootEffect: [
+    {type: WaveEffect, sides: 4, rotation: 45, lifetime: 22, sizeFrom: 3, sizeTo: 26, strokeFrom: 3, strokeTo: 0, interp: pow3Out, colorFrom: ffffff, colorTo: ff7a1f}
+    {type: ParticleEffect, particles: 10, length: 34, cone: 35, lifetime: 28, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 2, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff7a1f}
+  ]
+  smokeEffect: none
+  hitEffect: [
+    {type: ParticleEffect, particles: 3, length: 20, cone: 180, lifetime: 20, region: domex-mod-quadrato-neon, spin: 9, sizeFrom: 1.6, sizeTo: 0, interp: pow3Out, sizeInterp: pow2In, colorFrom: ffffff, colorTo: ff7a1f}
+  ]
+
+  # quadratini di plasma dalla bocca
+  bulletInterval: 7
+  intervalBullets: 2
+  intervalRandomSpread: 40
+  intervalBullet: {
+    type: BasicBulletType
+    sprite: domex-mod-quadrato-neon
+    speed: 3.5
+    drag: 0.02
+    lifetime: 32
+    damage: 8
+    width: 6
+    height: 6
+    shrinkX: 0.7
+    shrinkY: 0.7
+    spin: 9
+    frontColor: ffe9b0
+    backColor: ff7a1f
+    hitEffect: none
+    despawnEffect: none
+  }
+}
